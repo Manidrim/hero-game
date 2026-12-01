@@ -34,6 +34,20 @@ describe("startWave", () => {
     startWave(state);
     expect(state.wave).toBe(1);
   });
+
+  it("augmente le nombre d'ennemis à chaque vague", () => {
+    const state = createState();
+    startWave(state);
+    const n1 = state.spawnQueue.length;
+    state.waveActive = false;
+    startWave(state);
+    const n2 = state.spawnQueue.length;
+    state.waveActive = false;
+    startWave(state);
+    const n3 = state.spawnQueue.length;
+    expect(n2).toBeGreaterThan(n1);
+    expect(n3).toBeGreaterThan(n2);
+  });
 });
 
 describe("finishWaveIfCleared", () => {

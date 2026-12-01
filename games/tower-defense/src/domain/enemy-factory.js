@@ -14,6 +14,7 @@ export function makeEnemyDef(kind, baseHp) {
 // Ajoute un ennemi à l'état, positionné au portail de départ.
 export function spawnEnemy(state, def) {
   state.enemies.push({
+    kind: def.kind, // conservé pour le rendu différencié par type
     x: WAYPOINTS[0].x,
     y: WAYPOINTS[0].y,
     wp: 1, // index du prochain point de passage
