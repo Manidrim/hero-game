@@ -31,8 +31,9 @@ WEAPONS = {
 - `baseMultiplier` : multiplicateur de dégâts **par défaut** (avant points
   investis) ; les armes lourdes frappent plus fort dès l'acquisition.
 - `bullet` / `bulletSpeed` : couleur et vitesse du projectile.
-- Constantes de progression : `WEAPON_XP_BASE`, `WEAPON_XP_GROWTH`,
-  `MULTIPLIER_STEP` (0.1), `FIRE_RATE_STEP` (0.9), `MIN_FIRE_RATE`.
+- Constantes de progression : `WEAPON_XP_BASE`, `MULTIPLIER_STEP` (0.1),
+  `FIRE_RATE_STEP` (0.9), `MIN_FIRE_RATE`. La croissance du seuil d'XP par
+  niveau est partagée avec le héros : `XP_GROWTH` (1.1) dans `src/config/balance.js`.
 - `WEAPON_ORDER` fixe l'ordre d'affichage et de défilement (`smg → bazooka →
   sniper`).
 

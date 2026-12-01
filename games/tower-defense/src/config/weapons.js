@@ -30,7 +30,6 @@ export const WEAPON_SWITCH_COOLDOWN = 3.5;
 
 // Progression des armes.
 export const WEAPON_XP_BASE = 30; // XP requise pour atteindre le niveau 2
-export const WEAPON_XP_GROWTH = 1.6; // croissance du seuil d'XP par niveau
 export const MULTIPLIER_STEP = 0.1; // gain de multiplicateur par point (x1.0 → +0.1)
 export const FIRE_RATE_STEP = 0.9; // délai de tir × 0.9 par point de vitesse
 export const MIN_FIRE_RATE = 0.15; // délai de tir minimum (s)

@@ -4,6 +4,9 @@
 export const STARTING_GOLD = 200;
 export const STARTING_LIVES = 20;
 
+// Progression (héros et armes partagent le même facteur).
+export const XP_GROWTH = 1.1; // croissance du seuil d'XP par niveau
+
 // Apparition et vagues.
 export const SPAWN_INTERVAL = 0.7; // délai entre deux apparitions (s)
 export const enemyCount = (wave) => 8 + wave * 2;
