@@ -4,8 +4,8 @@
 export const STARTING_GOLD = 200;
 export const STARTING_LIVES = 20;
 
-// Progression (héros et armes partagent le même facteur).
-export const XP_GROWTH = 1.1; // croissance du seuil d'XP par niveau
+// Progression du héros (les armes ont leur propre facteur, voir config/weapons.js).
+export const HERO_XP_GROWTH = 1.5; // croissance du seuil d'XP du héros par niveau
 
 // Apparition et vagues.
 export const SPAWN_INTERVAL = 0.7; // délai entre deux apparitions (s)

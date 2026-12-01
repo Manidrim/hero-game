@@ -19,7 +19,7 @@ export function weaponStats(hero) {
   const multiplier = weaponMultiplier(def, w);
   return {
     damage: hero.damage * multiplier,
-    range: hero.range * def.rangeMul,
+    range: def.range, // portée fixe de l'arme, indépendante du niveau du héros
     fireRate: weaponFireRate(def, w),
     splash: def.splash,
     bullet: def.bullet,

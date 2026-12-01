@@ -10,12 +10,12 @@ describe("grantWeaponXp", () => {
     expect(w.level).toBe(2);
     expect(w.points).toBe(1);
     expect(w.xp).toBe(0);
-    expect(w.xpNext).toBe(33); // round(30 * XP_GROWTH)
+    expect(w.xpNext).toBe(36); // round(30 * WEAPON_XP_GROWTH)
   });
 
   it("gère plusieurs niveaux d'un coup et cumule les points", () => {
     const state = createState();
-    grantWeaponXp(state, 78); // 30 (niv.2) puis 33 (niv.3)
+    grantWeaponXp(state, 78); // 30 (niv.2) puis 36 (niv.3)
     expect(state.hero.weapons.smg.level).toBe(3);
     expect(state.hero.weapons.smg.points).toBe(2);
   });

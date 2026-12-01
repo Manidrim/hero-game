@@ -15,7 +15,7 @@ indépendamment, et entre lesquelles il peut **basculer** selon la situation
 | --- | --- | --- | --- |
 | **Mitraillette** | 🔫 | Offerte au départ | Polyvalente, portée standard. |
 | **Bazooka** | 🚀 | Achat **1000 💰** | Dégâts de **zone** (touche plusieurs ennemis groupés). |
-| **Sniper** | 🎯 | Achat **5000 💰** | **Portée** double sur une cible unique. |
+| **Sniper** | 🎯 | Achat **5000 💰** | **Grande portée fixe** sur une cible unique. |
 
 Le héros commence chaque partie équipé de la **mitraillette**. Le bazooka et le
 sniper doivent être **achetés** avec l'or amassé : tant que le joueur n'a pas

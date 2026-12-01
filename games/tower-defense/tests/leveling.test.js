@@ -9,7 +9,7 @@ describe("grantXp", () => {
     const h = state.hero;
     expect(h.level).toBe(2);
     expect(h.xp).toBe(0);
-    expect(h.xpNext).toBe(11); // round(10 * XP_GROWTH)
+    expect(h.xpNext).toBe(15); // round(10 * HERO_XP_GROWTH)
     expect(h.maxHp).toBe(120);
     expect(h.damage).toBe(19);
     expect(h.range).toBe(96);
