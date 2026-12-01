@@ -1,4 +1,4 @@
-import { WEAPON_XP_GROWTH } from "../config/weapons.js";
+import { XP_GROWTH } from "../config/balance.js";
 import { addFloater } from "./floaters.js";
 
 // Crédite de l'XP à l'arme équipée et gère ses montées de niveau. Chaque niveau
@@ -17,7 +17,7 @@ export function grantWeaponXp(state, amount) {
 export function weaponLevelUp(state, w) {
   w.level++;
   w.points++;
-  w.xpNext = Math.round(w.xpNext * WEAPON_XP_GROWTH);
+  w.xpNext = Math.round(w.xpNext * XP_GROWTH);
   const h = state.hero;
   addFloater(state, h.x, h.y - 58, "Arme niv. " + w.level + " · +1 point", "#ffd43b");
 }

@@ -1,4 +1,5 @@
 import { addFloater } from "./floaters.js";
+import { XP_GROWTH } from "../config/balance.js";
 
 // Crédite de l'XP au héros et gère les montées de niveau successives.
 export function grantXp(state, amount) {
@@ -13,7 +14,7 @@ export function grantXp(state, amount) {
 function levelUp(state) {
   const h = state.hero;
   h.level++;
-  h.xpNext = Math.round(h.xpNext * 1.5);
+  h.xpNext = Math.round(h.xpNext * XP_GROWTH);
   h.maxHp += 20;
   h.hp = h.maxHp;
   h.damage += 5;
