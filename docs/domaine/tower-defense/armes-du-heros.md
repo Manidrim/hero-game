@@ -17,23 +17,23 @@ points de progression, pas via la table :
 
 ```
 WEAPONS = {
-  smg     : { cost: 0,    rangeMul: 1, baseFireRate: 0.7, splash: 0,  baseMultiplier: 1, … },
-  bazooka : { cost: 1000, rangeMul: 1, baseFireRate: 1.8, splash: 60, baseMultiplier: 3, … },
-  sniper  : { cost: 5000, rangeMul: 2, baseFireRate: 2.2, splash: 0,  baseMultiplier: 6, … },
+  smg     : { cost: 0,    range: 90,  baseFireRate: 0.7, splash: 0,  baseMultiplier: 1, … },
+  bazooka : { cost: 1000, range: 90,  baseFireRate: 1.8, splash: 60, baseMultiplier: 3, … },
+  sniper  : { cost: 5000, range: 180, baseFireRate: 2.2, splash: 0,  baseMultiplier: 6, … },
 }
 ```
 
 - `cost` : prix d'achat en or (`0` = offerte au départ).
-- `rangeMul` : facteur multiplicatif sur `hero.range`.
+- `range` : **portée fixe** de l'arme, indépendante du niveau du héros.
 - `baseFireRate` : **délai** entre deux tirs au niveau 1 (les armes sont lentes
   au départ) ; réduit par les points de vitesse.
 - `splash` : rayon des dégâts de zone (0 = cible unique).
 - `baseMultiplier` : multiplicateur de dégâts **par défaut** (avant points
   investis) ; les armes lourdes frappent plus fort dès l'acquisition.
 - `bullet` / `bulletSpeed` : couleur et vitesse du projectile.
-- Constantes de progression : `WEAPON_XP_BASE`, `MULTIPLIER_STEP` (0.1),
-  `FIRE_RATE_STEP` (0.9), `MIN_FIRE_RATE`. La croissance du seuil d'XP par
-  niveau est partagée avec le héros : `XP_GROWTH` (1.1) dans `src/config/balance.js`.
+- Constantes de progression : `WEAPON_XP_BASE`, `WEAPON_XP_GROWTH` (1.2),
+  `MULTIPLIER_STEP` (0.1), `FIRE_RATE_STEP` (0.9), `MIN_FIRE_RATE`. Le héros a
+  son propre facteur : `HERO_XP_GROWTH` (1.5) dans `src/config/balance.js`.
 - `WEAPON_ORDER` fixe l'ordre d'affichage et de défilement (`smg → bazooka →
   sniper`).
 
@@ -59,7 +59,7 @@ l'arme équipée (`hero.weapon`) et son état de progression
   — soit x1 (mitraillette), x3 (bazooka) ou x6 (sniper) au départ ;
 - `fireRate = max(MIN_FIRE_RATE, baseFireRate × 0.9^speedPoints)`
   (`weaponFireRate`) ;
-- `range = hero.range × rangeMul`, plus `splash`, `bullet`, `bulletSpeed`.
+- `range = def.range` (portée fixe de l'arme), plus `splash`, `bullet`, `bulletSpeed`.
 
 Cette fonction est la **source unique** utilisée par `updateHeroCombat()`
 (tir/cible), `syncHud()` (HUD), `updateWeaponDetail()` (panneau d'arme) et

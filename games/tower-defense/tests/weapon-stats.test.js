@@ -49,7 +49,9 @@ describe("weaponStats", () => {
     expect(weaponStats(hero).fireRate).toBeCloseTo(0.15); // MIN_FIRE_RATE
   });
 
-  it("le sniper double la portée du héros", () => {
+  it("a une portée fixe par arme, indépendante du niveau du héros", () => {
     expect(weaponStats(heroWith({ weapon: "sniper" })).range).toBeCloseTo(180);
+    const hero = heroWith({ range: 200 }); // héros haut niveau
+    expect(weaponStats(hero).range).toBeCloseTo(90); // mitraillette : portée fixe
   });
 });
