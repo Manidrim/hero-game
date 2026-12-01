@@ -14,4 +14,17 @@ describe("makeEnemyDef / spawnEnemy", () => {
     const basic = makeEnemyDef("basic", 20);
     expect(tank.hp).toBeGreaterThan(basic.hp);
   });
+
+  it("donne plus de PV au boss qu'au tank", () => {
+    const boss = makeEnemyDef("boss", 20);
+    const tank = makeEnemyDef("tank", 20);
+    expect(boss.hp).toBeGreaterThan(tank.hp);
+    expect(boss.reward).toBeGreaterThan(tank.reward);
+  });
+
+  it("conserve le type boss à l'apparition", () => {
+    const state = createState();
+    spawnEnemy(state, makeEnemyDef("boss", 20));
+    expect(state.enemies[0].kind).toBe("boss");
+  });
 });

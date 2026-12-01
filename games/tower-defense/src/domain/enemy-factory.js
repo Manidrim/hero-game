@@ -1,7 +1,11 @@
 import { WAYPOINTS } from "../config/path.js";
+import { BOSS_HP_MULTIPLIER } from "../config/balance.js";
 
 // Définition d'un ennemi selon son type et les PV de base de la vague.
 export function makeEnemyDef(kind, baseHp) {
+  if (kind === "boss") {
+    return { kind, hp: baseHp * BOSS_HP_MULTIPLIER, speed: 30, reward: 150, color: "#7048e8", size: 22 };
+  }
   if (kind === "fast") {
     return { kind, hp: baseHp * 0.6, speed: 105, reward: 8, color: "#ffd43b", size: 9 };
   }
