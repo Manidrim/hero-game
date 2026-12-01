@@ -36,12 +36,14 @@ export function advanceSpawns(state, dt) {
   }
 }
 
-// Termine la vague quand tous les ennemis sont éliminés ; verse la prime.
+// Termine la vague quand tous les ennemis sont éliminés ; verse la prime et,
+// en mode vagues automatiques, relance aussitôt la vague suivante.
 export function finishWaveIfCleared(state) {
   if (state.waveActive && state.spawnQueue.length === 0 && state.enemies.length === 0) {
     state.waveActive = false;
     const reward = waveReward(state.wave);
     state.gold += reward;
     addFloater(state, WIDTH / 2, 40, "Vague terminée ! +" + reward + "💰", "#ffd43b");
+    if (state.autoWave) startWave(state);
   }
 }

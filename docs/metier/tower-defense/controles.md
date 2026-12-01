@@ -37,6 +37,8 @@ l'emporte.
 ## Autres raccourcis clavier
 
 - **Espace** ou **Entrée** : lancer la vague suivante.
+- Bouton **« Vagues auto »** (panneau latéral) : quand il est activé (ON), la vague
+  suivante se lance **automatiquement** dès que la vague en cours est terminée.
 - **1** / **2** / **3** : sélectionner une tour à construire (Archers / Canon /
   Givre).
 - **X** : changer l'arme du héros (défile entre les armes **possédées**). Voir

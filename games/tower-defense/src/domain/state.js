@@ -8,6 +8,7 @@ export function createState() {
     gold: STARTING_GOLD,
     lives: STARTING_LIVES,
     wave: 0,
+    autoWave: false, // vagues automatiques : la suivante se lance dès la fin de la vague
     towers: [],
     enemies: [],
     bullets: [],

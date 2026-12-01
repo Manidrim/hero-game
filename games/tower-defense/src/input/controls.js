@@ -29,6 +29,9 @@ export function bindControls(el, state, onReset) {
     upgradeTower(state, Number(btn.dataset.id));
   });
   el.startWave.addEventListener("click", () => startWave(state));
+  el.autoWave.addEventListener("click", () => {
+    state.autoWave = !state.autoWave;
+  });
   el.reset.addEventListener("click", onReset);
   el.overlayBtn.addEventListener("click", onReset);
 }
