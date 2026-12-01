@@ -1,7 +1,7 @@
 import { makeEnemyDef, spawnEnemy } from "./enemy-factory.js";
 import { addFloater } from "./floaters.js";
 import { WIDTH } from "../config/grid.js";
-import { SPAWN_INTERVAL, enemyCount, enemyBaseHp, waveReward } from "../config/balance.js";
+import { SPAWN_INTERVAL, enemyCount, enemyBaseHp, waveReward, BOSS_WAVE_INTERVAL } from "../config/balance.js";
 
 // Lance la vague suivante : prépare la file d'apparition des ennemis.
 export function startWave(state) {
@@ -9,11 +9,21 @@ export function startWave(state) {
   state.wave++;
   state.waveActive = true;
 
-  const n = enemyCount(state.wave);
   const baseHp = enemyBaseHp(state.wave);
   const queue = [];
-  for (let i = 0; i < n; i++) {
-    queue.push(makeEnemyDef(enemyKind(state.wave, i), baseHp));
+  if (state.wave % BOSS_WAVE_INTERVAL === 0) {
+    // Vague de boss : le boss arrive en premier, escorté d'ennemis classiques.
+    queue.push(makeEnemyDef("boss", baseHp));
+    const escorts = Math.max(2, Math.floor(enemyCount(state.wave) / 4));
+    for (let i = 0; i < escorts; i++) {
+      queue.push(makeEnemyDef(enemyKind(state.wave, i), baseHp));
+    }
+    addFloater(state, WIDTH / 2, 40, "👹 Vague de boss !", "#7048e8");
+  } else {
+    const n = enemyCount(state.wave);
+    for (let i = 0; i < n; i++) {
+      queue.push(makeEnemyDef(enemyKind(state.wave, i), baseHp));
+    }
   }
   state.spawnQueue = queue;
   state.spawnTimer = 0;

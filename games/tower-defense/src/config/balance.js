@@ -13,6 +13,10 @@ export const enemyCount = (wave) => 8 + wave * 2;
 export const enemyBaseHp = (wave) => 20 + wave * 12;
 export const waveReward = (wave) => 40 + wave * 5;
 
+// Boss : toutes les N vagues, un boss apparaît en tête de file.
+export const BOSS_WAVE_INTERVAL = 5; // un boss toutes les 5 vagues (5, 10, 15, …)
+export const BOSS_HP_MULTIPLIER = 12; // PV du boss = baseHp de la vague × 12
+
 // Projectiles.
 export const DEFAULT_BULLET_SPEED = 420;
 
