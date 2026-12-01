@@ -15,4 +15,6 @@ export function syncHud(el, state) {
   el.heroRange.textContent = Math.round(ws.range);
   el.heroHp.textContent = Math.round(h.hp) + "/" + h.maxHp;
   el.startWave.disabled = state.waveActive || state.gameOver;
+  el.autoWave.textContent = state.autoWave ? "Vagues auto : ON" : "Vagues auto : OFF";
+  el.autoWave.setAttribute("aria-pressed", String(state.autoWave));
 }

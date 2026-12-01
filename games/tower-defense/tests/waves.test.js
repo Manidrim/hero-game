@@ -61,4 +61,26 @@ describe("finishWaveIfCleared", () => {
     expect(state.waveActive).toBe(false);
     expect(state.gold).toBe(goldBefore + 45); // 40 + 1 * 5
   });
+
+  it("rebranche la vague suivante automatiquement en mode auto", () => {
+    const state = createState();
+    state.autoWave = true;
+    startWave(state);
+    state.spawnQueue = [];
+    state.enemies = [];
+    finishWaveIfCleared(state);
+    expect(state.wave).toBe(2);
+    expect(state.waveActive).toBe(true);
+    expect(state.spawnQueue.length).toBeGreaterThan(0);
+  });
+
+  it("ne relance rien en mode manuel (autoWave désactivé)", () => {
+    const state = createState();
+    startWave(state);
+    state.spawnQueue = [];
+    state.enemies = [];
+    finishWaveIfCleared(state);
+    expect(state.wave).toBe(1);
+    expect(state.waveActive).toBe(false);
+  });
 });

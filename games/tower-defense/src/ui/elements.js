@@ -16,6 +16,7 @@ export function queryElements() {
     heroRange: document.getElementById("hero-range"),
     heroHp: document.getElementById("hero-hp"),
     startWave: document.getElementById("start-wave"),
+    autoWave: document.getElementById("auto-wave"),
     reset: document.getElementById("reset"),
     nearbyTowers: document.getElementById("nearby-towers"),
     nearbyHint: document.getElementById("nearby-hint"),
