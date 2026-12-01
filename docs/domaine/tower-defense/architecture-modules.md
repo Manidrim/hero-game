@@ -54,7 +54,8 @@ Dans `src/main.js`, chaque frame :
 
 La logique du domaine est couverte par **Vitest** (`games/tower-defense/tests/`),
 sans DOM. Voir `tower-stats`, `weapon-stats`, `leveling`, `targeting`,
-`towers-build`, `towers-upgrade`, `bullets`, `waves`, `enemy-movement`.
+`towers-build`, `towers-upgrade`, `bullets`, `waves`, `enemy-movement`,
+`enemy-factory`.
 Commandes : `npm run test:run` (tests) et `npm run lint` (ESLint).
 
 ## Fichiers concernés
