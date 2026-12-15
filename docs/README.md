@@ -26,6 +26,9 @@ docs/
 │   │   └── progression-meta.md            # XP/niveaux, talents, succès, records, localStorage
 │   ├── deploiement/
 │   │   └── github-pages.md                # déploiement du site sur GitHub Pages
+│   ├── dernier-debout/
+│   │   ├── README.md                      # architecture du jeu d'arène vu du dessus
+│   │   └── cartes-niveau.md              # système de cartes de niveau (armes / passifs)
 │   └── tower-defense/
 │       ├── architecture-modules.md        # découpage en modules ES (couches, flux de frame)
 │       ├── armes-du-heros.md              # système d'armes du héros (WEAPONS, switchWeapon)
@@ -36,6 +39,8 @@ docs/
     │   ├── README.md                      # index local du jeu
     │   ├── regles-du-jeu.md               # règles : véhicules, ennemis, vagues, contrôles
     │   └── progression.md                 # progression du joueur (XP, talents, succès, records)
+    ├── dernier-debout/
+    │   └── regles-du-jeu.md               # règles : arène, ennemis, niveaux, cartes, armes
     └── tower-defense/
         ├── armes-du-heros.md              # armes du héros (mitraillette/bazooka/sniper)
         └── controles.md                   # contrôles du jeu (ZQSD/WASD/flèches, souris)
@@ -63,6 +68,12 @@ docs/
 - [`deploiement/github-pages.md`](domaine/deploiement/github-pages.md)
   — déploiement automatique du site sur GitHub Pages via GitHub Actions
   (URL de test publique reflétant `main`).
+- [`dernier-debout/README.md`](domaine/dernier-debout/README.md)
+  — architecture du jeu d'arène vu du dessus : couches, modules du domaine,
+  flux de frame, RNG seedé.
+- [`dernier-debout/cartes-niveau.md`](domaine/dernier-debout/cartes-niveau.md)
+  — système de cartes de niveau : pool armes/passifs, tirage de 3 cartes,
+  application des choix.
 - [`tower-defense/armes-du-heros.md`](domaine/tower-defense/armes-du-heros.md)
   — système d'armes du héros : table `WEAPONS`, statistiques effectives,
   déblocage par niveau et changement d'arme avec cooldown.
@@ -81,6 +92,9 @@ docs/
 - [`camping-car-td/progression.md`](metier/camping-car-td/progression.md)
   — progression du joueur : XP et niveaux, talents, succès, cartes à
   débloquer, sauvegarde automatique entre les parties.
+- [`dernier-debout/regles-du-jeu.md`](metier/dernier-debout/regles-du-jeu.md)
+  — règles de Dernier Debout du point de vue du joueur : arène, ennemis,
+  niveaux et choix de cartes, les 7 armes et les 10 passifs.
 - [`tower-defense/armes-du-heros.md`](metier/tower-defense/armes-du-heros.md)
   — armes du héros du point de vue du joueur : mitraillette (base), bazooka
   (niveau 5), sniper (niveau 10) et changement d'arme.
