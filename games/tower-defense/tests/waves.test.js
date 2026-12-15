@@ -48,6 +48,28 @@ describe("startWave", () => {
     expect(n2).toBeGreaterThan(n1);
     expect(n3).toBeGreaterThan(n2);
   });
+
+  it("ajoute un boss en tête de file toutes les 5 vagues", () => {
+    const state = createState();
+    state.wave = 4; // startWave incrémente → vague 5
+    startWave(state);
+    expect(state.spawnQueue[0].kind).toBe("boss");
+    expect(countKinds(state.spawnQueue).boss).toBe(1);
+  });
+
+  it("ajoute aussi un boss à la vague 10", () => {
+    const state = createState();
+    state.wave = 9; // → vague 10
+    startWave(state);
+    expect(countKinds(state.spawnQueue).boss).toBe(1);
+  });
+
+  it("n'ajoute pas de boss aux autres vagues", () => {
+    const state = createState();
+    state.wave = 5; // → vague 6
+    startWave(state);
+    expect(state.spawnQueue.some((d) => d.kind === "boss")).toBe(false);
+  });
 });
 
 describe("finishWaveIfCleared", () => {
