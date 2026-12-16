@@ -6,12 +6,16 @@ import { WEAPON_ORDER } from "../src/config/weapons.js";
 import { UPGRADE_ORDER } from "../src/config/upgrades.js";
 
 describe("availableCards", () => {
-  it("propose 6 nouvelles armes au départ (lames orbitales est l'arme de départ)", () => {
+  it("propose 6 nouvelles armes au départ (l'arme de départ est tirée au sort)", () => {
     const state = createState(1);
-    expect(state.hero.weapons.lames.level).toBe(1); // arme offerte au départ
+    const startKeys = Object.keys(state.hero.weapons);
+    expect(startKeys.length).toBe(1); // une seule arme au départ
+    const startKey = startKeys[0];
+    expect(WEAPON_ORDER).toContain(startKey);
+    expect(state.hero.weapons[startKey].level).toBe(1);
     const pool = availableCards(state);
     expect(pool.filter((c) => c.kind === "arme").length).toBe(6);
-    expect(pool.some((c) => c.kind === "amelio-arme" && c.key === "lames")).toBe(true);
+    expect(pool.some((c) => c.kind === "amelio-arme" && c.key === startKey)).toBe(true);
     expect(pool.filter((c) => c.kind === "passif").length).toBe(10);
   });
 

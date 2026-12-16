@@ -14,13 +14,14 @@ export function drawProjectiles(ctx, state) {
   }
 }
 
-// Lames orbitales autour du héros.
+// Lames orbitales autour du héros (l'arme possédée de kind "orbit").
 export function drawOrbit(ctx, state) {
   const hero = state.hero;
-  const weapon = hero.weapons.lames;
-  if (!weapon) return;
-  const ls = WEAPONS.lames.levels[weapon.level - 1];
-  const rt = state.rt.lames || { angle: 0 };
+  const key = Object.keys(hero.weapons).find((k) => WEAPONS[k].kind === "orbit");
+  if (!key) return;
+  const weapon = hero.weapons[key];
+  const ls = WEAPONS[key].levels[weapon.level - 1];
+  const rt = state.rt[key] || { angle: 0 };
   const range = ls.range * hero.stats.rangeMult;
   ctx.fillStyle = "#a5d8ff";
   for (let i = 0; i < ls.count; i++) {
