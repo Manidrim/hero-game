@@ -4,9 +4,11 @@ import { update } from "../src/domain/tick.js";
 
 const NO_MOVE = { x: 0, y: 0 };
 
-// Prépare un état avec un seul ennemi et aucun spawn automatique.
+// Prépare un état sans arme de départ (chaque test donne ses armes) et
+// aucun spawn automatique.
 function setup(seed = 1) {
   const state = createState(seed);
+  state.hero.weapons = {};
   state.spawnTimer = 9999; // bloque les apparitions pendant le test
   return state;
 }

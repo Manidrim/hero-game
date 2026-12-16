@@ -10,7 +10,8 @@ possible** : le score est ton temps de survie, ton niveau et tes
 ## Déroulement
 
 - Le héros se déplace avec **ZQSD / WASD / flèches** ; ses armes attaquent
-  **automatiquement**. Tu commences avec l'arme **🌀 Lames orbitales** (niveau 1).
+  **automatiquement**. Tu commences avec une **arme tirée au sort au hasard**
+  parmi les 7 (niveau 1) : chaque partie commence différemment.
 - Tuer un ennemi lâche des **gemmes d'XP** 💠 qui volent vers toi (rayon
   améliorable avec l'aimant).
 - À chaque **niveau**, le jeu se met en pause et te propose **3 cartes** :
