@@ -1,5 +1,6 @@
 import { distance, moveToward } from "../math/geometry.js";
 import { addXp } from "./leveling.js";
+import { spawnBurst } from "./particles.js";
 
 // Ramasse les gemmes d'XP : attirées par le héros dans le rayon d'aimant,
 // elles lui donnent de l'XP au contact.
@@ -13,6 +14,9 @@ export function updatePickups(state, dt) {
     }
     if (distance(g.x, g.y, hero.x, hero.y) < hero.radius + 6) {
       addXp(state, g.value);
+      spawnBurst(state, g.x, g.y, {
+        count: 6, speed: 60, color: "#4dd8ff", size: 2, ttl: 0.35,
+      });
       return false;
     }
     return true;

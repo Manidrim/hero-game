@@ -1,14 +1,25 @@
 import { drawOrbit } from "./projectiles.js";
 
-// Le héros : disque clair avec un contour, plus ses lames orbitales.
+// Le héros : emoji 🦸 avec un halo lumineux et ses lames orbitales.
 export function drawHero(ctx, state) {
   const hero = state.hero;
   drawOrbit(ctx, state);
-  ctx.fillStyle = "#f8f9fa";
-  ctx.beginPath(); ctx.arc(hero.x, hero.y, hero.radius, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = "#6c5ce7";
-  ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.arc(hero.x, hero.y, hero.radius, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = "#343a40";
-  ctx.beginPath(); ctx.arc(hero.x, hero.y, 4, 0, Math.PI * 2); ctx.fill();
+
+  // Halo lumineux derrière le héros
+  const glow = ctx.createRadialGradient(hero.x, hero.y, 2, hero.x, hero.y, hero.radius * 2.5);
+  glow.addColorStop(0, "rgba(108, 92, 231, 0.35)");
+  glow.addColorStop(1, "rgba(108, 92, 231, 0)");
+  ctx.fillStyle = glow;
+  ctx.beginPath(); ctx.arc(hero.x, hero.y, hero.radius * 2.5, 0, Math.PI * 2); ctx.fill();
+
+  // Ombre portée
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.5)";
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 3;
+  ctx.font = `${hero.radius * 2.2}px serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("🦸", hero.x, hero.y);
+  ctx.restore();
 }

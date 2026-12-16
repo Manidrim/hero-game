@@ -1,4 +1,5 @@
 import { ENEMY_TYPES } from "../config/enemies.js";
+import { spawnBurst } from "./particles.js";
 
 // Inflige des dégâts à un ennemi ; à sa mort, il lâche des gemmes d'XP.
 export function damageEnemy(state, enemy, rawDmg) {
@@ -9,6 +10,14 @@ export function damageEnemy(state, enemy, rawDmg) {
     enemy.dead = true;
     state.hero.kills++;
     dropGems(state, enemy);
+    const color = ENEMY_TYPES[enemy.type].color;
+    spawnBurst(state, enemy.x, enemy.y, {
+      count: enemy.elite ? 30 : 14,
+      speed: enemy.elite ? 200 : 130,
+      color,
+      size: enemy.elite ? 5 : 3,
+      ttl: 0.7,
+    });
     return true;
   }
   return false;

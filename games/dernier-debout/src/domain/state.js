@@ -32,6 +32,7 @@ export function createState(seed = 1) {
     meteors: [], // météores en vol (impact après un délai)
     singularities: [], // trous noirs actifs
     effects: [], // anneaux de nova, éclairs, explosions (visuel)
+    particles: [], // particules (explosions, traces, spawns)
     floaters: [], // textes flottants
     rt: { lames: { cd: 0, angle: 0 } }, // état runtime par arme : { cd, angle }
   };

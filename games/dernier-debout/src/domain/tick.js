@@ -6,6 +6,7 @@ import { updateProjectiles } from "./projectiles.js";
 import { updateMeteors } from "./meteor.js";
 import { updateSingularities } from "./blackhole.js";
 import { updatePickups } from "./pickups.js";
+import { updateParticles } from "./particles.js";
 
 // Avance le monde d'une frame. En pause (choix de carte) ou game over, le
 // monde est figé mais reste rendu.
@@ -21,6 +22,7 @@ export function update(state, dt, moveVec) {
   updateMeteors(state, dt);
   updateSingularities(state, dt);
   updatePickups(state, dt);
+  updateParticles(state, dt);
   updateEffects(state, dt);
   state.enemies = state.enemies.filter((e) => !e.dead);
   if (state.hero.hp <= 0) {
