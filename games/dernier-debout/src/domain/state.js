@@ -10,7 +10,7 @@ export function createState(seed = 1) {
     level: 1, xp: 0, xpNext: xpForLevel(1),
     hp: HERO_BASE.maxHp, maxHp: HERO_BASE.maxHp,
     kills: 0,
-    weapons: {}, // clé d'arme -> { level }
+    weapons: { lames: { level: 1 } }, // arme de départ : lames orbitales
     passives: {}, // clé de passif -> niveau
     stats: { ...HERO_BASE },
   };
@@ -33,7 +33,7 @@ export function createState(seed = 1) {
     singularities: [], // trous noirs actifs
     effects: [], // anneaux de nova, éclairs, explosions (visuel)
     floaters: [], // textes flottants
-    rt: {}, // état runtime par arme : { cd, angle }
+    rt: { lames: { cd: 0, angle: 0 } }, // état runtime par arme : { cd, angle }
   };
 }
 
