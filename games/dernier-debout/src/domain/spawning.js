@@ -3,6 +3,7 @@ import {
 } from "../config/balance.js";
 import { ENEMY_TYPES, ENEMY_UNLOCK_TIME, ELITE_MULT } from "../config/enemies.js";
 import { randomEdgePoint } from "../math/geometry.js";
+import { spawnBurst } from "./particles.js";
 
 // Intervalle d'apparition courant : de plus en plus court avec le temps.
 export function spawnInterval(time) {
@@ -51,5 +52,12 @@ function spawnEnemy(state, type, elite = false) {
     orbitCd: 0,
     slowUntil: 0,
     dead: false,
+  });
+  spawnBurst(state, pos.x, pos.y, {
+    count: elite ? 18 : 8,
+    speed: elite ? 150 : 80,
+    color: elite ? "#ff6b6b" : "#8ce99a",
+    size: elite ? 4 : 2.5,
+    ttl: 0.5,
   });
 }

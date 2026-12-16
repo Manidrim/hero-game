@@ -4,6 +4,7 @@ import { drawGems } from "./gems.js";
 import { drawSingularities, drawMeteors } from "./specials.js";
 import { drawProjectiles } from "./projectiles.js";
 import { drawEffects } from "./effects.js";
+import { drawParticles } from "./particles.js";
 import { drawEnemies } from "./enemies.js";
 import { drawHero } from "./hero.js";
 
@@ -16,6 +17,7 @@ export function draw(ctx, state) {
   drawMeteors(ctx, state);
   drawProjectiles(ctx, state);
   drawEffects(ctx, state);
+  drawParticles(ctx, state);
   drawEnemies(ctx, state);
   drawHero(ctx, state);
 }
