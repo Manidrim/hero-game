@@ -157,6 +157,45 @@ body {
   50% { transform: translateX(26px); }
 }
 
+.dd-thumb {
+  background: linear-gradient(135deg, #3d1630, #14081f);
+  overflow: hidden;
+}
+
+.dd-thumb .hero {
+  position: absolute;
+  left: 44%;
+  top: 34%;
+  z-index: 2;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.dd-thumb .dd-gem {
+  position: absolute;
+  right: 24%;
+  bottom: 22%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #4dd8ff;
+  box-shadow: 0 0 10px #4dd8ff;
+}
+
+.dd-thumb .foe { position: absolute; z-index: 1; animation: swarm 2.4s linear infinite; }
+.dd-thumb .f1 { left: 8%; top: 18%; }
+.dd-thumb .f2 { right: 10%; top: 12%; animation-delay: -0.8s; }
+.dd-thumb .f3 { left: 14%; bottom: 12%; animation-delay: -1.6s; }
+
+@keyframes swarm {
+  from { transform: translate(0, 0); }
+  to { transform: translate(38px, 26px); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
 .card-body {
   padding: 18px 20px 22px;
   display: flex;
