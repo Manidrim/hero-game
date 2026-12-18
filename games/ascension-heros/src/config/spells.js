@@ -10,9 +10,9 @@ export const SPELLS = {
     icon: "❄️",
     description: "Une pulsation de givre qui blesse et ralentit autour de toi.",
     levels: [
-      { damage: 12, cooldown: 3.4, range: 110, slowDuration: 1.2 },
-      { damage: 16, cooldown: 3.1, range: 125, slowDuration: 1.2 },
-      { damage: 21, cooldown: 2.8, range: 140, slowDuration: 1.2 },
+      { damage: 24, cooldown: 10, range: 110, slowDuration: 1.2 },
+      { damage: 32, cooldown: 10, range: 125, slowDuration: 1.2 },
+      { damage: 42, cooldown: 10, range: 140, slowDuration: 1.2 },
     ],
   },
   eclair: {
@@ -20,9 +20,9 @@ export const SPELLS = {
     icon: "⚡",
     description: "La foudre frappe l’ennemi le plus proche et saute de cible en cible.",
     levels: [
-      { damage: 13, cooldown: 1.7, range: 240, chains: 2, jump: 130 },
-      { damage: 17, cooldown: 1.55, range: 260, chains: 3, jump: 140 },
-      { damage: 22, cooldown: 1.4, range: 280, chains: 4, jump: 150 },
+      { damage: 26, cooldown: 10, range: 240, chains: 2, jump: 130 },
+      { damage: 34, cooldown: 10, range: 260, chains: 3, jump: 140 },
+      { damage: 44, cooldown: 10, range: 280, chains: 4, jump: 150 },
     ],
   },
   meteores: {
@@ -30,9 +30,9 @@ export const SPELLS = {
     icon: "☄️",
     description: "Des météores s’abattent sur les ennemis et infligent des dégâts de zone.",
     levels: [
-      { damage: 24, cooldown: 3, radius: 65, count: 1, delay: 0.8 },
-      { damage: 30, cooldown: 2.8, radius: 72, count: 2, delay: 0.8 },
-      { damage: 38, cooldown: 2.6, radius: 80, count: 2, delay: 0.7 },
+      { damage: 48, cooldown: 10, radius: 65, count: 1, delay: 0.8 },
+      { damage: 60, cooldown: 10, radius: 72, count: 2, delay: 0.8 },
+      { damage: 76, cooldown: 10, radius: 80, count: 2, delay: 0.7 },
     ],
   },
 };

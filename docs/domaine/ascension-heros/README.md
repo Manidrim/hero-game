@@ -92,7 +92,9 @@ J et Espace portent `attack`, tandis que K/L produisent des pressions unitaires
 implémentations reprennent les mécaniques de *Dernier Debout* adaptées aux
 entités rectangulaires de ce jeu. `aimX`/`aimY` porte la direction d’attaque
 dans les deux modes. Les projectiles sont avancés par pas de 8 px maximum pour
-ne pas traverser les cloisons fines.
+ne pas traverser les cloisons fines. `spell-pictos.js` et `spell-cooldown.js`
+actualisent l’anneau conique, les secondes restantes et l’infobulle de chaque
+sort à chaque frame, sans reconstruire les pictos lorsque seul le cooldown change.
 
 ## Progression et frame
 
@@ -129,11 +131,12 @@ les effets de sorts sans effacer leur progression dans le héros.
 - `difficulty.test.js` vérifie les multiplicateurs ×1/×3/×6, le doublement du
   niveau 2, les changements en cours de partie et le boss sur 25 graines dans
   les deux vues.
-- `progression.test.js`, `spells.test.js`, `keyboard.test.js` et `overlay.test.js`
-  couvrent la courbe d’XP, les choix empilés, la limite de deux sorts, les
-  améliorations, le soin de repli, les trois mécaniques, les recharges, le
-  ralentissement, J/K/L, la pause pendant les récompenses et l’écran initial de
-  difficulté.
+- `progression.test.js`, `spells.test.js`, `spell-pictos.test.js`,
+  `keyboard.test.js` et `overlay.test.js` couvrent la courbe d’XP, les choix
+  empilés, la limite de deux sorts, les améliorations, le soin de repli, les
+  trois mécaniques, les dégâts doublés, les recharges de 10 s, leur affichage
+  sur les icônes, le ralentissement, J/K/L, la pause pendant les récompenses et
+  l’écran initial de difficulté.
 - Une campagne de **25 parties complètes, 25 niveaux 2 isolés et 25 ordres
   alternatifs de coffres** est exécutée sans échec, boss inclus. Le temps simulé
   maximal est de 146,9 s sans exploration humaine ni combats.

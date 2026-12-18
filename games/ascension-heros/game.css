@@ -109,6 +109,32 @@ canvas {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 .spell-picto { min-width: 64px; border-color: #8b5cf6; }
+.spell-picto.cooling { border-color: #64748b; }
+.spell-picto-icon-wrap { position: relative; display: inline-flex; border-radius: 50%; }
+.spell-picto-icon-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: conic-gradient(#c4b5fd var(--cooldown-angle, 0deg), #334155 0);
+  opacity: 0;
+}
+.spell-picto.cooling .spell-picto-icon-wrap::before { opacity: 1; }
+.spell-picto-cooldown {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  white-space: nowrap;
+  background: rgba(5, 8, 24, 0.72);
+  border-radius: 50%;
+}
+.spell-picto-cooldown.hidden { display: none; }
 #weapon-picto-icon, .spell-picto-icon { font-size: 2.2rem; line-height: 1.1; }
 #weapon-picto-level, .spell-picto-level { color: #fde68a; font-size: 0.85rem; font-weight: 800; }
 .spell-picto-key { color: #c4b5fd; font-size: 0.75rem; font-weight: 900; }
