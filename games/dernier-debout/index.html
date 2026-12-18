@@ -17,6 +17,7 @@
       <span class="stat" title="Niveau">⭐ <b id="level">1</b></span>
       <span class="stat" title="Temps de survie">⏱️ <b id="time">0:00</b></span>
       <span class="stat" title="Éliminations">💀 <b id="kills">0</b></span>
+      <span class="stat" title="Éclats">✦ <b id="meta-currency">0</b></span>
       <span class="stat arsenal" id="arsenal" title="Armes possédées"></span>
     </div>
     <button id="reset" class="ghost">Recommencer</button>
@@ -39,7 +40,25 @@
       <div class="overlay-box">
         <h2 id="overlay-title">Dernier Debout</h2>
         <p id="overlay-text">Chargement…</p>
-        <button id="overlay-btn" class="primary">Jouer</button>
+        <div id="start-options" class="start-options">
+          <label>Héros<select id="hero-select"></select></label>
+          <label><span id="weapon-label-text">Arme de départ</span><select id="weapon-select"></select></label>
+          <label>Difficulté<select id="difficulty-select"></select></label>
+          <p id="hero-description" class="menu-description"></p>
+        </div>
+        <div id="overlay-rewards" class="overlay-rewards"></div>
+        <div class="overlay-actions">
+          <button id="overlay-btn" class="primary">Jouer</button>
+          <button id="progression-btn" class="ghost">🏆 Progression</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="progression-modal" class="overlay hidden">
+      <div class="overlay-box progression-box">
+        <h2>🏆 Ta progression</h2>
+        <div id="progression-content"></div>
+        <button id="progression-close" class="primary">Fermer</button>
       </div>
     </div>
   </div>

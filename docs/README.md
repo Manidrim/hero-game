@@ -28,7 +28,10 @@ docs/
 │   │   └── github-pages.md                # déploiement du site sur GitHub Pages
 │   ├── dernier-debout/
 │   │   ├── README.md                      # architecture du jeu d'arène vu du dessus
-│   │   └── cartes-niveau.md              # système de cartes de niveau (armes / passifs)
+│   │   ├── cartes-niveau.md              # système de cartes de niveau (armes / passifs)
+│   │   └── progression-meta.md           # intégration de la méta-progression
+│   ├── shared/
+│   │   └── progression.md                # domaine réutilisable par tous les jeux
 │   └── tower-defense/
 │       ├── architecture-modules.md        # découpage en modules ES (couches, flux de frame)
 │       ├── armes-du-heros.md              # système d'armes du héros (WEAPONS, switchWeapon)
@@ -40,7 +43,8 @@ docs/
     │   ├── regles-du-jeu.md               # règles : véhicules, ennemis, vagues, contrôles
     │   └── progression.md                 # progression du joueur (XP, talents, succès, records)
     ├── dernier-debout/
-    │   └── regles-du-jeu.md               # règles : arène, ennemis, niveaux, cartes, armes
+    │   ├── regles-du-jeu.md               # règles : arène, ennemis, niveaux, cartes, armes
+    │   └── progression.md                 # éclats, héros, difficultés, succès et records
     └── tower-defense/
         ├── armes-du-heros.md              # armes du héros (mitraillette/bazooka/sniper)
         └── controles.md                   # contrôles du jeu (ZQSD/WASD/flèches, souris)
@@ -62,6 +66,8 @@ docs/
 - [`camping-car-td/progression-meta.md`](domaine/camping-car-td/progression-meta.md)
   — méta-progression persistante : XP/niveaux, arbre de talents, succès et
   bonus, records par carte, sauvegarde `localStorage`.
+- [`shared/progression.md`](domaine/shared/progression.md)
+  — profil, succès, records, déblocages et persistance réutilisables par tous les jeux.
 - [`tower-defense/architecture-modules.md`](domaine/tower-defense/architecture-modules.md)
   — organisation du code en modules ES (couches config / domaine / rendu / UI /
   entrées), flux d'une frame, conventions et tests.
@@ -74,6 +80,8 @@ docs/
 - [`dernier-debout/cartes-niveau.md`](domaine/dernier-debout/cartes-niveau.md)
   — système de cartes de niveau : pool armes/passifs, tirage de 3 cartes,
   application des choix.
+- [`dernier-debout/progression-meta.md`](domaine/dernier-debout/progression-meta.md)
+  — intégration des profils partagés, récompenses, déblocages et écrans.
 - [`tower-defense/armes-du-heros.md`](domaine/tower-defense/armes-du-heros.md)
   — système d'armes du héros : table `WEAPONS`, statistiques effectives,
   déblocage par niveau et changement d'arme avec cooldown.
@@ -95,6 +103,8 @@ docs/
 - [`dernier-debout/regles-du-jeu.md`](metier/dernier-debout/regles-du-jeu.md)
   — règles de Dernier Debout du point de vue du joueur : arène, ennemis,
   niveaux et choix de cartes, les 7 armes et les 10 passifs.
+- [`dernier-debout/progression.md`](metier/dernier-debout/progression.md)
+  — éclats, héros, difficulté Intense, succès, records et sauvegarde locale.
 - [`tower-defense/armes-du-heros.md`](metier/tower-defense/armes-du-heros.md)
   — armes du héros du point de vue du joueur : mitraillette (base), bazooka
   (niveau 5), sniper (niveau 10) et changement d'arme.

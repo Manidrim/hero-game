@@ -1,12 +1,19 @@
 import { HERO_BASE } from "../config/balance.js";
 import { UPGRADES } from "../config/upgrades.js";
 
-// Calcule les statistiques effectives du héros à partir de ses passifs.
+// Calcule les stats à partir des passifs et des modificateurs du héros.
 // Les champs additifs (PV max, armure…) s'additionnent ; les champs
 // multiplicatifs (dégâts, vitesse…) se composent en pourcentage par niveau.
-export function computeStats(passives) {
+export function computeStats(passives, modifiers = {}) {
   const s = { ...HERO_BASE };
-  const mult = { speed: 1, damage: 1, cooldown: 1, range: 1, magnet: 1, xp: 1 };
+  s.maxHp += modifiers.maxHp || 0;
+  s.regen += modifiers.regen || 0;
+  s.armor += modifiers.armor || 0;
+  const mult = {
+    speed: modifiers.speedMult || 1,
+    damage: modifiers.damageMult || 1,
+    cooldown: 1, range: 1, magnet: 1, xp: 1,
+  };
   for (const [key, lvl] of Object.entries(passives)) {
     const per = UPGRADES[key] ? UPGRADES[key].perLevel : null;
     if (!per || lvl <= 0) continue;
@@ -21,6 +28,7 @@ export function computeStats(passives) {
     if (per.magnet) mult.magnet *= (1 + per.magnet) ** lvl;
     if (per.xp) mult.xp *= (1 + per.xp) ** lvl;
   }
+  s.maxHp = Math.max(1, s.maxHp);
   return {
     ...s,
     speed: HERO_BASE.speed * mult.speed,
@@ -36,7 +44,7 @@ export function computeStats(passives) {
 export function applyStats(state) {
   const hero = state.hero;
   const prevMax = hero.maxHp;
-  hero.stats = computeStats(hero.passives);
+  hero.stats = computeStats(hero.passives, hero.modifiers);
   hero.maxHp = hero.stats.maxHp;
   hero.hp = Math.min(hero.hp + (hero.maxHp - prevMax), hero.maxHp);
 }

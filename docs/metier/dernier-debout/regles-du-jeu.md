@@ -10,8 +10,8 @@ possible** : le score est ton temps de survie, ton niveau et tes
 ## Déroulement
 
 - Le héros se déplace avec **ZQSD / WASD / flèches** ; ses armes attaquent
-  **automatiquement**. Tu commences avec une **arme tirée au sort au hasard**
-  parmi les 7 (niveau 1) : chaque partie commence différemment.
+  **automatiquement**. Tu commences avec une **arme tirée au sort**
+  parmi les 7 (niveau 1) ; un déblocage permet de la choisir dans le menu.
 - Tuer un ennemi lâche des **gemmes d'XP** 💠 qui volent vers toi (rayon
   améliorable avec l'aimant).
 - À chaque **niveau**, le jeu se met en pause et te propose **3 cartes** :
@@ -40,3 +40,8 @@ possible** : le score est ton temps de survie, ton niveau et tes
 ❤️ Vitalité (+PV max) · 💚 Régénération · 👟 Vitesse · 💥 Dégâts ·
 ⚡ Cadence de tir · 🎯 Portée · 🧲 Aimant à XP · 🛡️ Armure ·
 ➕ Projectiles bonus · ✨ Gain d'XP
+
+## Entre les parties
+
+Des éclats, des héros, une difficulté Intense, des succès et des records sont
+déblocables et sauvegardés localement. Voir [progression](progression.md).
