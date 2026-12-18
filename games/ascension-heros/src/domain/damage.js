@@ -1,0 +1,23 @@
+import { HERO } from "../config/balance.js";
+
+export function damageEnemy(state, enemy, amount) {
+  if (enemy.dead) return false;
+  enemy.hp -= amount;
+  if (enemy.hp > 0) return false;
+  enemy.hp = 0;
+  enemy.dead = true;
+  state.hero.kills += 1;
+  return true;
+}
+
+export function damageHero(state, amount) {
+  const hero = state.hero;
+  if (hero.invulnerability > 0 || state.status === "lost") return false;
+  const absorbed = Math.min(hero.shield, amount);
+  hero.shield -= absorbed;
+  hero.hp = Math.max(0, hero.hp - (amount - absorbed));
+  hero.shieldDelay = HERO.shieldDelay;
+  hero.invulnerability = HERO.invulnerability;
+  if (hero.hp === 0) state.status = "lost";
+  return true;
+}

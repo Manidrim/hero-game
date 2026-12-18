@@ -116,6 +116,41 @@ body {
   to { transform: translateX(-160px); }
 }
 
+.ascension-thumb {
+  background: linear-gradient(160deg, #172554, #0f766e);
+  overflow: hidden;
+}
+
+.ascension-platform {
+  position: absolute;
+  left: 0;
+  width: 46%;
+  height: 8px;
+  background: #5eead4;
+  box-shadow: 0 5px 0 #293c55;
+}
+
+.ascension-platform.platform-one { bottom: 24px; }
+.ascension-platform.platform-two { left: 31%; bottom: 66px; width: 42%; }
+.ascension-platform.platform-three { left: 59%; bottom: 108px; width: 41%; }
+.ascension-hero { position: absolute; left: 19%; bottom: 34px; z-index: 2; animation: ascension-jump 2.2s ease-in-out infinite; }
+.ascension-chest { position: absolute; left: 48%; bottom: 75px; font-size: 2rem; z-index: 2; }
+.ascension-portal {
+  position: absolute;
+  right: 8%;
+  top: 15px;
+  width: 34px;
+  height: 66px;
+  border: 5px solid #2dd4bf;
+  border-radius: 50%;
+  box-shadow: 0 0 18px #2dd4bf;
+}
+
+@keyframes ascension-jump {
+  0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+  50% { transform: translate(70px, -42px) rotate(5deg); }
+}
+
 .soon-thumb {
   background: linear-gradient(135deg, #2b2f52, #14162e);
 }
