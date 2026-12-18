@@ -1,4 +1,5 @@
 import { HERO } from "../config/balance.js";
+import { xpForLevel } from "../config/progression.js";
 
 export function createHero(spawn, weapon) {
   return {
@@ -26,5 +27,9 @@ export function createHero(spawn, weapon) {
     jumpBuffer: 0,
     dropTimer: 0,
     kills: 0,
+    playerLevel: 1,
+    xp: 0,
+    xpNext: xpForLevel(1),
+    spells: [],
   };
 }

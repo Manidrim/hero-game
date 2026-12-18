@@ -13,7 +13,7 @@ export function pickStartingWeapon(rng, excludedWeapon = null) {
 }
 
 export function advanceLevel(state) {
-  if (state.levelNumber !== 1) return;
+  if (state.levelNumber !== 1 || state.pendingLevelUps > 0) return;
   const level = createTopLevel(state.seed);
   const previous = state.hero;
   const hero = createHero(level.spawn, previous.weapon);
@@ -24,6 +24,10 @@ export function advanceLevel(state) {
     maxShield: previous.maxShield,
     weaponLevel: previous.weaponLevel,
     kills: previous.kills,
+    playerLevel: previous.playerLevel,
+    xp: previous.xp,
+    xpNext: previous.xpNext,
+    spells: previous.spells.map((spell) => ({ ...spell, cooldown: 0 })),
   });
   applyLevel(state, level, hero);
   state.message = "Niveau 2 : le labyrinthe vu du dessus ! Z/Q/S/D pour te déplacer.";
@@ -34,7 +38,17 @@ export function createState(seed = 1, levelNumber = 1, excludedWeapon = null, di
   const rng = mulberry32(seed);
   const weapon = pickStartingWeapon(rng, excludedWeapon);
   const level = createSideLevel(seed);
-  const state = { seed, status: "ready", time: 0, message: "", messageTimer: 0, difficulty };
+  const state = {
+    seed,
+    status: "ready",
+    time: 0,
+    message: "",
+    messageTimer: 0,
+    difficulty,
+    spellRng: mulberry32((seed ^ 0x9e3779b9) >>> 0),
+    pendingLevelUps: 0,
+    levelUpOptions: [],
+  };
   applyLevel(state, level, createHero(level.spawn, weapon));
   if (levelNumber === 2) advanceLevel(state);
   return state;

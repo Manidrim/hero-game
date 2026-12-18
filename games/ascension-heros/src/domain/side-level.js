@@ -34,6 +34,7 @@ export function createSideLevel(seed) {
   return {
     mode: "side",
     levelNumber: 1,
+    hpMultiplier: SIDE_MAZE.hpMultiplier,
     bounds: { ...WORLD },
     spawn: { x: start.x + (start.w - HERO.width) / 2, y: start.y - HERO.height },
     platforms: [ground, ...obstacles],

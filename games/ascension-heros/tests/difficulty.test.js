@@ -4,7 +4,7 @@ import { damageEnemy } from "../src/domain/damage.js";
 import { setDifficulty } from "../src/domain/difficulty.js";
 import { updateExit } from "../src/domain/exit.js";
 import { advanceLevel, createState } from "../src/domain/state.js";
-import { makeState } from "./helpers.js";
+import { makeState, resolveLevelUps } from "./helpers.js";
 
 const multipliers = { facile: 1, normal: 3, difficile: 6 };
 
@@ -36,24 +36,29 @@ describe("difficulté", () => {
     expect(enemy.hp).toBe(baseMax / 2);
   });
 
-  it("conserve la difficulté lors du passage au niveau 2", () => {
-    const state = createState(1, 1, null, "normal");
-    advanceLevel(state);
-    expect(state.difficulty).toBe("normal");
-    for (const enemy of state.enemies) {
-      expect(enemy.maxHp).toBe(ENEMIES[enemy.type].hp * 3);
+  it("double les PV du niveau 2 en conservant la difficulté", () => {
+    for (const [difficulty, multiplier] of Object.entries(multipliers)) {
+      const state = createState(1, 1, null, difficulty);
+      advanceLevel(state);
+      expect(state.difficulty).toBe(difficulty);
+      for (const enemy of state.enemies) {
+        expect(enemy.maxHp).toBe(ENEMIES[enemy.type].hp * multiplier * 2);
+      }
     }
   });
 
-  it("applique aussi le multiplicateur au boss du portail", () => {
+  it("applique la difficulté et le niveau au boss du portail", () => {
     for (const [difficulty, multiplier] of Object.entries(multipliers)) {
-      const state = makeState(1, "epee", 1, difficulty);
-      state.chestsOpened = 3;
-      state.hero.x = state.exit.x;
-      state.hero.y = state.exit.y;
-      updateExit(state);
-      expect(state.boss.maxHp).toBe(600 * multiplier);
-      expect(state.boss.hp).toBe(600 * multiplier);
+      for (const levelNumber of [1, 2]) {
+        const state = makeState(1, "epee", levelNumber, difficulty);
+        const levelMultiplier = levelNumber === 1 ? 1 : 2;
+        state.chestsOpened = 3;
+        state.hero.x = state.exit.x;
+        state.hero.y = state.exit.y;
+        updateExit(state);
+        expect(state.boss.maxHp).toBe(600 * multiplier * levelMultiplier);
+        expect(state.boss.hp).toBe(600 * multiplier * levelMultiplier);
+      }
     }
   });
 
@@ -65,8 +70,9 @@ describe("difficulté", () => {
         state.hero.x = state.exit.x;
         state.hero.y = state.exit.y;
         updateExit(state);
-        expect(state.boss.maxHp).toBe(1800);
+        expect(state.boss.maxHp).toBe(levelNumber === 1 ? 1800 : 3600);
         damageEnemy(state, state.boss, state.boss.hp);
+        resolveLevelUps(state);
         updateExit(state);
         if (levelNumber === 1) expect(state.levelNumber).toBe(2);
         else expect(state.status).toBe("won");

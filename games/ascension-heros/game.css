@@ -51,7 +51,7 @@ body {
 .secondary { color: white; background: #0f766e; border: 0; border-radius: 9px; padding: 12px 24px; font: inherit; font-weight: 700; cursor: pointer; }
 .secondary:hover { background: #115e59; }
 .level-choice { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-.level-choice.hidden, #overlay-btn.hidden { display: none; }
+.level-choice.hidden, #overlay-btn.hidden, #level-up-choice.hidden { display: none; }
 
 .stats {
   display: flex;
@@ -71,6 +71,7 @@ body {
 .bar span { display: block; height: 100%; width: 100%; transition: width 0.12s; }
 .bar.hp span { background: linear-gradient(90deg, #f43f5e, #fb923c); }
 .bar.shield span { background: linear-gradient(90deg, #38bdf8, #2dd4bf); }
+.bar.xp span { background: linear-gradient(90deg, #a78bfa, #fbbf24); }
 
 .game-shell { width: min(960px, calc(100% - 24px)); margin: 0 auto 28px; }
 .objective { margin: 4px 0 10px; color: #c4b5fd; text-align: center; font-weight: 650; }
@@ -85,11 +86,18 @@ canvas {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
 }
 
-.weapon-picto {
+.power-pictos {
   position: absolute;
   top: 12px;
   right: 12px;
   z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+.spell-pictos { display: flex; gap: 8px; }
+.weapon-picto, .spell-picto {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -99,10 +107,11 @@ canvas {
   border: 1px solid #fbbf24;
   border-radius: 12px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-  pointer-events: none;
 }
-#weapon-picto-icon { font-size: 2.2rem; line-height: 1.1; }
-#weapon-picto-level { color: #fde68a; font-size: 0.85rem; font-weight: 800; }
+.spell-picto { min-width: 64px; border-color: #8b5cf6; }
+#weapon-picto-icon, .spell-picto-icon { font-size: 2.2rem; line-height: 1.1; }
+#weapon-picto-level, .spell-picto-level { color: #fde68a; font-size: 0.85rem; font-weight: 800; }
+.spell-picto-key { color: #c4b5fd; font-size: 0.75rem; font-weight: 900; }
 
 .overlay {
   position: absolute;
@@ -119,6 +128,21 @@ canvas {
 .overlay-box { max-width: 650px; padding: 28px; text-align: center; background: var(--panel); border: 1px solid #3d4a6c; border-radius: 16px; }
 .overlay-box h2 { margin: 0 0 12px; font-size: clamp(1.5rem, 4vw, 2.2rem); }
 .overlay-box p { color: var(--muted); line-height: 1.55; margin: 0 0 20px; }
+.level-up-choice { display: grid; gap: 10px; }
+.level-up-option {
+  display: grid;
+  gap: 6px;
+  padding: 12px 16px;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  background: var(--panel-2);
+  border: 1px solid #5b21b6;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.level-up-option:hover { border-color: var(--accent-2); background: #253458; }
+.level-up-option span { color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
 
 .message {
   position: absolute;

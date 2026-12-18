@@ -9,6 +9,8 @@ export function applyLevel(state, level, hero) {
   Object.assign(state, {
     mode: level.mode,
     levelNumber: level.levelNumber,
+    levelHpMultiplier: level.hpMultiplier ?? 1,
+    spellEffects: [],
     bounds: level.bounds,
     maze: level.maze,
     hero,
@@ -26,5 +28,5 @@ export function applyLevel(state, level, hero) {
     nextId,
     camera: createCamera(hero, level.bounds),
   });
-  applyDifficultyToEnemies(state);
+  applyDifficultyToEnemies(state, state.levelHpMultiplier);
 }

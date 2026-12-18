@@ -4,8 +4,8 @@ export function difficultyMultiplier(state) {
   return DIFFICULTIES[state.difficulty ?? DEFAULT_DIFFICULTY].hpMultiplier;
 }
 
-export function applyDifficultyToEnemies(state) {
-  const multiplier = difficultyMultiplier(state);
+export function applyDifficultyToEnemies(state, levelMultiplier = 1) {
+  const multiplier = difficultyMultiplier(state) * levelMultiplier;
   for (const enemy of state.enemies) {
     enemy.hp *= multiplier;
     enemy.maxHp *= multiplier;

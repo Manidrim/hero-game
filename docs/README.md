@@ -59,7 +59,7 @@ docs/
   vignettes dans `assets/home.css`, lien vers `games/<jeu>/index.html`.
 - [`ascension-heros/README.md`](domaine/ascension-heros/README.md)
   — architecture des deux niveaux : plan horizontal avec hub, labyrinthe
-  procédural vu du dessus, graphes connexes, difficultés, boss et tests de finition.
+  procédural vu du dessus, graphes connexes, difficultés, boss, XP, sorts et tests.
 - [`camping-car-td/cartes.md`](domaine/camping-car-td/cartes.md)
   — les 3 cartes du Camping-Car TD : définition des chemins, `pathSet` /
   `waypoints`, décor déterministe, sélecteur de carte.
@@ -94,8 +94,8 @@ docs/
 ### Métier (fonctionnel)
 
 - [`ascension-heros/regles-du-jeu.md`](metier/ascension-heros/regles-du-jeu.md)
-  — règles des deux labyrinthes : contrôles, sélection des niveaux, difficultés
-  ×1/×3/×6, boss des portails, armes, bouclier et garanties de finition.
+  — règles des deux labyrinthes : contrôles J/K/L, difficultés ×1/×3/×6,
+  PV doublés au niveau 2, boss, armes, XP, sorts, bouclier et finition.
 - [`camping-car-td/regles-du-jeu.md`](metier/camping-car-td/regles-du-jeu.md)
   — règles du Camping-Car TD du point de vue du joueur : objectif, boutique de
   véhicules, ennemis, vagues/boss/mode infini, contrôles.

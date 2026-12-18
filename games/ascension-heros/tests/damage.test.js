@@ -54,6 +54,17 @@ describe("dégâts et bouclier", () => {
     expect(state.floaters).toHaveLength(0);
   });
 
+  it("donne de l’expérience selon le type d’ennemi vaincu", () => {
+    const state = makeState();
+    const guard = addEnemy(state, { hp: 10 });
+    damageEnemy(state, guard, 20);
+    const bat = addEnemy(state, { type: "chauve-souris", hp: 10 });
+    damageEnemy(state, bat, 20);
+    expect(state.hero.xp).toBe(45);
+    expect(state.hero.playerLevel).toBe(1);
+    expect(state.status).toBe("playing");
+  });
+
   it("un ennemi vaincu ne compte qu’une seule fois", () => {
     const state = makeState();
     const enemy = addEnemy(state, { hp: 10 });

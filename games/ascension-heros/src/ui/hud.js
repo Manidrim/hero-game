@@ -1,5 +1,6 @@
 import { WEAPONS } from "../config/weapons.js";
 import { weaponCooldown, weaponDamage, weaponRange } from "../domain/weapon-stats.js";
+import { syncSpellPictos } from "./spell-pictos.js";
 
 export function formatTime(time) {
   const minutes = Math.floor(time / 60);
@@ -31,6 +32,9 @@ export function syncHud(el, state) {
   el.hpText.textContent = `${Math.ceil(hero.hp)} / ${hero.maxHp}`;
   el.shieldFill.style.width = `${100 * hero.shield / hero.maxShield}%`;
   el.shieldText.textContent = `${Math.ceil(hero.shield)} / ${hero.maxShield}`;
+  el.playerLevel.textContent = hero.playerLevel;
+  el.xpFill.style.width = `${100 * hero.xp / hero.xpNext}%`;
+  el.xpText.textContent = `${hero.xp} / ${hero.xpNext}`;
   el.weapon.textContent = `${weapon.icon} ${weapon.name} · niv. ${hero.weaponLevel} · ` +
     `${Math.round(weaponDamage(state))} dégâts · ${cooldown} s`;
   el.weapon.title = `Portée : ${Math.round(weaponRange(state))} px · ` +
@@ -38,6 +42,7 @@ export function syncHud(el, state) {
   el.weaponPictoIcon.textContent = weapon.icon;
   el.weaponPictoLevel.textContent = `Niv. ${hero.weaponLevel}`;
   el.weaponPicto.title = el.weapon.title;
+  syncSpellPictos(el, hero);
   el.level.textContent = `${state.levelNumber} / 2`;
   el.chests.textContent = `${state.chestsOpened} / ${state.chests.length}`;
   el.time.textContent = formatTime(state.time);

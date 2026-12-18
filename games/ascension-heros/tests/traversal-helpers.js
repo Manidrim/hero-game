@@ -1,7 +1,7 @@
 import { damageEnemy } from "../src/domain/damage.js";
 import { mazePath } from "../src/domain/maze-path.js";
 import { update } from "../src/domain/tick.js";
-import { cellCenter, NEUTRAL_INPUT } from "./helpers.js";
+import { cellCenter, NEUTRAL_INPUT, resolveLevelUps } from "./helpers.js";
 
 function objectivePath(state) {
   const { graph, objectives } = state.maze;
@@ -22,6 +22,7 @@ function direction(difference) {
 
 function defeatSpawnedBoss(state) {
   if (state.boss && !state.boss.dead) damageEnemy(state, state.boss, state.boss.hp);
+  resolveLevelUps(state);
 }
 
 function obstacleAhead(state, hero, move) {

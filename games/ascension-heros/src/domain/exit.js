@@ -3,7 +3,7 @@ import { spawnBoss } from "./boss.js";
 import { advanceLevel } from "./state.js";
 
 export function updateExit(state) {
-  if (!overlaps(state.hero, state.exit)) return;
+  if (state.pendingLevelUps > 0 || !overlaps(state.hero, state.exit)) return;
   if (state.chestsOpened < state.chests.length) {
     if (state.messageTimer <= 0) {
       state.message = `Le portail est scellé : ${state.chests.length - state.chestsOpened} coffre(s) restant(s).`;

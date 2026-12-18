@@ -51,6 +51,7 @@ export function createTopLevel(seed) {
   return {
     mode: "top",
     levelNumber: 2,
+    hpMultiplier: TOP_MAZE.hpMultiplier,
     bounds: topBounds(),
     spawn: centered(cells[objectives.start], HERO.width, HERO.height),
     platforms: [],

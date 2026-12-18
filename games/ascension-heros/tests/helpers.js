@@ -1,6 +1,19 @@
+import { chooseLevelUp } from "../src/domain/level-up.js";
 import { createState } from "../src/domain/state.js";
 
-export const NEUTRAL_INPUT = { move: 0, vertical: 0, jump: false, drop: false, attack: false };
+export const NEUTRAL_INPUT = {
+  move: 0,
+  vertical: 0,
+  jump: false,
+  drop: false,
+  attack: false,
+  spell1: false,
+  spell2: false,
+};
+
+export function resolveLevelUps(state) {
+  while (state.status === "levelup") chooseLevelUp(state, 0);
+}
 
 export function makeState(seed = 1, weapon = "epee", levelNumber = 1, difficulty = "facile") {
   const state = createState(seed, levelNumber, null, difficulty);

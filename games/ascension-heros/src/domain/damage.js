@@ -1,5 +1,7 @@
 import { HERO } from "../config/balance.js";
+import { XP_VALUES } from "../config/progression.js";
 import { addDamageFloater } from "./floaters.js";
+import { gainExperience } from "./progression.js";
 
 export function damageEnemy(state, enemy, amount) {
   if (enemy.dead) return false;
@@ -14,6 +16,7 @@ export function damageEnemy(state, enemy, amount) {
     state.message = "👑 Boss vaincu : le portail est ouvert !";
     state.messageTimer = 3;
   }
+  gainExperience(state, XP_VALUES[enemy.type] ?? 0);
   return true;
 }
 

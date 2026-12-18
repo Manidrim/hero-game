@@ -44,7 +44,7 @@ export function spawnBoss(state) {
   const definition = ENEMIES.boss;
   const spawn = state.mode === "top" ? topSpawn(state, definition) : sideSpawn(state, definition);
   const boss = createEnemy(spawn, state.nextId++, state.enemies.length, state.platforms);
-  const multiplier = difficultyMultiplier(state);
+  const multiplier = difficultyMultiplier(state) * (state.levelHpMultiplier ?? 1);
   boss.isBoss = true;
   boss.hp *= multiplier;
   boss.maxHp *= multiplier;

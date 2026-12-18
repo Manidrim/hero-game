@@ -23,19 +23,31 @@ avec exploration et combats. Un joueur qui connaît les chemins peut aller plus 
 | **Q / D** | Gauche / droite | Gauche / droite |
 | **Z** | Sauter les obstacles | Monter |
 | **S** | — | Descendre |
-| **Espace** | Utiliser l’arme | Utiliser l’arme |
+| **J / Espace** | Utiliser l’arme | Utiliser l’arme |
+| **K** | Utiliser le sort 1 | Utiliser le sort 1 |
+| **L** | Utiliser le sort 2 | Utiliser le sort 2 |
 | **Entrée** | Commencer ou rejouer | Commencer ou rejouer |
 
-Les flèches directionnelles et WASD sont des alias. Maintenir Espace enchaîne
-les attaques. Au niveau 2, la direction du dernier déplacement oriente les coups.
+Les flèches directionnelles et WASD sont des alias. Maintenir J ou Espace enchaîne
+les attaques. K et L déclenchent les sorts par pression unitaire, sans répétition
+automatique. Au niveau 2, la direction du dernier déplacement oriente les coups.
 
 ## Difficulté et boss
 
-| Difficulté | Garde | Chauve-souris | Boss |
+| Difficulté | Garde du niveau 1 | Chauve-souris du niveau 1 | Boss du niveau 1 |
 | --- | ---: | ---: | ---: |
 | **Facile ×1** | 70 PV | 40 PV | 600 PV |
 | **Normal ×3** | 210 PV | 120 PV | 1 800 PV |
 | **Difficile ×6** | 420 PV | 240 PV | 3 600 PV |
+
+Le niveau 2 applique un multiplicateur supplémentaire **×2** à tous les ennemis,
+boss compris, afin de tenir compte de la progression acquise au niveau 1 :
+
+| Difficulté | Garde du niveau 2 | Chauve-souris du niveau 2 | Boss du niveau 2 |
+| --- | ---: | ---: | ---: |
+| **Facile ×1** | 140 PV | 80 PV | 1 200 PV |
+| **Normal ×3** | 420 PV | 240 PV | 3 600 PV |
+| **Difficile ×6** | 840 PV | 480 PV | 7 200 PV |
 
 Facile est sélectionné par défaut. Les boutons permettent de changer de
 difficulté pendant la partie : les PV actuels et maximaux sont ajustés au
@@ -44,7 +56,8 @@ d’une réinitialisation.
 
 Après les trois coffres, toucher le portail fait apparaître le **Gardien du
 portail**. Il ne peut apparaître qu’une fois. Le portail reste verrouillé
-jusqu’à sa défaite, puis permet de passer au niveau suivant ou de gagner.
+jusqu’à sa défaite et aux éventuels choix de niveau, puis permet de passer au
+niveau suivant ou de gagner.
 
 L’icône de l’arme et son niveau sont affichés en grand en haut à droite du
 canvas. Le HUD indique aussi ses dégâts, sa portée et sa recharge.
@@ -78,6 +91,31 @@ retrouver celle de la partie précédente :
 Sans cible proche, le pistolet tire dans la direction du héros. Les projectiles
 s’arrêtent sur les plateformes et les cloisons.
 
+## Expérience et sorts
+
+Chaque élimination donne **20 XP** pour un garde, **25 XP** pour une
+chauve-souris et **150 XP** pour un boss. Le premier niveau de héros demande
+**60 XP**, puis chaque palier ajoute **40 XP** au précédent (100, 140, 180…).
+
+À chaque niveau gagné, le jeu se met en pause et propose jusqu’à **trois choix
+aléatoires** : nouveau sort si un emplacement est libre, ou amélioration d’un
+sort équipé. Le héros peut équiper **2 sorts maximum**, chacun jusqu’au
+**niveau 3**. Si tous les sorts sont déjà au maximum, un **soin complet** est
+proposé pour éviter tout blocage. L’expérience, les niveaux et les sorts sont
+conservés au passage au niveau 2 ; seuls les effets en cours sont réinitialisés.
+
+Les trois sorts reprennent les mécaniques de *Dernier Debout* :
+
+| Sort | Effet | Dégâts aux niveaux 1 → 3 | Recharge aux niveaux 1 → 3 |
+| --- | --- | ---: | ---: |
+| ❄️ **Nova de givre** | Zone autour du héros et ralentissement à 45 % pendant 1,2 s | 12 → 16 → 21 | 3,4 → 3,1 → 2,8 s |
+| ⚡ **Chaîne d’éclairs** | Cible proche puis sauts vers 3 → 4 → 5 cibles | 13 → 17 → 22 | 1,7 → 1,55 → 1,4 s |
+| ☄️ **Pluie de météores** | Cercles de visée, impacts retardés et dégâts de zone | 24 → 30 → 38 | 3 → 2,8 → 2,6 s |
+
+La barre d’XP et le niveau du héros sont visibles dans le HUD. Les pictos des
+sorts équipés, avec leurs touches K/L et leur niveau, apparaissent à gauche du
+picto de l’arme en haut à droite du canvas.
+
 ## Vie et bouclier
 
 Le héros a **100 PV** et **60 points de bouclier**. Le bouclier absorbe les
@@ -92,8 +130,8 @@ La partie est perdue lorsque les PV tombent à zéro.
 - Chaque coffre ajoute **+50 % de dégâts de base**, **+8 % de portée** et
   **−8 % de recharge**, rend **25 PV** et recharge complètement le bouclier.
   Le HUD affiche les valeurs actuelles et chaque impact affiche ses dégâts.
-- Le passage au niveau 2 conserve l’arme, ses améliorations et les éliminations,
-  rend jusqu’à **50 PV** et recharge le bouclier.
+- Le passage au niveau 2 conserve l’arme, ses améliorations, les éliminations,
+  l’expérience et les sorts, rend jusqu’à **50 PV** et recharge le bouclier.
 - Après les six coffres d’une partie complète, l’arme atteint le niveau 7.
 
 ## Ennemis

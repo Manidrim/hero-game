@@ -1,6 +1,7 @@
 import { ENEMIES, ENEMY_ATTACK_COOLDOWN } from "../config/enemies.js";
 import { center, overlaps } from "../math/geometry.js";
 import { damageHero } from "./damage.js";
+import { enemySpeed } from "./enemy-factory.js";
 import { moveTopBody } from "./top-physics.js";
 
 function moveEnemy(state, enemy, dt) {
@@ -10,11 +11,12 @@ function moveEnemy(state, enemy, dt) {
   const dx = hero.x - position.x;
   const dy = hero.y - position.y;
   const distance = Math.hypot(dx, dy);
+  const speed = enemySpeed(state, enemy);
   if (distance < definition.aggro && distance > 0) {
-    enemy.vx = dx / distance * definition.speed;
-    enemy.vy = dy / distance * definition.speed;
+    enemy.vx = dx / distance * speed;
+    enemy.vy = dy / distance * speed;
   } else {
-    enemy.vx = enemy.direction * definition.speed * 0.35;
+    enemy.vx = enemy.direction * speed * 0.35;
     enemy.vy = 0;
   }
   moveTopBody(state, enemy, dt);

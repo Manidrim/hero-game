@@ -5,7 +5,7 @@ import { updateCamera } from "../src/domain/camera.js";
 import { updateChests } from "../src/domain/chests.js";
 import { damageEnemy } from "../src/domain/damage.js";
 import { updateExit } from "../src/domain/exit.js";
-import { addEnemy, makeState } from "./helpers.js";
+import { addEnemy, makeState, resolveLevelUps } from "./helpers.js";
 
 describe("coffres et portail", () => {
   it("un garde proche empêche l’ouverture jusqu’à sa défaite", () => {
@@ -76,6 +76,7 @@ describe("coffres et portail", () => {
     expect(state.enemies).toHaveLength(1);
     damageEnemy(state, boss, boss.hp);
     expect(state.bossDefeated).toBe(true);
+    resolveLevelUps(state);
     updateExit(state);
     expect(state.levelNumber).toBe(2);
     expect(state.mode).toBe("top");
@@ -93,6 +94,7 @@ describe("coffres et portail", () => {
     expect(state.status).toBe("playing");
     expect(state.boss.isBoss).toBe(true);
     damageEnemy(state, state.boss, state.boss.hp);
+    resolveLevelUps(state);
     updateExit(state);
     expect(state.status).toBe("won");
   });

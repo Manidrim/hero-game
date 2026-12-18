@@ -1,6 +1,7 @@
 import { ENEMIES } from "../config/enemies.js";
 import { PHYSICS } from "../config/world.js";
 import { center } from "../math/geometry.js";
+import { enemySpeed } from "./enemy-factory.js";
 import { moveBody } from "./physics.js";
 
 export function updateWalker(state, enemy, dt) {
@@ -14,7 +15,7 @@ export function updateWalker(state, enemy, dt) {
   }
   if (enemy.x <= enemy.minX) enemy.direction = 1;
   if (enemy.x + enemy.w >= enemy.maxX) enemy.direction = -1;
-  enemy.vx = enemy.direction * definition.speed;
+  enemy.vx = enemy.direction * enemySpeed(state, enemy);
   enemy.vy = Math.min(PHYSICS.maxFallSpeed, enemy.vy + PHYSICS.gravity * dt);
   moveBody(state, enemy, dt);
   enemy.x = Math.max(enemy.minX, Math.min(enemy.x, enemy.maxX - enemy.w));

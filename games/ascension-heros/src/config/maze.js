@@ -26,6 +26,7 @@ export const SIDE_SPAWN_ZONES = [
 ];
 
 export const SIDE_MAZE = {
+  hpMultiplier: 1,
   groundY: 2280,
   pointSize: 40,
   obstacleWidth: 50,
@@ -34,6 +35,7 @@ export const SIDE_MAZE = {
 };
 
 export const TOP_MAZE = {
+  hpMultiplier: 2,
   cols: 16,
   rows: 10,
   cellSize: 140,

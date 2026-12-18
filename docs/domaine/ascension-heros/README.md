@@ -8,12 +8,19 @@ domaine ne connaît ni le DOM ni le canvas.
 
 ```
 games/ascension-heros/src/
-├── config/    monde, équilibrage, armes, ennemis et constantes des labyrinthes
+├── config/    monde, armes, ennemis, XP, sorts et constantes des labyrinthes
 ├── math/      géométrie, RNG seedé et mélange de Fisher-Yates
 ├── domain/
 │   ├── maze-generation.js    graphe parfait connexe par DFS aléatoire
 │   ├── maze-path.js          distances BFS, chemins et choix des objectifs
 │   ├── difficulty.js         multiplicateurs de PV et changements en cours
+│   ├── progression.js        gains d’XP et paliers de niveau du héros
+│   ├── level-up.js           pause, application des récompenses et sorts
+│   ├── level-up-options.js   tirage aléatoire des nouveaux sorts/améliorations
+│   ├── spells.js             touches K/L, recharges et aiguillage des sorts
+│   ├── spell-nova.js         zone de givre et ralentissement
+│   ├── spell-chain.js        chaîne de cibles successives
+│   ├── spell-meteors.js      impacts retardés et dégâts de zone
 │   ├── boss.js               apparition du Gardien près de chaque portail
 │   ├── side-maze.js          chemin garanti et branches du niveau 1
 │   ├── side-level.js         plateformes, coffres et ennemis du niveau 1
@@ -63,34 +70,51 @@ games/ascension-heros/src/
 
 `config/difficulty.js` définit les multiplicateurs Facile ×1, Normal ×3 et
 Difficile ×6, avec Facile par défaut. `applyLevel` les applique aux ennemis
-nouvellement créés. `setDifficulty` ajuste les PV actuels et maximaux au
-prorata lors d’un changement en cours de partie, sans réinitialiser le niveau.
+nouvellement créés, avec le multiplicateur de niveau porté par `level-state.js` :
+`SIDE_MAZE.hpMultiplier = 1` et `TOP_MAZE.hpMultiplier = 2`. `setDifficulty`
+ajuste les PV actuels et maximaux au prorata lors d’un changement en cours de
+partie, sans réinitialiser le niveau ni modifier le multiplicateur de niveau.
 
 `updateExit` exige les trois coffres puis appelle `spawnBoss`. Le boss utilise
-la définition `ENEMIES.boss` (600 PV de base), reçoit le multiplicateur actif et
-rejoint le tableau des ennemis pour être ciblé par les armes. `damageEnemy`
-marque `bossDefeated` à sa mort ; seul cet état permet la progression ou la
-victoire. `applyLevel` réinitialise le boss pour le niveau suivant.
+la définition `ENEMIES.boss` (600 PV de base), reçoit le multiplicateur de
+difficulté × celui du niveau et rejoint le tableau des ennemis pour être ciblé
+par les armes et les sorts. `damageEnemy` marque `bossDefeated` à sa mort et
+donne l’XP ; seul cet état, après choix des récompenses en attente, permet la
+progression ou la victoire. `applyLevel` réinitialise le boss pour le niveau
+suivant.
 
 ## Contrôles et combat
 
 Le niveau 1 utilise `move` et `jump` pour Q/D et Z sur son plan unique. Le niveau
 2 utilise aussi `vertical` pour Z/Q/S/D. Les flèches et WASD sont des alias.
-`aimX`/`aimY` porte la direction d’attaque dans les deux modes. Les projectiles
-sont avancés par pas de 8 px maximum pour ne pas traverser les cloisons fines.
+J et Espace portent `attack`, tandis que K/L produisent des pressions unitaires
+`spell1`/`spell2`. `updateSpells` gère les recharges et les météores ; les trois
+implémentations reprennent les mécaniques de *Dernier Debout* adaptées aux
+entités rectangulaires de ce jeu. `aimX`/`aimY` porte la direction d’attaque
+dans les deux modes. Les projectiles sont avancés par pas de 8 px maximum pour
+ne pas traverser les cloisons fines.
 
 ## Progression et frame
 
 `applyLevel` installe les plateformes ou les murs, les ennemis, les coffres, la
 caméra et le héros. `advanceLevel` conserve l’arme, ses niveaux, les PV, les
-éliminations et le temps, puis charge le niveau 2. Au lancement, `syncOverlay`
-affiche « Choisis ton niveau » et les boutons `chooseLevelOne`/`chooseLevelTwo`.
-Les menus du haut restent câblés sur `resetState` pour changer de niveau ou de
-difficulté pendant les tests de level design.
+éliminations, l’XP et les sorts, puis charge le niveau 2. Au lancement,
+`syncOverlay` affiche « Choisis ton niveau » et les boutons
+`chooseLevelOne`/`chooseLevelTwo`. Les menus du haut restent câblés sur
+`resetState` pour changer de niveau ou de difficulté pendant les tests de level
+design.
+
+`gainExperience` applique la courbe de `config/progression.js` et empile les
+niveaux gagnés dans `pendingLevelUps`. `openLevelUp` pose `status = "levelup"` ;
+`level-up-options.js` tire les récompenses avec un RNG dédié et `chooseLevelUp`
+applique le choix avant de reprendre ou d’ouvrir le palier suivant. Le portail
+reste bloqué tant que des choix sont en attente. Un soin complet sert de repli
+lorsque les deux sorts sont au niveau maximal.
 
 `update` aiguille le déplacement et les ennemis selon `state.mode`, puis exécute
-les armes, projectiles, coffres, portail, effets et caméra. Les états `ready`,
-`won` et `lost` figent le domaine.
+les armes, sorts, projectiles, coffres, portail, effets et caméra. Les états
+`ready`, `levelup`, `won` et `lost` figent le domaine. `applyLevel` réinitialise
+les effets de sorts sans effacer leur progression dans le héros.
 
 ## Garantie de finition et tests
 
@@ -100,9 +124,13 @@ les armes, projectiles, coffres, portail, effets et caméra. Les états `ready`,
 - `traversal.test.js` utilise les vraies fonctions de mouvement et de collision
   pour ouvrir les coffres et franchir les portails. Il enchaîne les deux niveaux,
   teste deux ordres de coffres au niveau 1 et parcourt le niveau 2 sur trois graines.
-- `difficulty.test.js` vérifie les multiplicateurs ×1/×3/×6, les changements
-  en cours de partie et l’apparition puis la défaite du boss sur 25 graines dans
+- `difficulty.test.js` vérifie les multiplicateurs ×1/×3/×6, le doublement du
+  niveau 2, les changements en cours de partie et le boss sur 25 graines dans
   les deux vues.
+- `progression.test.js`, `spells.test.js` et `keyboard.test.js` couvrent la
+  courbe d’XP, les choix empilés, la limite de deux sorts, les améliorations,
+  le soin de repli, les trois mécaniques, les recharges, le ralentissement, J/K/L
+  et la pause pendant les récompenses.
 - Une campagne de **25 parties complètes, 25 niveaux 2 isolés et 25 ordres
   alternatifs de coffres** est exécutée sans échec, boss inclus. Le temps simulé
   maximal est de 146,9 s sans exploration humaine ni combats.

@@ -1,4 +1,5 @@
 import { ENEMIES } from "../config/enemies.js";
+import { SLOW_MULTIPLIER } from "../config/spells.js";
 
 export function createEnemy(spawn, id, index, platforms) {
   const definition = ENEMIES[spawn.type];
@@ -21,6 +22,12 @@ export function createEnemy(spawn, id, index, platforms) {
     maxX: spawn.maxX,
     phase: index * 0.73,
     attackCooldown: 0,
+    slowUntil: 0,
     dead: false,
   };
+}
+
+export function enemySpeed(state, enemy) {
+  const slowed = state.time < (enemy.slowUntil ?? 0);
+  return ENEMIES[enemy.type].speed * (slowed ? SLOW_MULTIPLIER : 1);
 }

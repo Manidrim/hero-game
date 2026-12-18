@@ -25,6 +25,7 @@
   <section class="stats" aria-label="Statistiques de la partie">
     <span class="stat">❤️ <span class="bar hp"><span id="hp-fill"></span></span> <b id="hp-text"></b></span>
     <span class="stat">🛡️ <span class="bar shield"><span id="shield-fill"></span></span> <b id="shield-text"></b></span>
+    <span class="stat">⭐ Niv. <b id="player-level">1</b> <span class="bar xp"><span id="xp-fill"></span></span> <b id="xp-text">0 / 60</b></span>
     <span class="stat" id="weapon"></span>
     <span class="stat">🗺️ Niveau <b id="level">1 / 2</b></span>
     <span class="stat">📦 <b id="chests">0 / 3</b></span>
@@ -36,9 +37,12 @@
     <p id="objective" class="objective"></p>
     <div class="board-wrap">
       <canvas id="game" width="960" height="600" aria-label="Labyrinthe en vue de côté ou vu du dessus"></canvas>
-      <div id="weapon-picto" class="weapon-picto" aria-label="Arme actuelle">
-        <span id="weapon-picto-icon">🗡️</span>
-        <span id="weapon-picto-level">Niv. 1</span>
+      <div class="power-pictos">
+        <div id="spell-pictos" class="spell-pictos" aria-label="Sorts équipés"></div>
+        <div id="weapon-picto" class="weapon-picto" aria-label="Arme actuelle">
+          <span id="weapon-picto-icon">🗡️</span>
+          <span id="weapon-picto-level">Niv. 1</span>
+        </div>
       </div>
       <div id="message" class="message" aria-live="polite"></div>
       <div id="overlay" class="overlay">
@@ -49,6 +53,7 @@
             <button id="choose-level-one" class="primary">Niveau 1 · Vue de côté</button>
             <button id="choose-level-two" class="secondary">Niveau 2 · Vue du dessus</button>
           </div>
+          <div id="level-up-choice" class="level-up-choice hidden"></div>
           <button id="overlay-btn" class="primary hidden">Rejouer</button>
         </div>
       </div>
@@ -56,10 +61,11 @@
     <div class="controls" aria-label="Contrôles">
       <span><kbd>Q</kbd><kbd>D</kbd> Gauche / droite</span>
       <span>Niveau 1 : <kbd>Z</kbd> Sauter les obstacles</span>
-      <span><kbd>Espace</kbd> Utiliser l’arme</span>
+      <span><kbd>J</kbd> ou <kbd>Espace</kbd> Utiliser l’arme</span>
+      <span><kbd>K</kbd> Sort 1 · <kbd>L</kbd> Sort 2</span>
       <span>Niveau 2 : <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> Haut / gauche / bas / droite</span>
     </div>
-    <p class="hint">Les flèches et WASD fonctionnent aussi. Maintiens Espace pour enchaîner les attaques.</p>
+    <p class="hint">Les flèches et WASD fonctionnent aussi. Maintiens J ou Espace pour enchaîner les attaques.</p>
   </main>
 
   <script type="module" src="src/main.js"></script>
