@@ -26,6 +26,8 @@ docs/
 │   │   └── progression-meta.md            # XP/niveaux, talents, succès, records, localStorage
 │   ├── deploiement/
 │   │   └── github-pages.md                # déploiement du site sur GitHub Pages
+│   ├── hero-rush/
+│   │   └── README.md                      # architecture du jeu latéral à plateformes
 │   ├── dernier-debout/
 │   │   ├── README.md                      # architecture du jeu d'arène vu du dessus
 │   │   └── cartes-niveau.md              # système de cartes de niveau (armes / passifs)
@@ -41,6 +43,8 @@ docs/
     │   └── progression.md                 # progression du joueur (XP, talents, succès, records)
     ├── dernier-debout/
     │   └── regles-du-jeu.md               # règles : arène, ennemis, niveaux, cartes, armes
+    ├── hero-rush/
+    │   └── regles-du-jeu.md               # règles : course, saut, caméra et combat partagé
     └── tower-defense/
         ├── armes-du-heros.md              # armes du héros (mitraillette/bazooka/sniper)
         └── controles.md                   # contrôles du jeu (ZQSD/WASD/flèches, souris)
@@ -68,6 +72,8 @@ docs/
 - [`deploiement/github-pages.md`](domaine/deploiement/github-pages.md)
   — déploiement automatique du site sur GitHub Pages via GitHub Actions
   (URL de test publique reflétant `main`).
+- [`hero-rush/README.md`](domaine/hero-rush/README.md)
+  — architecture du jeu latéral : plateformes, gravité, caméra et combat partagé.
 - [`dernier-debout/README.md`](domaine/dernier-debout/README.md)
   — architecture du jeu d'arène vu du dessus : couches, modules du domaine,
   flux de frame, RNG seedé.
@@ -95,6 +101,8 @@ docs/
 - [`dernier-debout/regles-du-jeu.md`](metier/dernier-debout/regles-du-jeu.md)
   — règles de Dernier Debout du point de vue du joueur : arène, ennemis,
   niveaux et choix de cartes, les 7 armes et les 10 passifs.
+- [`hero-rush/regles-du-jeu.md`](metier/hero-rush/regles-du-jeu.md)
+  — règles de Hero Rush : course, saut, plateformes, caméra et progression.
 - [`tower-defense/armes-du-heros.md`](metier/tower-defense/armes-du-heros.md)
   — armes du héros du point de vue du joueur : mitraillette (base), bazooka
   (niveau 5), sniper (niveau 10) et changement d'arme.
