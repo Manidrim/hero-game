@@ -1,7 +1,9 @@
 import { HERO } from "../config/balance.js";
+import { addDamageFloater } from "./floaters.js";
 
 export function damageEnemy(state, enemy, amount) {
   if (enemy.dead) return false;
+  addDamageFloater(state, enemy, amount);
   enemy.hp -= amount;
   if (enemy.hp > 0) return false;
   enemy.hp = 0;

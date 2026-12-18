@@ -22,7 +22,8 @@ function syncUI() {
 }
 
 function startLevel(levelNumber) {
-  resetState(state, randomSeed(), levelNumber);
+  const previousWeapon = state.hero.weapon;
+  resetState(state, randomSeed(), levelNumber, previousWeapon);
   state.status = "playing";
   keyboard.clear();
   syncUI();

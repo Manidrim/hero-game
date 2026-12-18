@@ -4,6 +4,7 @@ import { drawChests } from "./chests.js";
 import { drawEffects } from "./effects.js";
 import { drawEnemies } from "./enemies.js";
 import { drawExit } from "./exit.js";
+import { drawFloaters } from "./floaters.js";
 import { drawHero } from "./hero.js";
 import { drawPlatforms } from "./platforms.js";
 import { drawProjectiles } from "./projectiles.js";
@@ -29,5 +30,6 @@ export function draw(ctx, state) {
     drawHero(ctx, state);
   }
   drawEffects(ctx, state);
+  drawFloaters(ctx, state);
   ctx.restore();
 }

@@ -13,7 +13,8 @@ export function syncOverlay(el, state) {
     el.overlayTitle.textContent = "L’Ascension du Héros — 2 labyrinthes";
     el.overlayText.textContent = `Arme tirée au sort : ${weapon.icon} ${weapon.name}. ` +
       `${controls}, Espace pour attaquer. Ouvre les 3 coffres puis rejoins le portail. ` +
-      "Choisis directement un niveau avec les boutons du haut, ou enchaîne-les depuis le niveau 1.";
+      "Choisis directement un niveau avec les boutons du haut, ou enchaîne-les depuis le niveau 1. " +
+      "L’arme change à chaque nouvelle partie.";
     el.overlayBtn.textContent = `Commencer le niveau ${state.levelNumber}`;
     return;
   }

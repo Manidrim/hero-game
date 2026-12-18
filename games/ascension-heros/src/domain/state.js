@@ -6,8 +6,9 @@ import { applyLevel } from "./level-state.js";
 import { createSideLevel } from "./side-level.js";
 import { createTopLevel } from "./top-level.js";
 
-export function pickStartingWeapon(rng) {
-  return WEAPON_KEYS[Math.floor(rng() * WEAPON_KEYS.length)];
+export function pickStartingWeapon(rng, excludedWeapon = null) {
+  const available = WEAPON_KEYS.filter((weapon) => weapon !== excludedWeapon);
+  return available[Math.floor(rng() * available.length)];
 }
 
 export function advanceLevel(state) {
@@ -28,9 +29,9 @@ export function advanceLevel(state) {
   state.messageTimer = 4;
 }
 
-export function createState(seed = 1, levelNumber = 1) {
+export function createState(seed = 1, levelNumber = 1, excludedWeapon = null) {
   const rng = mulberry32(seed);
-  const weapon = pickStartingWeapon(rng);
+  const weapon = pickStartingWeapon(rng, excludedWeapon);
   const level = createSideLevel(seed);
   const state = { seed, status: "ready", time: 0, message: "", messageTimer: 0 };
   applyLevel(state, level, createHero(level.spawn, weapon));
@@ -38,6 +39,6 @@ export function createState(seed = 1, levelNumber = 1) {
   return state;
 }
 
-export function resetState(state, seed = 1, levelNumber = 1) {
-  Object.assign(state, createState(seed, levelNumber));
+export function resetState(state, seed = 1, levelNumber = 1, excludedWeapon = null) {
+  Object.assign(state, createState(seed, levelNumber, excludedWeapon));
 }

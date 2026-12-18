@@ -18,6 +18,7 @@ export function applyLevel(state, level, hero) {
     exit: level.exit,
     projectiles: [],
     effects: [],
+    floaters: [],
     chestsOpened: 0,
     nextId,
     camera: createCamera(hero, level.bounds),

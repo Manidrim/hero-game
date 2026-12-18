@@ -10,7 +10,7 @@ function openChest(state, chest) {
   hero.hp = Math.min(hero.maxHp, hero.hp + CHEST.heal);
   hero.shield = hero.maxShield;
   hero.shieldDelay = 0;
-  state.message = `Coffre ${state.chestsOpened}/3 : arme améliorée et héros soigné !`;
+  state.message = `Arme niv. ${hero.weaponLevel} : +50 % dégâts de base, +8 % portée, recharge réduite !`;
   state.messageTimer = 3;
 }
 

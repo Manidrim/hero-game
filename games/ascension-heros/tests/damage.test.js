@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { HERO } from "../src/config/balance.js";
 import { damageEnemy, damageHero } from "../src/domain/damage.js";
+import { updateFloaters } from "../src/domain/floaters.js";
 import { updateShield } from "../src/domain/shield.js";
 import { addEnemy, makeState } from "./helpers.js";
 
@@ -42,6 +43,15 @@ describe("dégâts et bouclier", () => {
     damageHero(state, 20);
     expect(state.hero.hp).toBe(0);
     expect(state.status).toBe("lost");
+  });
+
+  it("affiche les dégâts puis efface le texte flottant", () => {
+    const state = makeState();
+    const enemy = addEnemy(state, { hp: 100, maxHp: 100 });
+    damageEnemy(state, enemy, 20);
+    expect(state.floaters[0].text).toBe("-20");
+    updateFloaters(state, 1);
+    expect(state.floaters).toHaveLength(0);
   });
 
   it("un ennemi vaincu ne compte qu’une seule fois", () => {

@@ -42,7 +42,8 @@ les attaques. Au niveau 2, la direction du dernier déplacement oriente les coup
 
 ## Arme aléatoire
 
-Chaque nouvelle partie commence avec une arme tirée au sort :
+Chaque nouvelle partie commence avec une arme tirée au sort, sans jamais
+retrouver celle de la partie précédente :
 
 | Arme | Comportement | Dégâts de base | Recharge | Portée |
 | --- | --- | ---: | ---: | ---: |
@@ -64,8 +65,9 @@ La partie est perdue lorsque les PV tombent à zéro.
 
 - Au **niveau 1**, les gardes proches doivent être vaincus avant l’ouverture.
 - Au **niveau 2**, les ennemis sont optionnels et ne bloquent jamais les coffres.
-- Chaque coffre améliore l’arme de **+25 % de dégâts de base**, rend **25 PV**
-  et recharge complètement le bouclier.
+- Chaque coffre ajoute **+50 % de dégâts de base**, **+8 % de portée** et
+  **−8 % de recharge**, rend **25 PV** et recharge complètement le bouclier.
+  Le HUD affiche les valeurs actuelles et chaque impact affiche ses dégâts.
 - Le passage au niveau 2 conserve l’arme, ses améliorations et les éliminations,
   rend jusqu’à **50 PV** et recharge le bouclier.
 - Après les six coffres d’une partie complète, l’arme atteint le niveau 7.

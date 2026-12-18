@@ -14,6 +14,17 @@ export const HERO = {
   dropTime: 0.28,
 };
 
-export const CHEST = { width: 46, height: 38, heal: 25, powerStep: 0.25, guardRadius: 260 };
+export const CHEST = {
+  width: 46,
+  height: 38,
+  heal: 25,
+  guardRadius: 260,
+  powerStep: 0.5,
+  cooldownStep: 0.08,
+  rangeStep: 0.08,
+  minCooldownMultiplier: 0.5,
+};
+
+export const DAMAGE_FLOATER = { ttl: 0.75, riseSpeed: 35 };
 export const CAMERA = { smoothing: 8 };
 export const LEVEL_TRANSITION_HEAL = 50;

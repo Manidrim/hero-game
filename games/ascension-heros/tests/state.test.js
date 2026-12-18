@@ -27,6 +27,16 @@ describe("création de la partie", () => {
     expect(state.enemies.length).toBeGreaterThan(0);
   });
 
+  it("ne propose jamais la même arme deux parties consécutives", () => {
+    for (let seed = 1; seed <= 60; seed += 1) {
+      for (const excluded of WEAPON_KEYS) {
+        const state = createState(seed, 1, excluded);
+        expect(state.hero.weapon).not.toBe(excluded);
+        expect(WEAPON_KEYS).toContain(state.hero.weapon);
+      }
+    }
+  });
+
   it("réinitialise l’état sur place avec un niveau indépendant", () => {
     const state = createState(1);
     const reference = state;

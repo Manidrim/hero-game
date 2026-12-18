@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { WEAPONS } from "../src/config/weapons.js";
 import { updateProjectiles } from "../src/domain/projectiles.js";
-import { updateWeapon, weaponDamage } from "../src/domain/weapon-attack.js";
+import { updateWeapon } from "../src/domain/weapon-attack.js";
+import { weaponCooldown, weaponDamage, weaponRange } from "../src/domain/weapon-stats.js";
 import { addEnemy, makeState } from "./helpers.js";
 
 describe("armes du héros", () => {
@@ -62,10 +63,26 @@ describe("armes du héros", () => {
     expect(state.projectiles).toHaveLength(0);
   });
 
-  it("chaque coffre augmente les dégâts de 25 %", () => {
+  it("chaque coffre améliore les dégâts, la portée et la recharge", () => {
     const state = makeState(1, "epee");
-    const base = weaponDamage(state);
-    state.hero.weaponLevel = 3;
-    expect(weaponDamage(state)).toBe(base * 1.5);
+    const damage = weaponDamage(state);
+    const range = weaponRange(state);
+    const cooldown = weaponCooldown(state);
+    state.hero.weaponLevel = 2;
+    expect(weaponDamage(state)).toBe(damage * 1.5);
+    expect(weaponRange(state)).toBe(range * 1.08);
+    expect(weaponCooldown(state)).toBe(cooldown * 0.92);
+  });
+
+  it("les premiers paliers changent concrètement le nombre de coups", () => {
+    const expectedShots = { epee: [2, 2, 1], pistolet: [3, 2, 2], fouet: [4, 3, 2] };
+    for (const [weapon, expectations] of Object.entries(expectedShots)) {
+      const state = makeState(1, weapon);
+      const actualShots = expectations.map((_, index) => {
+        state.hero.weaponLevel = index + 1;
+        return Math.ceil(70 / weaponDamage(state));
+      });
+      expect(actualShots).toEqual(expectations);
+    }
   });
 });

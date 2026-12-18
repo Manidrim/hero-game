@@ -1,4 +1,5 @@
 import { WEAPONS } from "../config/weapons.js";
+import { weaponCooldown, weaponDamage, weaponRange } from "../domain/weapon-stats.js";
 
 export function formatTime(time) {
   const minutes = Math.floor(time / 60);
@@ -20,11 +21,15 @@ function objective(state) {
 export function syncHud(el, state) {
   const hero = state.hero;
   const weapon = WEAPONS[hero.weapon];
+  const cooldown = weaponCooldown(state).toFixed(2).replace(".", ",");
   el.hpFill.style.width = `${100 * hero.hp / hero.maxHp}%`;
   el.hpText.textContent = `${Math.ceil(hero.hp)} / ${hero.maxHp}`;
   el.shieldFill.style.width = `${100 * hero.shield / hero.maxShield}%`;
   el.shieldText.textContent = `${Math.ceil(hero.shield)} / ${hero.maxShield}`;
-  el.weapon.textContent = `${weapon.icon} ${weapon.name} · niv. ${hero.weaponLevel}`;
+  el.weapon.textContent = `${weapon.icon} ${weapon.name} · niv. ${hero.weaponLevel} · ` +
+    `${Math.round(weaponDamage(state))} dégâts · ${cooldown} s`;
+  el.weapon.title = `Portée : ${Math.round(weaponRange(state))} px · ` +
+    "Chaque coffre : +50 % dégâts de base, +8 % portée, −8 % recharge";
   el.level.textContent = `${state.levelNumber} / 2`;
   el.chests.textContent = `${state.chestsOpened} / ${state.chests.length}`;
   el.time.textContent = formatTime(state.time);

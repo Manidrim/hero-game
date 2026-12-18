@@ -19,7 +19,9 @@ games/ascension-heros/src/
 │   ├── top-walls.js          cases et cloisons du niveau 2
 │   ├── top-movement.js       déplacement Z/Q/S/D et collisions aux murs
 │   ├── level-state.js        installation d’un niveau dans l’état commun
-│   └── state.js              arme aléatoire et progression entre les niveaux
+│   ├── weapon-stats.js       dégâts, portée et cadence selon le niveau d’arme
+│   ├── floaters.js           nombres de dégâts flottants
+│   └── state.js              arme sans répétition consécutive et progression
 ├── input/     clavier AZERTY/QWERTY transformé en actions explicites
 ├── render/    rendus distincts des plateformes et du labyrinthe vu du dessus
 ├── ui/        HUD, sélection des niveaux et écrans de fin
@@ -83,4 +85,5 @@ les armes, projectiles, coffres, portail, effets et caméra. Les états `ready`,
   a été exécutée sans échec. Le temps simulé maximal était de 131,7 s, sans
   exploration humaine ni combats.
 - Les autres tests couvrent les armes, le bouclier, les ennemis, les collisions,
-  les coffres, la progression, la caméra et les états de partie.
+  les coffres, la progression, la caméra et les états de partie. Ils vérifient
+  aussi l’exclusion de l’arme précédente et les paliers concrets de coups.

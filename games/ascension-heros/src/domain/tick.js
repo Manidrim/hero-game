@@ -3,6 +3,7 @@ import { updateChests } from "./chests.js";
 import { updateEffects } from "./effects.js";
 import { updateEnemies } from "./enemy-movement.js";
 import { updateExit } from "./exit.js";
+import { updateFloaters } from "./floaters.js";
 import { updateHero } from "./hero-movement.js";
 import { updateProjectiles } from "./projectiles.js";
 import { updateTopEnemies } from "./top-enemies.js";
@@ -23,5 +24,6 @@ export function update(state, dt, input) {
   updateChests(state);
   updateExit(state);
   updateEffects(state, dt);
+  updateFloaters(state, dt);
   updateCamera(state, dt);
 }
