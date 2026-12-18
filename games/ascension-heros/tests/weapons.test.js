@@ -43,6 +43,13 @@ describe("armes du héros", () => {
     expect(state.projectiles).toHaveLength(0);
   });
 
+  it("règle la recharge du pistolet niveau 1 à 0,6 s", () => {
+    const state = makeState(1, "pistolet");
+    expect(weaponCooldown(state)).toBe(0.6);
+    state.hero.weaponLevel = 2;
+    expect(weaponCooldown(state)).toBeCloseTo(0.6 * 0.92);
+  });
+
   it("le pistolet tire devant lui sans cible", () => {
     const state = makeState(1, "pistolet");
     state.hero.facing = -1;

@@ -101,6 +101,8 @@ d’attaque dans les deux modes. Les projectiles sont avancés par pas de 8 px m
 ne pas traverser les cloisons fines. `spell-pictos.js` et `spell-cooldown.js`
 actualisent l’anneau conique, les secondes restantes et l’infobulle de chaque
 sort à chaque frame, sans reconstruire les pictos lorsque seul le cooldown change.
+Le module `render/bolt.js` dessine la chaîne avec un trait de 10 px, un halo et
+des particules déterministes qui s’écartent et rétrécissent pendant le fondu.
 
 ## Ennemis du niveau 1
 

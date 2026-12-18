@@ -86,7 +86,7 @@ retrouver celle de la partie précédente :
 | Arme | Comportement | Dégâts de base | Recharge | Portée |
 | --- | --- | ---: | ---: | ---: |
 | 🗡️ Épée | Coup rapproché devant le héros | 38 | 0,45 s | 84 px |
-| 🔫 Pistolet | Projectile avec visée automatique proche | 24 | 0,34 s | 620 px |
+| 🔫 Pistolet | Projectile avec visée automatique proche | 24 | 0,60 s | 620 px |
 | 🪢 Fouet | Coup large à moyenne distance | 22 | 0,60 s | 154 px |
 
 Les armes n’ont **pas de niveau maximum**. À chaque niveau, leurs dégâts sont
@@ -124,7 +124,8 @@ de tous les sorts à tous les niveaux. Le tableau suivant indique les dégâts e
 
 - **Nova** : dégâts dans une zone de 110 à 310 px et ralentissement pendant 1,2 s.
 - **Chaîne d’éclairs** : dégâts par cible, avec 3, 4, 5, 6, 8, 10, 12, 14, 16 puis
-  18 cibles aux niveaux 1 à 10.
+  18 cibles aux niveaux 1 à 10. Son trait de **10 px** est deux fois plus large,
+  avec un halo et **6 petites particules par impact** qui s’écartent pendant le fondu.
 - **Boomerang** : dégâts par projectile, avec 1, 1, 2, 2, 3, 4, 5, 6, 7 puis
   8 projectiles en aller-retour.
 - **Lames orbitales** : 2, 2, 3, 3, 4, 5, 6, 7, 8 puis 9 lames. Le sort manuel

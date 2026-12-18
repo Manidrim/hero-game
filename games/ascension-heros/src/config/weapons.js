@@ -13,7 +13,7 @@ export const WEAPONS = {
     icon: "🔫",
     kind: "projectile",
     damage: 24,
-    cooldown: 0.34,
+    cooldown: 0.6,
     range: 620,
     speed: 780,
   },

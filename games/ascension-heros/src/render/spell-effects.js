@@ -1,20 +1,10 @@
 import { drawBlade } from "./blades.js";
+import { drawBolt } from "./bolt.js";
 
 const SPELL_EFFECT_TYPES = new Set(["nova", "bolt"]);
 
 export function isSpellEffect(effect) {
   return SPELL_EFFECT_TYPES.has(effect.type);
-}
-
-function drawBolt(ctx, effect) {
-  ctx.strokeStyle = "#93c5fd";
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  effect.points.forEach((point, index) => {
-    if (index === 0) ctx.moveTo(point.x, point.y);
-    else ctx.lineTo(point.x, point.y);
-  });
-  ctx.stroke();
 }
 
 function drawNova(ctx, effect) {

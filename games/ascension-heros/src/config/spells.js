@@ -4,6 +4,16 @@ export const SPELL_DAMAGE_MULTIPLIER = 2;
 export const SLOW_MULTIPLIER = 0.45;
 export const EMPTY_CAST_COOLDOWN = 0.15;
 export const SPELL_EFFECT_DURATIONS = { nova: 0.35, bolt: 0.18 };
+export const BOLT_VISUALS = {
+  color: "#93c5fd",
+  width: 10,
+  glow: 14,
+  particleColor: "#dbeafe",
+  particleCount: 6,
+  particleRadius: 2.5,
+  particleSpread: 22,
+  particleRise: 10,
+};
 export const ORBIT_HIT_COOLDOWN = 0.35;
 export const BLADE_RADIUS = 9;
 export const BOOMERANG_TARGET_RANGE = 700;
