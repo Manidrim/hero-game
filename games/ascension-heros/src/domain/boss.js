@@ -2,6 +2,7 @@ import { ENEMIES } from "../config/enemies.js";
 import { center, clamp } from "../math/geometry.js";
 import { difficultyMultiplier } from "./difficulty.js";
 import { createEnemy } from "./enemy-factory.js";
+import { findFreeX } from "./side-level-enemies.js";
 
 function sideSpawn(state, definition) {
   const exitX = state.exit.x + state.exit.w / 2;
@@ -43,6 +44,10 @@ export function spawnBoss(state) {
   if (state.boss) return state.boss;
   const definition = ENEMIES.boss;
   const spawn = state.mode === "top" ? topSpawn(state, definition) : sideSpawn(state, definition);
+  if (state.mode === "side") {
+    const freeX = findFreeX(state.enemies, spawn);
+    if (freeX !== null) spawn.x = freeX;
+  }
   const boss = createEnemy(spawn, state.nextId++, state.enemies.length, state.platforms);
   const multiplier = difficultyMultiplier(state) * (state.levelHpMultiplier ?? 1);
   boss.isBoss = true;

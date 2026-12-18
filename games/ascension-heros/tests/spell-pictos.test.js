@@ -85,19 +85,20 @@ describe("pictos de sorts", () => {
     expect(picto.title).toContain("Prêt à lancer");
   });
 
-  it("indique que les lames orbitales sont actives en continu", () => {
+  it("affiche K/L, les 5 tours et la recharge des lames", () => {
     vi.stubGlobal("document", { createElement: () => fakeElement() });
     const el = { spellPictos: fakeElement() };
-    const hero = { spells: [{ id: "lames", level: 2, cooldown: 0 }] };
+    const hero = { spells: [{ id: "lames", level: 2, cooldown: 10 }] };
     syncSpellPictos(el, hero);
     const picto = el.spellPictos.children[0];
     const cooldown = picto.querySelector(".spell-picto-cooldown");
-    expect(picto.children[0].textContent).toBe("AUTO");
-    expect(picto.title).toContain("Actif en continu");
-    expect(picto.title).toContain("22 dégâts par contact");
-    expect(picto.classList.contains("orbiting")).toBe(true);
+    expect(picto.children[0].textContent).toBe("K");
+    expect(picto.title).toContain("5 tours");
+    expect(picto.title).toContain("Disponible dans 10 s");
+    expect(picto.title).toContain("22 dégâts");
+    expect(picto.classList.contains("cooling")).toBe(true);
     expect(picto.style.values["--cooldown-angle"]).toBe("360deg");
-    expect(cooldown.classList.contains("hidden")).toBe(true);
-    expect(cooldown.textContent).toBe("");
+    expect(cooldown.classList.contains("hidden")).toBe(false);
+    expect(cooldown.textContent).toBe("10 s");
   });
 });

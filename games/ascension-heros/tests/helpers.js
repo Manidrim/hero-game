@@ -1,4 +1,5 @@
 import { chooseLevelUp } from "../src/domain/level-up.js";
+import { createCamera } from "../src/domain/camera.js";
 import { createState } from "../src/domain/state.js";
 
 export const NEUTRAL_INPUT = {
@@ -33,6 +34,7 @@ export function placeOnPlatform(state, platformId, x) {
   hero.grounded = true;
   hero.groundId = platformId;
   hero.coyote = 0.12;
+  state.camera = createCamera(hero, state.bounds);
   return platform;
 }
 
@@ -54,6 +56,7 @@ export function addEnemy(state, overrides = {}) {
     maxX: state.bounds.width,
     phase: 0,
     attackCooldown: 0,
+    collisionTimer: 0,
     dead: false,
     ...overrides,
   };

@@ -1,16 +1,20 @@
 import { CHEST } from "../config/balance.js";
+import { WEAPON_MAX_LEVEL } from "../config/weapons.js";
 import { center, overlaps } from "../math/geometry.js";
 
 function openChest(state, chest) {
   const hero = state.hero;
+  const previousLevel = hero.weaponLevel;
   chest.opened = true;
   chest.guarded = false;
   state.chestsOpened += 1;
-  hero.weaponLevel += 1;
+  hero.weaponLevel = Math.min(WEAPON_MAX_LEVEL, hero.weaponLevel + 1);
   hero.hp = Math.min(hero.maxHp, hero.hp + CHEST.heal);
   hero.shield = hero.maxShield;
   hero.shieldDelay = 0;
-  state.message = `Arme niv. ${hero.weaponLevel} : +50 % dégâts de base, +8 % portée, recharge réduite !`;
+  state.message = hero.weaponLevel > previousLevel
+    ? `Arme niv. ${hero.weaponLevel} : +50 % dégâts de base, +8 % portée, recharge réduite !`
+    : `Arme déjà au niveau ${WEAPON_MAX_LEVEL} maximum : vie et bouclier restaurés !`;
   state.messageTimer = 3;
 }
 

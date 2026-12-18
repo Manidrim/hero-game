@@ -5,6 +5,7 @@ import { updateCamera } from "../src/domain/camera.js";
 import { updateChests } from "../src/domain/chests.js";
 import { damageEnemy } from "../src/domain/damage.js";
 import { updateExit } from "../src/domain/exit.js";
+import { overlaps } from "../src/math/geometry.js";
 import { addEnemy, makeState, resolveLevelUps } from "./helpers.js";
 
 describe("coffres et portail", () => {
@@ -50,6 +51,18 @@ describe("coffres et portail", () => {
     expect(state.hero.weaponLevel).toBe(4);
   });
 
+  it("plafonne l’arme au niveau 5 tout en laissant ouvrir les coffres suivants", () => {
+    const state = makeState();
+    state.hero.weaponLevel = 5;
+    const chest = state.chests[0];
+    state.hero.x = chest.x;
+    state.hero.y = chest.y;
+    updateChests(state);
+    expect(state.chestsOpened).toBe(1);
+    expect(state.hero.weaponLevel).toBe(5);
+    expect(state.message).toContain("niveau 5 maximum");
+  });
+
   it("le portail reste scellé tant que les coffres ne sont pas ouverts", () => {
     const state = makeState();
     state.hero.x = state.exit.x;
@@ -83,6 +96,23 @@ describe("coffres et portail", () => {
     expect(state.chestsOpened).toBe(0);
     expect(state.hero.weaponLevel).toBe(4);
     expect(state.hero.kills).toBe(13);
+  });
+
+  it("place le boss sans le superposer à un ennemi déjà présent", () => {
+    const state = makeState();
+    const platform = state.platforms.find((item) => item.id === "sol");
+    state.chestsOpened = 3;
+    state.hero.x = state.exit.x;
+    state.hero.y = state.exit.y;
+    const guard = addEnemy(state, {
+      x: state.exit.x - 160,
+      y: platform.y - 46,
+      minX: 0,
+      maxX: state.bounds.width,
+    });
+    updateExit(state);
+    expect(state.boss).not.toBeNull();
+    expect(overlaps(guard, state.boss)).toBe(false);
   });
 
   it("le portail du niveau 2 fait gagner après les trois coffres", () => {

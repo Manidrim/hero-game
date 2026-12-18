@@ -74,8 +74,30 @@ describe("armes du héros", () => {
     expect(weaponCooldown(state)).toBe(cooldown * 0.92);
   });
 
-  it("les premiers paliers changent concrètement le nombre de coups", () => {
-    const expectedShots = { epee: [2, 2, 1], pistolet: [3, 2, 2], fouet: [4, 3, 2] };
+  it("calcule les dégâts des cinq niveaux et plafonne les bonus au niveau 5", () => {
+    const expected = {
+      epee: [38, 57, 76, 95, 114],
+      pistolet: [24, 36, 48, 60, 72],
+      fouet: [22, 33, 44, 55, 66],
+    };
+    for (const [weapon, damages] of Object.entries(expected)) {
+      const state = makeState(1, weapon);
+      const actual = damages.map((_, index) => {
+        state.hero.weaponLevel = index + 1;
+        return weaponDamage(state);
+      });
+      expect(actual).toEqual(damages);
+      state.hero.weaponLevel = 6;
+      expect(weaponDamage(state)).toBe(damages[4]);
+    }
+  });
+
+  it("les paliers changent concrètement le nombre de coups", () => {
+    const expectedShots = {
+      epee: [2, 2, 1, 1, 1],
+      pistolet: [3, 2, 2, 2, 1],
+      fouet: [4, 3, 2, 2, 2],
+    };
     for (const [weapon, expectations] of Object.entries(expectedShots)) {
       const state = makeState(1, weapon);
       const actualShots = expectations.map((_, index) => {

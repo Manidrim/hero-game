@@ -15,7 +15,6 @@ describe("sorts réutilisés de Dernier Debout", () => {
     expect(SPELLS.boomerang.levels.map((level) => level.damage)).toEqual([24, 30, 38]);
     expect(SPELLS.lames.levels.map((level) => level.damage)).toEqual([16, 22, 28]);
     for (const definition of Object.values(SPELLS)) {
-      if (definition.kind === "orbit") continue;
       for (const level of definition.levels) expect(level.cooldown).toBe(10);
     }
   });

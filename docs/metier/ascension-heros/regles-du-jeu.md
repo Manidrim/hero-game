@@ -89,6 +89,14 @@ retrouver celle de la partie précédente :
 | 🔫 Pistolet | Projectile avec visée automatique proche | 24 | 0,34 s | 620 px |
 | 🪢 Fouet | Coup large à moyenne distance | 22 | 0,60 s | 154 px |
 
+Les trois armes ont **5 niveaux**. Les dégâts par coup sont :
+
+| Arme | Niv. 1 | Niv. 2 | Niv. 3 | Niv. 4 | Niv. 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 🗡️ **Épée** | 38 | 57 | 76 | 95 | 114 |
+| 🔫 **Pistolet** | 24 | 36 | 48 | 60 | 72 |
+| 🪢 **Fouet** | 22 | 33 | 44 | 55 | 66 |
+
 Sans cible proche, le pistolet tire dans la direction du héros. Les projectiles
 s’arrêtent sur les plateformes et les cloisons.
 
@@ -112,14 +120,15 @@ Les quatre sorts reprennent les mécaniques de *Dernier Debout* :
 | ❄️ **Nova de givre** | Zone autour du héros et ralentissement à 45 % pendant 1,2 s | 24 → 32 → 42 | 10 s à chaque niveau |
 | ⚡ **Chaîne d’éclairs** | Cible proche puis sauts vers 3 → 4 → 5 cibles, dégâts par cible | 26 → 34 → 44 | 10 s à chaque niveau |
 | 🪃 **Boomerang** | Lame perforante en aller-retour, avec 1 → 1 → 2 projectiles | 24 → 30 → 38 | 10 s à chaque niveau |
-| 🌀 **Lames orbitales** | Sort passif avec 2 → 2 → 3 lames et un contact toutes les 0,35 s par ennemi | 16 → 22 → 28 | Aucune : actif en continu |
+| 🌀 **Lames orbitales** | Sort manuel : 5 tours en 5 s, 2 → 2 → 3 lames et un contact toutes les 0,35 s par ennemi | 16 → 22 → 28 | 10 s à chaque niveau |
 
 La barre d’XP et le niveau du héros sont visibles dans le HUD. Les pictos des
 sorts équipés, avec leurs touches K/L et leur niveau, apparaissent à gauche du
 picto de l’arme en haut à droite du canvas. Pendant la recharge, chaque icône
 affiche **les secondes restantes** et un **anneau proportionnel au cooldown**.
 L’icône redevient normale et son infobulle indique « Prêt à lancer » à zéro.
-Les lames orbitales affichent **AUTO** : elles tournent sans utiliser K/L ni cooldown.
+Les lames orbitales utilisent **K/L** comme les autres sorts : elles font 5 tours
+pendant 5 secondes, puis leur icône indique le reste du cooldown de 10 secondes.
 
 ## Vie et bouclier
 
@@ -133,17 +142,26 @@ La partie est perdue lorsque les PV tombent à zéro.
 - Au **niveau 1**, les gardes proches doivent être vaincus avant l’ouverture.
 - Au **niveau 2**, les ennemis sont optionnels et ne bloquent jamais les coffres.
 - Chaque coffre ajoute **+50 % de dégâts de base**, **+8 % de portée** et
-  **−8 % de recharge**, rend **25 PV** et recharge complètement le bouclier.
-  Le HUD affiche les valeurs actuelles et chaque impact affiche ses dégâts.
+  **−8 % de recharge** jusqu’au **niveau 5 maximum**, rend **25 PV** et recharge
+  complètement le bouclier. Le HUD affiche les valeurs actuelles et chaque impact
+  affiche ses dégâts.
 - Le passage au niveau 2 conserve l’arme, ses améliorations, les éliminations,
   l’expérience et les sorts, rend jusqu’à **50 PV** et recharge le bouclier.
-- Après les six coffres d’une partie complète, l’arme atteint le niveau 7.
+- Après les six coffres d’une partie complète, l’arme est au **niveau 5 maximum**.
+  Les coffres ouverts après le niveau 5 restaurent encore la vie et le bouclier,
+  sans augmenter les statistiques.
 
 ## Ennemis
 
-- Les **gardes** patrouillent ou poursuivent le héros et infligent 14 dégâts au
-  contact.
-- Les **chauves-souris** se déplacent dans leur zone et infligent 10 dégâts.
+- Les **gardes** infligent 14 dégâts au contact et les **chauves-souris** 10.
+- Au niveau 1, un ennemi poursuit le héros tant que celui-ci est **visible dans la
+  caméra et sans obstacle solide sur la ligne de vue**. Il peut quitter sa zone
+  de patrouille, sans ancienne limite de distance de 360 ou 430 px.
+- Lorsque le héros n’est plus visible, l’ennemi retourne vers sa zone et recommence
+  ses allées et venues. Les chauves-souris poursuivent en deux dimensions.
+- **Le chevauchement entre ennemis est interdit** : les gardes se bloquent
+  horizontalement et les chauves-souris évitent toute collision. Le placement
+  initial écarte aussi les spawns qui se chevaucheraient.
 
 Ils peuvent être combattus ou évités, sauf les gardes qui protègent directement
 les coffres du niveau 1.

@@ -29,3 +29,5 @@ export const ENEMIES = {
 };
 
 export const ENEMY_ATTACK_COOLDOWN = 1;
+export const ENEMY_COLLISION_TIME = 0.35;
+export const ENEMY_SPAWN_GAP = 8;

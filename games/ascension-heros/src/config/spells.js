@@ -10,6 +10,9 @@ export const BOOMERANG_SPREAD = 0.3;
 export const BOOMERANG_ROTATION = 12;
 export const BOOMERANG_RETURN_MARGIN = 40;
 export const SPELL_PROJECTILE_STEP = 8;
+export const ORBIT_TURNS = 5;
+const ORBIT_DURATION = 5;
+const ORBIT_ROTATION = ORBIT_TURNS * Math.PI * 2 / ORBIT_DURATION;
 
 export const SPELLS = {
   nova: {
@@ -49,11 +52,11 @@ export const SPELLS = {
     name: "Lames orbitales",
     icon: "🌀",
     kind: "orbit",
-    description: "Des lames tournent autour de toi et tranchent au contact.",
+    description: `Effectue ${ORBIT_TURNS} tours autour de toi après activation.`,
     levels: [
-      { damage: 16, range: 70, count: 2, rotation: 2.4 },
-      { damage: 22, range: 78, count: 2, rotation: 2.7 },
-      { damage: 28, range: 86, count: 3, rotation: 3 },
+      { damage: 16, cooldown: 10, range: 70, count: 2, rotation: ORBIT_ROTATION },
+      { damage: 22, cooldown: 10, range: 78, count: 2, rotation: ORBIT_ROTATION },
+      { damage: 28, cooldown: 10, range: 86, count: 3, rotation: ORBIT_ROTATION },
     ],
   },
 };

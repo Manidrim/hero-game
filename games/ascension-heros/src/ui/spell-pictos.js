@@ -7,7 +7,7 @@ function createSpellPicto(spell, index) {
   picto.className = "spell-picto";
   const key = document.createElement("span");
   key.className = "spell-picto-key";
-  key.textContent = definition.kind === "orbit" ? "AUTO" : index === 0 ? "K" : "L";
+  key.textContent = index === 0 ? "K" : "L";
   const iconWrap = document.createElement("span");
   iconWrap.className = "spell-picto-icon-wrap";
   const icon = document.createElement("span");

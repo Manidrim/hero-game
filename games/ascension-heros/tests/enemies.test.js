@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { createState } from "../src/domain/state.js";
 import { updateFlyer } from "../src/domain/enemy-flyer.js";
 import { updateEnemies } from "../src/domain/enemy-movement.js";
 import { updateWalker } from "../src/domain/enemy-walker.js";
+import { overlaps } from "../src/math/geometry.js";
 import { addEnemy, makeState, placeOnPlatform } from "./helpers.js";
 
 describe("ennemis", () => {
@@ -72,5 +74,67 @@ describe("ennemis", () => {
     enemy.dead = true;
     updateEnemies(state, 0);
     expect(state.enemies).toHaveLength(0);
+  });
+
+  it("empêche deux gardes de se chevaucher pendant une poursuite", () => {
+    const state = makeState();
+    const platform = placeOnPlatform(state, "sol", 525);
+    state.platforms = state.platforms.filter((item) => item.id === "sol");
+    const first = addEnemy(state, {
+      x: 450,
+      y: platform.y - 46,
+      direction: 1,
+      minX: 0,
+      maxX: 1000,
+    });
+    const second = addEnemy(state, {
+      x: 550,
+      y: platform.y - 46,
+      direction: -1,
+      minX: 0,
+      maxX: 1000,
+    });
+    for (let frame = 0; frame < 120; frame += 1) {
+      updateEnemies(state, 1 / 60);
+      expect(overlaps(first, second)).toBe(false);
+    }
+  });
+
+  it("empêche deux chauves-souris de se chevaucher en poursuite", () => {
+    const state = makeState();
+    const platform = placeOnPlatform(state, "sol", 525);
+    const first = addEnemy(state, {
+      type: "chauve-souris",
+      x: 450,
+      y: platform.y - 200,
+      baseY: platform.y - 200,
+      direction: 1,
+      minX: 0,
+      maxX: 1000,
+    });
+    const second = addEnemy(state, {
+      type: "chauve-souris",
+      x: 550,
+      y: platform.y - 200,
+      baseY: platform.y - 200,
+      direction: -1,
+      minX: 0,
+      maxX: 1000,
+    });
+    for (let frame = 0; frame < 120; frame += 1) {
+      updateEnemies(state, 1 / 60);
+      expect(overlaps(first, second)).toBe(false);
+    }
+  });
+
+  it("ne génère aucun chevauchement initial sur 25 graines", () => {
+    for (let seed = 1; seed <= 25; seed += 1) {
+      const state = createState(seed);
+      for (let first = 0; first < state.enemies.length; first += 1) {
+        for (let second = first + 1; second < state.enemies.length; second += 1) {
+          expect(overlaps(state.enemies[first], state.enemies[second])).toBe(false);
+        }
+      }
+    }
   });
 });

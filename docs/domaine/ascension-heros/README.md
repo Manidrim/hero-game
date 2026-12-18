@@ -14,6 +14,7 @@ games/ascension-heros/src/
 │   ├── maze-generation.js    graphe parfait connexe par DFS aléatoire
 │   ├── maze-path.js          distances BFS, chemins et choix des objectifs
 │   ├── difficulty.js         multiplicateurs de PV et changements en cours
+│   ├── visibility.js         caméra et ligne de vue pour la poursuite
 │   ├── progression.js        gains d’XP et paliers de niveau du héros
 │   ├── level-up.js           pause, application des récompenses et sorts
 │   ├── level-up-options.js   tirage aléatoire des nouveaux sorts/améliorations
@@ -21,7 +22,7 @@ games/ascension-heros/src/
 │   ├── spell-nova.js         zone de givre et ralentissement
 │   ├── spell-chain.js        chaîne de cibles successives
 │   ├── spell-boomerang.js    projectiles perforants en aller-retour
-│   ├── spell-orbit.js        lames passives et contacts répétés
+│   ├── spell-orbit.js        5 tours manuels et contacts répétés
 │   ├── boss.js               apparition du Gardien près de chaque portail
 │   ├── side-maze.js          chemin garanti et branches du niveau 1
 │   ├── side-level.js         plateformes, coffres et ennemis du niveau 1
@@ -29,7 +30,7 @@ games/ascension-heros/src/
 │   ├── top-walls.js          cases et cloisons du niveau 2
 │   ├── top-movement.js       déplacement Z/Q/S/D et collisions aux murs
 │   ├── level-state.js        installation d’un niveau dans l’état commun
-│   ├── weapon-stats.js       dégâts, portée et cadence selon le niveau d’arme
+│   ├── weapon-stats.js       dégâts, portée et cadence plafonnés au niveau 5
 │   ├── floaters.js           nombres de dégâts flottants
 │   └── state.js              arme sans répétition consécutive et progression
 ├── input/     clavier AZERTY/QWERTY transformé en actions explicites
@@ -92,12 +93,23 @@ J et Espace portent `attack`, tandis que K/L produisent des pressions unitaires
 `spell1`/`spell2`. `updateSpells` gère les recharges, les boomerangs et les lames ;
 les quatre implémentations reprennent les mécaniques de *Dernier Debout* adaptées
 aux entités rectangulaires de ce jeu. Le boomerang perce les ennemis, revient vers
-le héros et ne traverse pas les murs. Les lames sont passives ; leurs effets sont
-stockés dans `spellEffects` et réinitialisés à chaque niveau. `aimX`/`aimY` porte la direction d’attaque
-dans les deux modes. Les projectiles sont avancés par pas de 8 px maximum pour
+le héros et ne traverse pas les murs. Les lames sont manuelles : elles effectuent
+5 tours en 5 s avec un cooldown de 10 s. Leurs effets sont stockés dans
+`spellEffects` et réinitialisés à chaque niveau. `aimX`/`aimY` porte la direction
+d’attaque dans les deux modes. Les projectiles sont avancés par pas de 8 px maximum pour
 ne pas traverser les cloisons fines. `spell-pictos.js` et `spell-cooldown.js`
 actualisent l’anneau conique, les secondes restantes et l’infobulle de chaque
 sort à chaque frame, sans reconstruire les pictos lorsque seul le cooldown change.
+
+## Ennemis du niveau 1
+
+`visibility.js` limite la poursuite aux ennemis présents dans la caméra et vérifie
+la ligne de vue par échantillons de 8 px contre les plateformes solides. Les gardes
+peuvent sortir de leur zone pendant la poursuite puis y retourner. `moveHorizontal`
+ajoute les autres ennemis aux obstacles des gardes ; `enemy-flyer.js` annule une
+collision et impose une courte fuite avant de reprendre la poursuite.
+`side-level-enemies.js` recherche une position libre autour des spawns existants et
+ignore les spawns optionnels si leur zone est saturée.
 
 ## Progression et frame
 
@@ -138,10 +150,12 @@ les effets de sorts sans effacer leur progression dans le héros.
   `spell-orbit.test.js`, `spell-pictos.test.js`, `level-up-overlay.test.js`,
   `keyboard.test.js` et `overlay.test.js` couvrent la progression, les quatre
   sorts, les allers-retours, les contacts orbitaux, les dégâts doublés, les
-  recharges de 10 s, les pictos K/L/AUTO, J/K/L et les écrans de choix.
+  recharges de 10 s, les 5 tours des lames, les pictos K/L et les écrans de choix.
 - Une campagne de **25 parties complètes, 25 niveaux 2 isolés et 25 ordres
   alternatifs de coffres** est exécutée sans échec, boss inclus. Le temps simulé
   maximal est de 146,9 s sans exploration humaine ni combats.
-- Les autres tests couvrent les armes, le bouclier, les ennemis, les collisions,
-  les coffres, la progression, la caméra et les états de partie. Ils vérifient
-  aussi l’exclusion de l’arme précédente et les paliers concrets de coups.
+- `visibility.test.js` et `enemies.test.js` vérifient la poursuite dans la caméra,
+  les obstacles de ligne de vue, le retour en patrouille et l’absence de
+  chevauchement pendant les combats et sur 25 générations initiales.
+- Les autres tests couvrent les armes et leurs **5 paliers de dégâts**, le bouclier,
+  les collisions, les coffres, la progression, la caméra et les états de partie.

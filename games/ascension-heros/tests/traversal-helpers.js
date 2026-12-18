@@ -1,6 +1,7 @@
 import { damageEnemy } from "../src/domain/damage.js";
 import { mazePath } from "../src/domain/maze-path.js";
 import { update } from "../src/domain/tick.js";
+import { overlaps } from "../src/math/geometry.js";
 import { cellCenter, NEUTRAL_INPUT, resolveLevelUps } from "./helpers.js";
 
 function objectivePath(state) {
@@ -23,6 +24,18 @@ function direction(difference) {
 function defeatSpawnedBoss(state) {
   if (state.boss && !state.boss.dead) damageEnemy(state, state.boss, state.boss.hp);
   resolveLevelUps(state);
+}
+
+function assertSideEnemiesApart(state) {
+  if (state.mode !== "side") return;
+  const enemies = state.enemies.filter((enemy) => !enemy.dead);
+  for (let first = 0; first < enemies.length; first += 1) {
+    for (let second = first + 1; second < enemies.length; second += 1) {
+      if (overlaps(enemies[first], enemies[second])) {
+        throw new Error(`Chevauchement entre les ennemis ${enemies[first].id} et ${enemies[second].id}.`);
+      }
+    }
+  }
 }
 
 function obstacleAhead(state, hero, move) {
@@ -52,7 +65,9 @@ export function driveSide(state, maxFrames = 60 * 120) {
     const input = { ...NEUTRAL_INPUT, move: direction(dx) };
     if (hero.grounded && obstacleAhead(state, hero, input.move)) input.jump = true;
     update(state, 1 / 60, input);
+    assertSideEnemiesApart(state);
     defeatSpawnedBoss(state);
+    assertSideEnemiesApart(state);
   }
   return state.levelNumber === 2;
 }

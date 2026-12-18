@@ -1,4 +1,4 @@
-import { WEAPONS } from "../config/weapons.js";
+import { WEAPON_MAX_LEVEL, WEAPONS } from "../config/weapons.js";
 import { weaponCooldown, weaponDamage, weaponRange } from "../domain/weapon-stats.js";
 import { syncSpellPictos } from "./spell-pictos.js";
 
@@ -37,8 +37,9 @@ export function syncHud(el, state) {
   el.xpText.textContent = `${hero.xp} / ${hero.xpNext}`;
   el.weapon.textContent = `${weapon.icon} ${weapon.name} · niv. ${hero.weaponLevel} · ` +
     `${Math.round(weaponDamage(state))} dégâts · ${cooldown} s`;
-  el.weapon.title = `Portée : ${Math.round(weaponRange(state))} px · ` +
-    "Chaque coffre : +50 % dégâts de base, +8 % portée, −8 % recharge";
+  el.weapon.title = `Portée : ${Math.round(weaponRange(state))} px · ` + (hero.weaponLevel >= WEAPON_MAX_LEVEL
+    ? `Niveau ${WEAPON_MAX_LEVEL} maximum atteint.`
+    : "Chaque coffre : +50 % dégâts de base, +8 % portée, −8 % recharge");
   el.weaponPictoIcon.textContent = weapon.icon;
   el.weaponPictoLevel.textContent = `Niv. ${hero.weaponLevel}`;
   el.weaponPicto.title = el.weapon.title;
