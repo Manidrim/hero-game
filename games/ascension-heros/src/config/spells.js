@@ -2,12 +2,20 @@ export const MAX_SPELLS = 2;
 export const MAX_SPELL_LEVEL = 3;
 export const SLOW_MULTIPLIER = 0.45;
 export const EMPTY_CAST_COOLDOWN = 0.15;
-export const SPELL_EFFECT_DURATIONS = { nova: 0.35, bolt: 0.18, boom: 0.3 };
+export const SPELL_EFFECT_DURATIONS = { nova: 0.35, bolt: 0.18 };
+export const ORBIT_HIT_COOLDOWN = 0.35;
+export const BLADE_RADIUS = 9;
+export const BOOMERANG_TARGET_RANGE = 700;
+export const BOOMERANG_SPREAD = 0.3;
+export const BOOMERANG_ROTATION = 12;
+export const BOOMERANG_RETURN_MARGIN = 40;
+export const SPELL_PROJECTILE_STEP = 8;
 
 export const SPELLS = {
   nova: {
     name: "Nova de givre",
     icon: "❄️",
+    kind: "nova",
     description: "Une pulsation de givre qui blesse et ralentit autour de toi.",
     levels: [
       { damage: 24, cooldown: 10, range: 110, slowDuration: 1.2 },
@@ -18,6 +26,7 @@ export const SPELLS = {
   eclair: {
     name: "Chaîne d’éclairs",
     icon: "⚡",
+    kind: "chain",
     description: "La foudre frappe l’ennemi le plus proche et saute de cible en cible.",
     levels: [
       { damage: 26, cooldown: 10, range: 240, chains: 2, jump: 130 },
@@ -25,14 +34,26 @@ export const SPELLS = {
       { damage: 44, cooldown: 10, range: 280, chains: 4, jump: 150 },
     ],
   },
-  meteores: {
-    name: "Pluie de météores",
-    icon: "☄️",
-    description: "Des météores s’abattent sur les ennemis et infligent des dégâts de zone.",
+  boomerang: {
+    name: "Boomerang",
+    icon: "🪃",
+    kind: "boomerang",
+    description: "Une lame qui traverse les ennemis à l’aller puis revient vers toi.",
     levels: [
-      { damage: 48, cooldown: 10, radius: 65, count: 1, delay: 0.8 },
-      { damage: 60, cooldown: 10, radius: 72, count: 2, delay: 0.8 },
-      { damage: 76, cooldown: 10, radius: 80, count: 2, delay: 0.7 },
+      { damage: 24, cooldown: 10, speed: 400, maxRange: 320, count: 1 },
+      { damage: 30, cooldown: 10, speed: 420, maxRange: 360, count: 1 },
+      { damage: 38, cooldown: 10, speed: 440, maxRange: 400, count: 2 },
+    ],
+  },
+  lames: {
+    name: "Lames orbitales",
+    icon: "🌀",
+    kind: "orbit",
+    description: "Des lames tournent autour de toi et tranchent au contact.",
+    levels: [
+      { damage: 16, range: 70, count: 2, rotation: 2.4 },
+      { damage: 22, range: 78, count: 2, rotation: 2.7 },
+      { damage: 28, range: 86, count: 3, rotation: 3 },
     ],
   },
 };

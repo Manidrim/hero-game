@@ -8,11 +8,14 @@ const castInput = { spell1: true, spell2: false };
 const noInput = { spell1: false, spell2: false };
 
 describe("sorts réutilisés de Dernier Debout", () => {
-  it("double les dégâts et fixe la recharge à 10 s à tous les paliers", () => {
+  it("double les dégâts et fixe la recharge des sorts actifs à 10 s", () => {
+    expect(Object.keys(SPELLS)).toEqual(["nova", "eclair", "boomerang", "lames"]);
     expect(SPELLS.nova.levels.map((level) => level.damage)).toEqual([24, 32, 42]);
     expect(SPELLS.eclair.levels.map((level) => level.damage)).toEqual([26, 34, 44]);
-    expect(SPELLS.meteores.levels.map((level) => level.damage)).toEqual([48, 60, 76]);
+    expect(SPELLS.boomerang.levels.map((level) => level.damage)).toEqual([24, 30, 38]);
+    expect(SPELLS.lames.levels.map((level) => level.damage)).toEqual([16, 22, 28]);
     for (const definition of Object.values(SPELLS)) {
+      if (definition.kind === "orbit") continue;
       for (const level of definition.levels) expect(level.cooldown).toBe(10);
     }
   });
@@ -45,22 +48,6 @@ describe("sorts réutilisés de Dernier Debout", () => {
     const effect = state.effects.at(-1);
     expect(effect.type).toBe("bolt");
     expect(effect.points).toHaveLength(4);
-  });
-
-  it("les météores affichent une zone puis infligent des dégâts retardés", () => {
-    const state = makeState();
-    const enemy = addEnemy(state, { hp: 1000, maxHp: 1000 });
-    state.hero.spells = [{ id: "meteores", level: 1, cooldown: 0 }];
-    updateSpells(state, castInput, 0);
-    expect(state.spellEffects).toHaveLength(1);
-    expect(state.spellEffects[0].timer).toBe(0.8);
-    expect(enemy.hp).toBe(1000);
-    updateSpells(state, noInput, 0.79);
-    expect(enemy.hp).toBe(1000);
-    updateSpells(state, noInput, 0.02);
-    expect(enemy.hp).toBe(952);
-    expect(state.spellEffects).toHaveLength(0);
-    expect(state.effects.at(-1).type).toBe("boom");
   });
 
   it("bloque le sort pendant 10 s puis le rend à nouveau disponible", () => {

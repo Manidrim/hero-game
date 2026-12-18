@@ -110,6 +110,7 @@ canvas {
 }
 .spell-picto { min-width: 64px; border-color: #8b5cf6; }
 .spell-picto.cooling { border-color: #64748b; }
+.spell-picto.orbiting { border-color: var(--accent-2); }
 .spell-picto-icon-wrap { position: relative; display: inline-flex; border-radius: 50%; }
 .spell-picto-icon-wrap::before {
   content: "";
@@ -119,7 +120,8 @@ canvas {
   background: conic-gradient(#c4b5fd var(--cooldown-angle, 0deg), #334155 0);
   opacity: 0;
 }
-.spell-picto.cooling .spell-picto-icon-wrap::before { opacity: 1; }
+.spell-picto.cooling .spell-picto-icon-wrap::before,
+.spell-picto.orbiting .spell-picto-icon-wrap::before { opacity: 1; }
 .spell-picto-cooldown {
   position: absolute;
   inset: 0;

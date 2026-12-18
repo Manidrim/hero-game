@@ -20,7 +20,8 @@ games/ascension-heros/src/
 │   ├── spells.js             touches K/L, recharges et aiguillage des sorts
 │   ├── spell-nova.js         zone de givre et ralentissement
 │   ├── spell-chain.js        chaîne de cibles successives
-│   ├── spell-meteors.js      impacts retardés et dégâts de zone
+│   ├── spell-boomerang.js    projectiles perforants en aller-retour
+│   ├── spell-orbit.js        lames passives et contacts répétés
 │   ├── boss.js               apparition du Gardien près de chaque portail
 │   ├── side-maze.js          chemin garanti et branches du niveau 1
 │   ├── side-level.js         plateformes, coffres et ennemis du niveau 1
@@ -88,9 +89,11 @@ suivant.
 Le niveau 1 utilise `move` et `jump` pour Q/D et Z sur son plan unique. Le niveau
 2 utilise aussi `vertical` pour Z/Q/S/D. Les flèches et WASD sont des alias.
 J et Espace portent `attack`, tandis que K/L produisent des pressions unitaires
-`spell1`/`spell2`. `updateSpells` gère les recharges et les météores ; les trois
-implémentations reprennent les mécaniques de *Dernier Debout* adaptées aux
-entités rectangulaires de ce jeu. `aimX`/`aimY` porte la direction d’attaque
+`spell1`/`spell2`. `updateSpells` gère les recharges, les boomerangs et les lames ;
+les quatre implémentations reprennent les mécaniques de *Dernier Debout* adaptées
+aux entités rectangulaires de ce jeu. Le boomerang perce les ennemis, revient vers
+le héros et ne traverse pas les murs. Les lames sont passives ; leurs effets sont
+stockés dans `spellEffects` et réinitialisés à chaque niveau. `aimX`/`aimY` porte la direction d’attaque
 dans les deux modes. Les projectiles sont avancés par pas de 8 px maximum pour
 ne pas traverser les cloisons fines. `spell-pictos.js` et `spell-cooldown.js`
 actualisent l’anneau conique, les secondes restantes et l’infobulle de chaque
@@ -131,12 +134,11 @@ les effets de sorts sans effacer leur progression dans le héros.
 - `difficulty.test.js` vérifie les multiplicateurs ×1/×3/×6, le doublement du
   niveau 2, les changements en cours de partie et le boss sur 25 graines dans
   les deux vues.
-- `progression.test.js`, `spells.test.js`, `spell-pictos.test.js`,
-  `keyboard.test.js` et `overlay.test.js` couvrent la courbe d’XP, les choix
-  empilés, la limite de deux sorts, les améliorations, le soin de repli, les
-  trois mécaniques, les dégâts doublés, les recharges de 10 s, leur affichage
-  sur les icônes, le ralentissement, J/K/L, la pause pendant les récompenses et
-  l’écran initial de difficulté.
+- `progression.test.js`, `spells.test.js`, `spell-boomerang.test.js`,
+  `spell-orbit.test.js`, `spell-pictos.test.js`, `level-up-overlay.test.js`,
+  `keyboard.test.js` et `overlay.test.js` couvrent la progression, les quatre
+  sorts, les allers-retours, les contacts orbitaux, les dégâts doublés, les
+  recharges de 10 s, les pictos K/L/AUTO, J/K/L et les écrans de choix.
 - Une campagne de **25 parties complètes, 25 niveaux 2 isolés et 25 ordres
   alternatifs de coffres** est exécutée sans échec, boss inclus. Le temps simulé
   maximal est de 146,9 s sans exploration humaine ni combats.

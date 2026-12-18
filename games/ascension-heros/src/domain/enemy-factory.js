@@ -23,6 +23,7 @@ export function createEnemy(spawn, id, index, platforms) {
     phase: index * 0.73,
     attackCooldown: 0,
     slowUntil: 0,
+    orbitCooldown: 0,
     dead: false,
   };
 }

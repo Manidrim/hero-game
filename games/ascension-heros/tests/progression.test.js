@@ -114,14 +114,14 @@ describe("expérience et niveaux du héros", () => {
     state.hero.playerLevel = 3;
     state.hero.xp = 25;
     state.hero.xpNext = 140;
-    state.hero.spells = [{ id: "meteores", level: 2, cooldown: 1.5 }];
-    state.spellEffects = [{ type: "meteor" }];
+    state.hero.spells = [{ id: "boomerang", level: 2, cooldown: 1.5 }];
+    state.spellEffects = [{ type: "boomerang" }];
     advanceLevel(state);
     expect(state.levelNumber).toBe(2);
     expect(state.hero.playerLevel).toBe(3);
     expect(state.hero.xp).toBe(25);
     expect(state.hero.xpNext).toBe(140);
-    expect(state.hero.spells).toEqual([{ id: "meteores", level: 2, cooldown: 0 }]);
+    expect(state.hero.spells).toEqual([{ id: "boomerang", level: 2, cooldown: 0 }]);
     expect(state.spellEffects).toEqual([]);
   });
 });

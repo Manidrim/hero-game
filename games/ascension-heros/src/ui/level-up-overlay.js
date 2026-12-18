@@ -1,16 +1,19 @@
 import { SPELLS } from "../config/spells.js";
 import { chooseLevelUp } from "../domain/level-up.js";
 
-function optionText(option) {
+export function optionText(option) {
   if (option.kind === "heal") {
     return { title: "❤️ Soin complet", description: "Restaure toute ta vie et ton bouclier." };
   }
   const definition = SPELLS[option.spellId];
   const stats = definition.levels[option.level - 1];
   const action = option.kind === "new" ? "Nouveau sort" : "Amélioration";
+  const details = definition.kind === "orbit"
+    ? `Actif en continu · ${stats.damage} dégâts par contact.`
+    : `${stats.damage} dégâts · ${stats.cooldown} s de recharge.`;
   return {
     title: `${definition.icon} ${definition.name} · ${action} niv. ${option.level}`,
-    description: `${definition.description} ${stats.damage} dégâts · ${stats.cooldown} s de recharge.`,
+    description: `${definition.description} ${details}`,
   };
 }
 

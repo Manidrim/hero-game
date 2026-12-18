@@ -105,19 +105,21 @@ sort équipé. Le héros peut équiper **2 sorts maximum**, chacun jusqu’au
 proposé pour éviter tout blocage. L’expérience, les niveaux et les sorts sont
 conservés au passage au niveau 2 ; seuls les effets en cours sont réinitialisés.
 
-Les trois sorts reprennent les mécaniques de *Dernier Debout* :
+Les quatre sorts reprennent les mécaniques de *Dernier Debout* :
 
 | Sort | Effet | Dégâts aux niveaux 1 → 3 | Recharge |
 | --- | --- | ---: | ---: |
 | ❄️ **Nova de givre** | Zone autour du héros et ralentissement à 45 % pendant 1,2 s | 24 → 32 → 42 | 10 s à chaque niveau |
 | ⚡ **Chaîne d’éclairs** | Cible proche puis sauts vers 3 → 4 → 5 cibles, dégâts par cible | 26 → 34 → 44 | 10 s à chaque niveau |
-| ☄️ **Pluie de météores** | Cercles de visée, impacts retardés et dégâts de zone | 48 → 60 → 76 | 10 s à chaque niveau |
+| 🪃 **Boomerang** | Lame perforante en aller-retour, avec 1 → 1 → 2 projectiles | 24 → 30 → 38 | 10 s à chaque niveau |
+| 🌀 **Lames orbitales** | Sort passif avec 2 → 2 → 3 lames et un contact toutes les 0,35 s par ennemi | 16 → 22 → 28 | Aucune : actif en continu |
 
 La barre d’XP et le niveau du héros sont visibles dans le HUD. Les pictos des
 sorts équipés, avec leurs touches K/L et leur niveau, apparaissent à gauche du
 picto de l’arme en haut à droite du canvas. Pendant la recharge, chaque icône
 affiche **les secondes restantes** et un **anneau proportionnel au cooldown**.
 L’icône redevient normale et son infobulle indique « Prêt à lancer » à zéro.
+Les lames orbitales affichent **AUTO** : elles tournent sans utiliser K/L ni cooldown.
 
 ## Vie et bouclier
 

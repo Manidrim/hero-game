@@ -1,4 +1,6 @@
-const SPELL_EFFECT_TYPES = new Set(["nova", "bolt", "boom"]);
+import { drawBlade } from "./blades.js";
+
+const SPELL_EFFECT_TYPES = new Set(["nova", "bolt"]);
 
 export function isSpellEffect(effect) {
   return SPELL_EFFECT_TYPES.has(effect.type);
@@ -15,10 +17,10 @@ function drawBolt(ctx, effect) {
   ctx.stroke();
 }
 
-function drawCircle(ctx, effect) {
+function drawNova(ctx, effect) {
   ctx.translate(effect.x, effect.y);
-  ctx.strokeStyle = effect.type === "nova" ? "#a5f3fc" : "#fb923c";
-  ctx.fillStyle = effect.type === "nova" ? "#22d3ee33" : "#f9731633";
+  ctx.strokeStyle = "#a5f3fc";
+  ctx.fillStyle = "#22d3ee33";
   ctx.lineWidth = 6;
   ctx.beginPath();
   ctx.arc(0, 0, effect.radius, 0, Math.PI * 2);
@@ -26,17 +28,13 @@ function drawCircle(ctx, effect) {
   ctx.stroke();
 }
 
-function drawMeteorTarget(ctx, meteor) {
-  ctx.save();
-  ctx.translate(meteor.x, meteor.y);
-  ctx.globalAlpha = 0.45 + 0.45 * (1 - meteor.timer / meteor.delay);
-  ctx.strokeStyle = "#fb923c";
-  ctx.lineWidth = 4;
-  ctx.setLineDash([10, 8]);
-  ctx.beginPath();
-  ctx.arc(0, 0, meteor.radius, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.restore();
+function drawSpellEntity(ctx, effect) {
+  if (effect.type === "boomerang") {
+    drawBlade(ctx, effect.x, effect.y, effect.rotation, "#f6c453");
+  }
+  if (effect.type === "orbit") {
+    for (const blade of effect.blades) drawBlade(ctx, blade.x, blade.y, blade.angle, "#c4b5fd");
+  }
 }
 
 export function drawSpellEffects(ctx, state) {
@@ -45,8 +43,8 @@ export function drawSpellEffects(ctx, state) {
     ctx.save();
     ctx.globalAlpha = effect.ttl / effect.maxTtl;
     if (effect.type === "bolt") drawBolt(ctx, effect);
-    else drawCircle(ctx, effect);
+    else drawNova(ctx, effect);
     ctx.restore();
   }
-  for (const meteor of state.spellEffects) drawMeteorTarget(ctx, meteor);
+  for (const effect of state.spellEffects) drawSpellEntity(ctx, effect);
 }
