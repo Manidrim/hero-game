@@ -5,6 +5,9 @@ export function queryElements() {
     shieldFill: document.getElementById("shield-fill"),
     shieldText: document.getElementById("shield-text"),
     weapon: document.getElementById("weapon"),
+    weaponPicto: document.getElementById("weapon-picto"),
+    weaponPictoIcon: document.getElementById("weapon-picto-icon"),
+    weaponPictoLevel: document.getElementById("weapon-picto-level"),
     level: document.getElementById("level"),
     chests: document.getElementById("chests"),
     time: document.getElementById("time"),
@@ -18,5 +21,8 @@ export function queryElements() {
     reset: document.getElementById("reset"),
     levelOne: document.getElementById("level-one"),
     levelTwo: document.getElementById("level-two"),
+    difficultyFacile: document.getElementById("difficulty-facile"),
+    difficultyNormal: document.getElementById("difficulty-normal"),
+    difficultyDifficile: document.getElementById("difficulty-difficile"),
   };
 }

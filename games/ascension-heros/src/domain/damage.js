@@ -9,6 +9,11 @@ export function damageEnemy(state, enemy, amount) {
   enemy.hp = 0;
   enemy.dead = true;
   state.hero.kills += 1;
+  if (enemy.isBoss) {
+    state.bossDefeated = true;
+    state.message = "👑 Boss vaincu : le portail est ouvert !";
+    state.messageTimer = 3;
+  }
   return true;
 }
 

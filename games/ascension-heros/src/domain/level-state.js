@@ -1,4 +1,5 @@
 import { createCamera } from "./camera.js";
+import { applyDifficultyToEnemies } from "./difficulty.js";
 import { createEnemy } from "./enemy-factory.js";
 
 export function applyLevel(state, level, hero) {
@@ -20,7 +21,10 @@ export function applyLevel(state, level, hero) {
     effects: [],
     floaters: [],
     chestsOpened: 0,
+    boss: null,
+    bossDefeated: false,
     nextId,
     camera: createCamera(hero, level.bounds),
   });
+  applyDifficultyToEnemies(state);
 }

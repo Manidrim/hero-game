@@ -14,6 +14,11 @@
       <button id="level-one" class="ghost active">1 · Vue de côté</button>
       <button id="level-two" class="ghost">2 · Vue du dessus</button>
     </div>
+    <div class="difficulty-actions" aria-label="Choix de la difficulté">
+      <button id="difficulty-facile" class="ghost active">Facile ×1</button>
+      <button id="difficulty-normal" class="ghost">Normal ×3</button>
+      <button id="difficulty-difficile" class="ghost">Difficile ×6</button>
+    </div>
     <button id="reset" class="ghost">Réinitialiser</button>
   </header>
 
@@ -31,6 +36,10 @@
     <p id="objective" class="objective"></p>
     <div class="board-wrap">
       <canvas id="game" width="960" height="600" aria-label="Labyrinthe en vue de côté ou vu du dessus"></canvas>
+      <div id="weapon-picto" class="weapon-picto" aria-label="Arme actuelle">
+        <span id="weapon-picto-icon">🗡️</span>
+        <span id="weapon-picto-level">Niv. 1</span>
+      </div>
       <div id="message" class="message" aria-live="polite"></div>
       <div id="overlay" class="overlay">
         <div class="overlay-box">

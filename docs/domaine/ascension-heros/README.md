@@ -13,6 +13,8 @@ games/ascension-heros/src/
 ├── domain/
 │   ├── maze-generation.js    graphe parfait connexe par DFS aléatoire
 │   ├── maze-path.js          distances BFS, chemins et choix des objectifs
+│   ├── difficulty.js         multiplicateurs de PV et changements en cours
+│   ├── boss.js               apparition du Gardien près de chaque portail
 │   ├── side-maze.js          chemin garanti et branches du niveau 1
 │   ├── side-level.js         plateformes, coffres et ennemis du niveau 1
 │   ├── top-level.js          objectifs et entités du niveau 2
@@ -55,6 +57,19 @@ games/ascension-heros/src/
   coffres distincts. Tous sont donc accessibles par au moins un chemin.
 - Les ennemis sont optionnels et ne verrouillent pas les coffres de ce niveau.
 
+## Difficulté et boss
+
+`config/difficulty.js` définit les multiplicateurs Facile ×1, Normal ×3 et
+Difficile ×6, avec Facile par défaut. `applyLevel` les applique aux ennemis
+nouvellement créés. `setDifficulty` ajuste les PV actuels et maximaux au
+prorata lors d’un changement en cours de partie, sans réinitialiser le niveau.
+
+`updateExit` exige les trois coffres puis appelle `spawnBoss`. Le boss utilise
+la définition `ENEMIES.boss` (300 PV de base), reçoit le multiplicateur actif et
+rejoint le tableau des ennemis pour être ciblé par les armes. `damageEnemy`
+marque `bossDefeated` à sa mort ; seul cet état permet la progression ou la
+victoire. `applyLevel` réinitialise le boss pour le niveau suivant.
+
 ## Contrôles et combat
 
 Le niveau 1 utilise `move`, `jump` et `drop` pour Q/D, Z et S. Le niveau 2
@@ -81,6 +96,9 @@ les armes, projectiles, coffres, portail, effets et caméra. Les états `ready`,
 - `traversal.test.js` utilise les vraies fonctions de mouvement et de collision
   pour ouvrir les coffres et franchir les portails. Il enchaîne les deux niveaux
   et parcourt le niveau 2 seul sur trois graines.
+- `difficulty.test.js` vérifie les multiplicateurs ×1/×3/×6, les changements
+  en cours de partie et l’apparition puis la défaite du boss sur 25 graines dans
+  les deux vues.
 - Une campagne supplémentaire de **25 parties complètes et 25 niveaux 2 isolés**
   a été exécutée sans échec. Le temps simulé maximal était de 131,7 s, sans
   exploration humaine ni combats.

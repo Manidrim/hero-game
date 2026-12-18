@@ -17,6 +17,15 @@ export const ENEMIES = {
     aggro: 430,
     color: "#b388ff",
   },
+  boss: {
+    width: 64,
+    height: 64,
+    hp: 300,
+    speed: 65,
+    damage: 24,
+    aggro: 650,
+    color: "#f59e0b",
+  },
 };
 
 export const ENEMY_ATTACK_COOLDOWN = 1;

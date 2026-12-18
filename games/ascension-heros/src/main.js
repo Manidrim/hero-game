@@ -1,3 +1,4 @@
+import { setDifficulty } from "./domain/difficulty.js";
 import { createState, resetState } from "./domain/state.js";
 import { update } from "./domain/tick.js";
 import { createKeyboard } from "./input/keyboard.js";
@@ -23,9 +24,14 @@ function syncUI() {
 
 function startLevel(levelNumber) {
   const previousWeapon = state.hero.weapon;
-  resetState(state, randomSeed(), levelNumber, previousWeapon);
+  resetState(state, randomSeed(), levelNumber, previousWeapon, state.difficulty);
   state.status = "playing";
   keyboard.clear();
+  syncUI();
+}
+
+function changeDifficulty(difficulty) {
+  setDifficulty(state, difficulty);
   syncUI();
 }
 
@@ -53,5 +59,8 @@ el.overlayBtn.addEventListener("click", start);
 el.reset.addEventListener("click", () => startLevel(1));
 el.levelOne.addEventListener("click", () => startLevel(1));
 el.levelTwo.addEventListener("click", () => startLevel(2));
+el.difficultyFacile.addEventListener("click", () => changeDifficulty("facile"));
+el.difficultyNormal.addEventListener("click", () => changeDifficulty("normal"));
+el.difficultyDifficile.addEventListener("click", () => changeDifficulty("difficile"));
 syncUI();
 requestAnimationFrame(loop);

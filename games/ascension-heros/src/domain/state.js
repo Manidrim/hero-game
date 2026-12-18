@@ -1,4 +1,5 @@
 import { LEVEL_TRANSITION_HEAL } from "../config/balance.js";
+import { DEFAULT_DIFFICULTY } from "../config/difficulty.js";
 import { WEAPON_KEYS } from "../config/weapons.js";
 import { mulberry32 } from "../math/rng.js";
 import { createHero } from "./hero-factory.js";
@@ -29,16 +30,16 @@ export function advanceLevel(state) {
   state.messageTimer = 4;
 }
 
-export function createState(seed = 1, levelNumber = 1, excludedWeapon = null) {
+export function createState(seed = 1, levelNumber = 1, excludedWeapon = null, difficulty = DEFAULT_DIFFICULTY) {
   const rng = mulberry32(seed);
   const weapon = pickStartingWeapon(rng, excludedWeapon);
   const level = createSideLevel(seed);
-  const state = { seed, status: "ready", time: 0, message: "", messageTimer: 0 };
+  const state = { seed, status: "ready", time: 0, message: "", messageTimer: 0, difficulty };
   applyLevel(state, level, createHero(level.spawn, weapon));
   if (levelNumber === 2) advanceLevel(state);
   return state;
 }
 
-export function resetState(state, seed = 1, levelNumber = 1, excludedWeapon = null) {
-  Object.assign(state, createState(seed, levelNumber, excludedWeapon));
+export function resetState(state, seed = 1, levelNumber = 1, excludedWeapon = null, difficulty = DEFAULT_DIFFICULTY) {
+  Object.assign(state, createState(seed, levelNumber, excludedWeapon, difficulty));
 }

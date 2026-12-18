@@ -22,7 +22,8 @@ body {
 .topbar {
   display: flex;
   align-items: center;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 12px;
   padding: 12px 22px;
   background: rgba(5, 9, 24, 0.72);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -43,8 +44,8 @@ body {
 .ghost { color: var(--muted); background: transparent; border: 1px solid #42506f; }
 .ghost:hover { color: var(--text); border-color: var(--muted); }
 .ghost.active { color: #ecfeff; border-color: var(--accent-2); background: rgba(45, 212, 191, 0.12); }
-.level-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.level-actions .ghost { padding: 7px 10px; font-size: 0.8rem; }
+.level-actions, .difficulty-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.level-actions .ghost, .difficulty-actions .ghost { padding: 7px 10px; font-size: 0.8rem; }
 .primary { color: white; background: var(--accent); border: 0; padding: 12px 24px; }
 .primary:hover { background: #9d71f8; }
 
@@ -80,8 +81,28 @@ canvas {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
 }
 
+.weapon-picto {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 76px;
+  padding: 8px 12px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid #fbbf24;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+#weapon-picto-icon { font-size: 2.2rem; line-height: 1.1; }
+#weapon-picto-level { color: #fde68a; font-size: 0.85rem; font-weight: 800; }
+
 .overlay {
   position: absolute;
+  z-index: 3;
   inset: 0;
   display: flex;
   align-items: center;
@@ -97,6 +118,7 @@ canvas {
 
 .message {
   position: absolute;
+  z-index: 5;
   top: 16px;
   left: 50%;
   transform: translateX(-50%);

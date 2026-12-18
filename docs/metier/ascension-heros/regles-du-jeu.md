@@ -27,6 +27,26 @@ avec exploration et combats. Un joueur qui connaît les chemins peut aller plus 
 Les flèches directionnelles et WASD sont des alias. Maintenir Espace enchaîne
 les attaques. Au niveau 2, la direction du dernier déplacement oriente les coups.
 
+## Difficulté et boss
+
+| Difficulté | Garde | Chauve-souris | Boss |
+| --- | ---: | ---: | ---: |
+| **Facile ×1** | 70 PV | 40 PV | 300 PV |
+| **Normal ×3** | 210 PV | 120 PV | 900 PV |
+| **Difficile ×6** | 420 PV | 240 PV | 1 800 PV |
+
+Facile est sélectionné par défaut. Les boutons permettent de changer de
+difficulté pendant la partie : les PV actuels et maximaux sont ajustés au
+prorata, sans recréer le niveau. Le choix est conservé au niveau suivant et lors
+d’une réinitialisation.
+
+Après les trois coffres, toucher le portail fait apparaître le **Gardien du
+portail**. Il ne peut apparaître qu’une fois. Le portail reste verrouillé
+jusqu’à sa défaite, puis permet de passer au niveau suivant ou de gagner.
+
+L’icône de l’arme et son niveau sont affichés en grand en haut à droite du
+canvas. Le HUD indique aussi ses dégâts, sa portée et sa recharge.
+
 ## Aléatoire et garantie de finition
 
 - **Niveau 1** : le chemin obligatoire et les branches restent identiques pour

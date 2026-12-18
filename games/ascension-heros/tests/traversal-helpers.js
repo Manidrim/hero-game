@@ -1,3 +1,4 @@
+import { damageEnemy } from "../src/domain/damage.js";
 import { mazePath } from "../src/domain/maze-path.js";
 import { update } from "../src/domain/tick.js";
 import { cellCenter, NEUTRAL_INPUT } from "./helpers.js";
@@ -17,6 +18,10 @@ function objectivePath(state) {
 
 function direction(difference) {
   return Math.abs(difference) <= 5 ? 0 : Math.sign(difference);
+}
+
+function defeatSpawnedBoss(state) {
+  if (state.boss && !state.boss.dead) damageEnemy(state, state.boss, state.boss.hp);
 }
 
 export function driveSide(state, maxFrames = 60 * 120) {
@@ -41,6 +46,7 @@ export function driveSide(state, maxFrames = 60 * 120) {
       }
     }
     update(state, 1 / 60, input);
+    defeatSpawnedBoss(state);
   }
   return state.levelNumber === 2;
 }
@@ -64,6 +70,7 @@ export function driveTop(state, maxFrames = 60 * 240) {
       move: direction(dx),
       vertical: direction(dy),
     });
+    defeatSpawnedBoss(state);
   }
   return state.status === "won";
 }

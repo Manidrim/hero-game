@@ -14,7 +14,7 @@ export function syncOverlay(el, state) {
     el.overlayText.textContent = `Arme tirée au sort : ${weapon.icon} ${weapon.name}. ` +
       `${controls}, Espace pour attaquer. Ouvre les 3 coffres puis rejoins le portail. ` +
       "Choisis directement un niveau avec les boutons du haut, ou enchaîne-les depuis le niveau 1. " +
-      "L’arme change à chaque nouvelle partie.";
+      "L’arme change à chaque nouvelle partie. Choisis ta difficulté en haut : un boss garde chaque portail.";
     el.overlayBtn.textContent = `Commencer le niveau ${state.levelNumber}`;
     return;
   }

@@ -13,9 +13,14 @@ function objective(state) {
       ? "Niveau 2 : explore le labyrinthe avec Z/Q/S/D et ouvre les 3 coffres."
       : "Niveau 1 : explore les plateformes avec Q/D et Z, puis ouvre les 3 coffres.";
   }
+  if (!state.bossDefeated) {
+    return state.boss
+      ? "Vaincs le Gardien du portail pour le débloquer !"
+      : "Un boss garde le portail : approche-toi pour l’affronter !";
+  }
   return state.levelNumber === 1
-    ? "Les coffres sont ouverts : rejoins le portail pour accéder au niveau 2 !"
-    : "Les coffres sont ouverts : rejoins le portail final !";
+    ? "Boss vaincu : rejoins le portail pour accéder au niveau 2 !"
+    : "Boss vaincu : rejoins le portail final !";
 }
 
 export function syncHud(el, state) {
@@ -30,6 +35,9 @@ export function syncHud(el, state) {
     `${Math.round(weaponDamage(state))} dégâts · ${cooldown} s`;
   el.weapon.title = `Portée : ${Math.round(weaponRange(state))} px · ` +
     "Chaque coffre : +50 % dégâts de base, +8 % portée, −8 % recharge";
+  el.weaponPictoIcon.textContent = weapon.icon;
+  el.weaponPictoLevel.textContent = `Niv. ${hero.weaponLevel}`;
+  el.weaponPicto.title = el.weapon.title;
   el.level.textContent = `${state.levelNumber} / 2`;
   el.chests.textContent = `${state.chestsOpened} / ${state.chests.length}`;
   el.time.textContent = formatTime(state.time);
@@ -39,4 +47,7 @@ export function syncHud(el, state) {
   el.message.classList.toggle("visible", state.messageTimer > 0);
   el.levelOne.classList.toggle("active", state.levelNumber === 1);
   el.levelTwo.classList.toggle("active", state.levelNumber === 2);
+  el.difficultyFacile.classList.toggle("active", state.difficulty === "facile");
+  el.difficultyNormal.classList.toggle("active", state.difficulty === "normal");
+  el.difficultyDifficile.classList.toggle("active", state.difficulty === "difficile");
 }

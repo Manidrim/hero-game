@@ -2,8 +2,8 @@ import { createState } from "../src/domain/state.js";
 
 export const NEUTRAL_INPUT = { move: 0, vertical: 0, jump: false, drop: false, attack: false };
 
-export function makeState(seed = 1, weapon = "epee", levelNumber = 1) {
-  const state = createState(seed, levelNumber);
+export function makeState(seed = 1, weapon = "epee", levelNumber = 1, difficulty = "facile") {
+  const state = createState(seed, levelNumber, null, difficulty);
   state.status = "playing";
   state.hero.weapon = weapon;
   state.enemies = [];

@@ -3,6 +3,7 @@ import { CHEST } from "../src/config/balance.js";
 import { VIEW, WORLD } from "../src/config/world.js";
 import { updateCamera } from "../src/domain/camera.js";
 import { updateChests } from "../src/domain/chests.js";
+import { damageEnemy } from "../src/domain/damage.js";
 import { updateExit } from "../src/domain/exit.js";
 import { addEnemy, makeState } from "./helpers.js";
 
@@ -66,11 +67,21 @@ describe("coffres et portail", () => {
     state.hero.x = state.exit.x;
     state.hero.y = state.exit.y;
     updateExit(state);
+    expect(state.levelNumber).toBe(1);
+    expect(state.boss.isBoss).toBe(true);
+    expect(state.boss.maxHp).toBe(300);
+    const boss = state.boss;
+    updateExit(state);
+    expect(state.boss).toBe(boss);
+    expect(state.enemies).toHaveLength(1);
+    damageEnemy(state, boss, boss.hp);
+    expect(state.bossDefeated).toBe(true);
+    updateExit(state);
     expect(state.levelNumber).toBe(2);
     expect(state.mode).toBe("top");
     expect(state.chestsOpened).toBe(0);
     expect(state.hero.weaponLevel).toBe(4);
-    expect(state.hero.kills).toBe(12);
+    expect(state.hero.kills).toBe(13);
   });
 
   it("le portail du niveau 2 fait gagner après les trois coffres", () => {
@@ -78,6 +89,10 @@ describe("coffres et portail", () => {
     state.chestsOpened = 3;
     state.hero.x = state.exit.x;
     state.hero.y = state.exit.y;
+    updateExit(state);
+    expect(state.status).toBe("playing");
+    expect(state.boss.isBoss).toBe(true);
+    damageEnemy(state, state.boss, state.boss.hp);
     updateExit(state);
     expect(state.status).toBe("won");
   });
