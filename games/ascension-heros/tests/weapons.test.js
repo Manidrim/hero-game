@@ -45,8 +45,21 @@ describe("armes du héros", () => {
   it("le pistolet tire devant lui sans cible", () => {
     const state = makeState(1, "pistolet");
     state.hero.facing = -1;
+    state.hero.aimX = -1;
+    state.hero.aimY = 0;
     updateWeapon(state, true, 0);
     expect(state.projectiles[0].vx).toBeLessThan(0);
+  });
+
+  it("un projectile ne traverse pas une cloison fine entre deux frames", () => {
+    const state = makeState(1, "pistolet", 2);
+    const hero = state.hero;
+    hero.aimX = 1;
+    hero.aimY = 0;
+    state.walls = [{ x: hero.x + 90, y: hero.y - 50, w: 20, h: hero.h + 100 }];
+    updateWeapon(state, true, 0);
+    for (let frame = 0; frame < 10; frame += 1) updateProjectiles(state, 0.05);
+    expect(state.projectiles).toHaveLength(0);
   });
 
   it("chaque coffre augmente les dégâts de 25 %", () => {

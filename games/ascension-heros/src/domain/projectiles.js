@@ -7,13 +7,15 @@ export function fireProjectile(state, definition, damage) {
   const origin = center(hero);
   const target = nearestEnemy(state, definition.range);
   const targetPosition = target ? center(target) : null;
+  const aimX = hero.aimX ?? hero.facing;
+  const aimY = hero.aimY ?? 0;
   const angle = targetPosition
     ? Math.atan2(targetPosition.y - origin.y, targetPosition.x - origin.x)
-    : hero.facing === 1 ? 0 : Math.PI;
+    : Math.atan2(aimY, aimX);
   state.projectiles.push({
     id: state.nextId++,
-    x: origin.x + hero.facing * 20,
-    y: origin.y,
+    x: origin.x + aimX * 20,
+    y: origin.y + aimY * 20,
     vx: Math.cos(angle) * definition.speed,
     vy: Math.sin(angle) * definition.speed,
     radius: 5,
@@ -31,13 +33,22 @@ function hitEnemy(state, projectile) {
   return false;
 }
 
-export function updateProjectiles(state, dt) {
-  state.projectiles = state.projectiles.filter((projectile) => {
-    projectile.x += projectile.vx * dt;
-    projectile.y += projectile.vy * dt;
-    projectile.ttl -= dt;
+function advance(state, projectile, dt, obstacles) {
+  const travel = Math.hypot(projectile.vx, projectile.vy) * dt;
+  const steps = Math.max(1, Math.ceil(travel / 8));
+  for (let step = 0; step < steps; step += 1) {
+    projectile.x += projectile.vx * dt / steps;
+    projectile.y += projectile.vy * dt / steps;
+    projectile.ttl -= dt / steps;
     if (projectile.ttl <= 0) return false;
-    if (state.platforms.some((platform) => circleHitsRect(projectile, platform))) return false;
-    return !hitEnemy(state, projectile);
-  });
+    if (obstacles.some((obstacle) => circleHitsRect(projectile, obstacle))) return false;
+    if (hitEnemy(state, projectile)) return false;
+  }
+  return true;
+}
+
+export function updateProjectiles(state, dt) {
+  const obstacles = state.mode === "top" ? state.walls : state.platforms;
+  state.projectiles = state.projectiles.filter((projectile) =>
+    advance(state, projectile, dt, obstacles));
 }

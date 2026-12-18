@@ -10,6 +10,7 @@ function step(state, input = NEUTRAL_INPUT, frames = 1) {
 describe("déplacement du héros", () => {
   it("atterrit sur le sol et se déplace à gauche comme à droite", () => {
     const state = makeState();
+    placeOnPlatform(state, "sol", 90);
     step(state, NEUTRAL_INPUT, 10);
     expect(state.hero.groundId).toBe("sol");
     const startX = state.hero.x;

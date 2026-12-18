@@ -31,6 +31,8 @@ export function updateHero(state, input, dt) {
   updateShield(state, dt);
   hero.vx = input.move * HERO.speed;
   if (input.move !== 0) hero.facing = Math.sign(input.move);
+  hero.aimX = hero.facing;
+  hero.aimY = 0;
   hero.jumpBuffer = input.jump ? HERO.jumpBuffer : Math.max(0, hero.jumpBuffer - dt);
   hero.coyote = hero.grounded ? HERO.coyoteTime : Math.max(0, hero.coyote - dt);
   if (input.drop && dropThroughPlatform(state)) hero.jumpBuffer = 0;

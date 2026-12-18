@@ -2,7 +2,7 @@ export function drawEffects(ctx, state) {
   for (const effect of state.effects) {
     ctx.save();
     ctx.translate(effect.x, effect.y);
-    ctx.scale(effect.facing, 1);
+    ctx.rotate(effect.angle);
     ctx.globalAlpha = effect.ttl / effect.maxTtl;
     ctx.strokeStyle = effect.type === "fouet" ? "#f6c453" : "#e0f2fe";
     ctx.lineWidth = effect.type === "fouet" ? 5 : 8;

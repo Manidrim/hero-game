@@ -25,7 +25,7 @@ function hasGuards(state, chest) {
 
 export function updateChests(state) {
   for (const chest of state.chests) {
-    chest.guarded = !chest.opened && hasGuards(state, chest);
+    chest.guarded = !chest.opened && chest.guardsRequired && hasGuards(state, chest);
     if (chest.opened || !overlaps(state.hero, chest)) continue;
     if (chest.guarded) {
       if (state.messageTimer <= 0) {

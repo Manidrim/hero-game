@@ -58,8 +58,23 @@ describe("coffres et portail", () => {
     expect(state.message).toContain("3 coffre");
   });
 
-  it("le portail fait gagner après les trois coffres", () => {
+  it("le portail du niveau 1 charge le niveau 2 en conservant la progression", () => {
     const state = makeState();
+    state.chestsOpened = 3;
+    state.hero.weaponLevel = 4;
+    state.hero.kills = 12;
+    state.hero.x = state.exit.x;
+    state.hero.y = state.exit.y;
+    updateExit(state);
+    expect(state.levelNumber).toBe(2);
+    expect(state.mode).toBe("top");
+    expect(state.chestsOpened).toBe(0);
+    expect(state.hero.weaponLevel).toBe(4);
+    expect(state.hero.kills).toBe(12);
+  });
+
+  it("le portail du niveau 2 fait gagner après les trois coffres", () => {
+    const state = makeState(1, "epee", 2);
     state.chestsOpened = 3;
     state.hero.x = state.exit.x;
     state.hero.y = state.exit.y;

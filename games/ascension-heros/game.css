@@ -42,6 +42,9 @@ body {
 
 .ghost { color: var(--muted); background: transparent; border: 1px solid #42506f; }
 .ghost:hover { color: var(--text); border-color: var(--muted); }
+.ghost.active { color: #ecfeff; border-color: var(--accent-2); background: rgba(45, 212, 191, 0.12); }
+.level-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.level-actions .ghost { padding: 7px 10px; font-size: 0.8rem; }
 .primary { color: white; background: var(--accent); border: 0; padding: 12px 24px; }
 .primary:hover { background: #9d71f8; }
 

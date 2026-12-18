@@ -5,16 +5,20 @@ import { updateEnemies } from "./enemy-movement.js";
 import { updateExit } from "./exit.js";
 import { updateHero } from "./hero-movement.js";
 import { updateProjectiles } from "./projectiles.js";
+import { updateTopEnemies } from "./top-enemies.js";
+import { updateTopHero } from "./top-movement.js";
 import { updateWeapon } from "./weapon-attack.js";
 
 export function update(state, dt, input) {
   if (state.status !== "playing") return;
   state.time += dt;
   state.messageTimer = Math.max(0, state.messageTimer - dt);
-  updateHero(state, input, dt);
+  if (state.mode === "top") updateTopHero(state, input, dt);
+  else updateHero(state, input, dt);
   updateWeapon(state, input.attack, dt);
   updateProjectiles(state, dt);
-  updateEnemies(state, dt);
+  if (state.mode === "top") updateTopEnemies(state, dt);
+  else updateEnemies(state, dt);
   if (state.status !== "playing") return;
   updateChests(state);
   updateExit(state);

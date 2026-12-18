@@ -1,13 +1,15 @@
 import { overlaps } from "../math/geometry.js";
+import { advanceLevel } from "./state.js";
 
 export function updateExit(state) {
   if (!overlaps(state.hero, state.exit)) return;
-  if (state.chestsOpened === state.chests.length) {
-    state.status = "won";
+  if (state.chestsOpened < state.chests.length) {
+    if (state.messageTimer <= 0) {
+      state.message = `Le portail est scellé : ${state.chests.length - state.chestsOpened} coffre(s) restant(s).`;
+      state.messageTimer = 2;
+    }
     return;
   }
-  if (state.messageTimer <= 0) {
-    state.message = `Le portail est scellé : ${state.chests.length - state.chestsOpened} coffre(s) restant(s).`;
-    state.messageTimer = 2;
-  }
+  if (state.levelNumber === 1) advanceLevel(state);
+  else state.status = "won";
 }

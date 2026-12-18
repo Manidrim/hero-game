@@ -21,15 +21,18 @@ function syncUI() {
   syncOverlay(el, state);
 }
 
-function start() {
-  if (state.status !== "ready") resetState(state, randomSeed());
+function startLevel(levelNumber) {
+  resetState(state, randomSeed(), levelNumber);
   state.status = "playing";
   keyboard.clear();
   syncUI();
 }
 
-function restart() {
-  resetState(state, randomSeed());
+function start() {
+  if (state.status !== "ready") {
+    startLevel(1);
+    return;
+  }
   state.status = "playing";
   keyboard.clear();
   syncUI();
@@ -46,6 +49,8 @@ function loop(now) {
 }
 
 el.overlayBtn.addEventListener("click", start);
-el.reset.addEventListener("click", restart);
+el.reset.addEventListener("click", () => startLevel(1));
+el.levelOne.addEventListener("click", () => startLevel(1));
+el.levelTwo.addEventListener("click", () => startLevel(2));
 syncUI();
 requestAnimationFrame(loop);

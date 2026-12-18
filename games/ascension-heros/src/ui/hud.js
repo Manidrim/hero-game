@@ -6,6 +6,17 @@ export function formatTime(time) {
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
 }
 
+function objective(state) {
+  if (state.chestsOpened < state.chests.length) {
+    return state.mode === "top"
+      ? "Niveau 2 : explore le labyrinthe avec Z/Q/S/D et ouvre les 3 coffres."
+      : "Niveau 1 : explore les plateformes avec Q/D et Z, puis ouvre les 3 coffres.";
+  }
+  return state.levelNumber === 1
+    ? "Les coffres sont ouverts : rejoins le portail pour accéder au niveau 2 !"
+    : "Les coffres sont ouverts : rejoins le portail final !";
+}
+
 export function syncHud(el, state) {
   const hero = state.hero;
   const weapon = WEAPONS[hero.weapon];
@@ -14,12 +25,13 @@ export function syncHud(el, state) {
   el.shieldFill.style.width = `${100 * hero.shield / hero.maxShield}%`;
   el.shieldText.textContent = `${Math.ceil(hero.shield)} / ${hero.maxShield}`;
   el.weapon.textContent = `${weapon.icon} ${weapon.name} · niv. ${hero.weaponLevel}`;
+  el.level.textContent = `${state.levelNumber} / 2`;
   el.chests.textContent = `${state.chestsOpened} / ${state.chests.length}`;
   el.time.textContent = formatTime(state.time);
-  el.kills.textContent = state.hero.kills;
-  el.objective.textContent = state.chestsOpened === state.chests.length
-    ? "Les coffres sont ouverts : rejoins le portail en haut à droite !"
-    : "Vaincs les gardes des coffres, explore le niveau, puis rejoins le portail final.";
+  el.kills.textContent = hero.kills;
+  el.objective.textContent = objective(state);
   el.message.textContent = state.messageTimer > 0 ? state.message : "";
   el.message.classList.toggle("visible", state.messageTimer > 0);
+  el.levelOne.classList.toggle("active", state.levelNumber === 1);
+  el.levelTwo.classList.toggle("active", state.levelNumber === 2);
 }

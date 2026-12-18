@@ -1,9 +1,9 @@
 import { createState } from "../src/domain/state.js";
 
-export const NEUTRAL_INPUT = { move: 0, jump: false, drop: false, attack: false };
+export const NEUTRAL_INPUT = { move: 0, vertical: 0, jump: false, drop: false, attack: false };
 
-export function makeState(seed = 1, weapon = "epee") {
-  const state = createState(seed);
+export function makeState(seed = 1, weapon = "epee", levelNumber = 1) {
+  const state = createState(seed, levelNumber);
   state.status = "playing";
   state.hero.weapon = weapon;
   state.enemies = [];
@@ -38,7 +38,7 @@ export function addEnemy(state, overrides = {}) {
     vy: 0,
     direction: 1,
     minX: 0,
-    maxX: 7200,
+    maxX: state.bounds.width,
     phase: 0,
     attackCooldown: 0,
     dead: false,
@@ -46,4 +46,8 @@ export function addEnemy(state, overrides = {}) {
   };
   state.enemies.push(enemy);
   return enemy;
+}
+
+export function cellCenter(cell) {
+  return { x: cell.x + cell.w / 2, y: cell.y + cell.h / 2 };
 }

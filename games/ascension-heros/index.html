@@ -10,13 +10,18 @@
   <header class="topbar">
     <a class="back" href="../../index.html">← Accueil</a>
     <h1>L’Ascension du Héros</h1>
-    <button id="reset" class="ghost">Nouvelle partie</button>
+    <div class="level-actions" aria-label="Choix du niveau">
+      <button id="level-one" class="ghost active">1 · Vue de côté</button>
+      <button id="level-two" class="ghost">2 · Vue du dessus</button>
+    </div>
+    <button id="reset" class="ghost">Réinitialiser</button>
   </header>
 
   <section class="stats" aria-label="Statistiques de la partie">
     <span class="stat">❤️ <span class="bar hp"><span id="hp-fill"></span></span> <b id="hp-text"></b></span>
     <span class="stat">🛡️ <span class="bar shield"><span id="shield-fill"></span></span> <b id="shield-text"></b></span>
     <span class="stat" id="weapon"></span>
+    <span class="stat">🗺️ Niveau <b id="level">1 / 2</b></span>
     <span class="stat">📦 <b id="chests">0 / 3</b></span>
     <span class="stat">⏱️ <b id="time">0:00</b></span>
     <span class="stat">💀 <b id="kills">0</b></span>
@@ -25,7 +30,7 @@
   <main class="game-shell">
     <p id="objective" class="objective"></p>
     <div class="board-wrap">
-      <canvas id="game" width="960" height="600" aria-label="Niveau de plateforme en vue de côté"></canvas>
+      <canvas id="game" width="960" height="600" aria-label="Labyrinthe en vue de côté ou vu du dessus"></canvas>
       <div id="message" class="message" aria-live="polite"></div>
       <div id="overlay" class="overlay">
         <div class="overlay-box">
@@ -40,6 +45,7 @@
       <span><kbd>Z</kbd> Sauter</span>
       <span><kbd>S</kbd> Descendre une plateforme</span>
       <span><kbd>Espace</kbd> Utiliser l’arme</span>
+      <span>Niveau 2 : <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> Haut / gauche / bas / droite</span>
     </div>
     <p class="hint">Les flèches et WASD fonctionnent aussi. Maintiens Espace pour enchaîner les attaques.</p>
   </main>

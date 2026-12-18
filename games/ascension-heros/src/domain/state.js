@@ -1,40 +1,43 @@
+import { LEVEL_TRANSITION_HEAL } from "../config/balance.js";
 import { WEAPON_KEYS } from "../config/weapons.js";
-import { createLevel } from "../config/level.js";
-import { VIEW, WORLD } from "../config/world.js";
 import { mulberry32 } from "../math/rng.js";
-import { createEnemy } from "./enemy-factory.js";
 import { createHero } from "./hero-factory.js";
+import { applyLevel } from "./level-state.js";
+import { createSideLevel } from "./side-level.js";
+import { createTopLevel } from "./top-level.js";
 
 export function pickStartingWeapon(rng) {
   return WEAPON_KEYS[Math.floor(rng() * WEAPON_KEYS.length)];
 }
 
-export function createState(seed = 1) {
-  const rng = mulberry32(seed);
-  const level = createLevel();
-  const weapon = pickStartingWeapon(rng);
-  let nextId = 1;
-  const enemies = level.enemySpawns.map((spawn, index) =>
-    createEnemy(spawn, nextId++, index, level.platforms));
-  return {
-    seed,
-    status: "ready",
-    time: 0,
-    nextId,
-    hero: createHero(level.spawn, weapon),
-    platforms: level.platforms,
-    chests: level.chests,
-    enemies,
-    exit: level.exit,
-    projectiles: [],
-    effects: [],
-    chestsOpened: 0,
-    camera: { x: 0, y: WORLD.height - VIEW.height },
-    message: "",
-    messageTimer: 0,
-  };
+export function advanceLevel(state) {
+  if (state.levelNumber !== 1) return;
+  const level = createTopLevel(state.seed);
+  const previous = state.hero;
+  const hero = createHero(level.spawn, previous.weapon);
+  Object.assign(hero, {
+    hp: Math.min(previous.maxHp, previous.hp + LEVEL_TRANSITION_HEAL),
+    maxHp: previous.maxHp,
+    shield: previous.maxShield,
+    maxShield: previous.maxShield,
+    weaponLevel: previous.weaponLevel,
+    kills: previous.kills,
+  });
+  applyLevel(state, level, hero);
+  state.message = "Niveau 2 : le labyrinthe vu du dessus ! Z/Q/S/D pour te déplacer.";
+  state.messageTimer = 4;
 }
 
-export function resetState(state, seed = 1) {
-  Object.assign(state, createState(seed));
+export function createState(seed = 1, levelNumber = 1) {
+  const rng = mulberry32(seed);
+  const weapon = pickStartingWeapon(rng);
+  const level = createSideLevel(seed);
+  const state = { seed, status: "ready", time: 0, message: "", messageTimer: 0 };
+  applyLevel(state, level, createHero(level.spawn, weapon));
+  if (levelNumber === 2) advanceLevel(state);
+  return state;
+}
+
+export function resetState(state, seed = 1, levelNumber = 1) {
+  Object.assign(state, createState(seed, levelNumber));
 }

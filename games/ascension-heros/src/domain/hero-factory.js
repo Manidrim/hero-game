@@ -9,6 +9,8 @@ export function createHero(spawn, weapon) {
     vx: 0,
     vy: 0,
     facing: 1,
+    aimX: 1,
+    aimY: 0,
     hp: HERO.maxHp,
     maxHp: HERO.maxHp,
     shield: HERO.maxShield,

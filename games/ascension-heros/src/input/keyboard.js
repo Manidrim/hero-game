@@ -32,6 +32,7 @@ export function createKeyboard(state, onStart) {
     read() {
       const input = {
         move: Number(anyPressed(RIGHT, held)) - Number(anyPressed(LEFT, held)),
+        vertical: Number(anyPressed(DROP, held)) - Number(anyPressed(JUMP, held)),
         jump: anyPressed(JUMP, pressed),
         drop: anyPressed(DROP, pressed),
         attack: held.has("Space"),

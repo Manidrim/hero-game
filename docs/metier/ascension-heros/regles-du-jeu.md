@@ -2,30 +2,47 @@
 
 ## Objectif
 
-Explore un grand niveau de plateforme horizontal et vertical. Vaincs les gardes,
-ouvre les **3 coffres**, améliore ton arme puis rejoins le portail en haut à
-droite. Le portail reste scellé tant qu’un coffre n’est pas ouvert.
+Termine **deux labyrinthes**, chacun avec **3 coffres** et un portail :
+
+1. **Niveau 1 — vue de côté** : plateformes, saut, gravité et branches à explorer.
+2. **Niveau 2 — vue du dessus** : labyrinthe à cloisons généré aléatoirement.
+
+Les boutons **« 1 · Vue de côté »** et **« 2 · Vue du dessus »** permettent de
+tester directement chaque niveau. En partie classique, le portail du niveau 1
+charge automatiquement le niveau 2. Le portail du niveau 2 termine la partie.
 
 Le parcours est prévu pour environ **4 à 6 minutes** lors d’une première partie
-avec exploration et combats. Un joueur qui connaît déjà le niveau peut aller
-beaucoup plus vite.
+avec exploration et combats. Un joueur qui connaît les chemins peut aller plus vite.
 
 ## Contrôles
 
-| Touche | Action |
-| --- | --- |
-| **Q / D** | Aller à gauche / à droite |
-| **Z** | Sauter |
-| **S** | Descendre à travers la plateforme à sens unique |
-| **Espace** | Utiliser l’arme ; maintenir pour attaquer en continu |
-| **Entrée** | Commencer ou rejouer depuis un écran de fin |
+| Touche | Niveau 1 — vue de côté | Niveau 2 — vue du dessus |
+| --- | --- | --- |
+| **Q / D** | Gauche / droite | Gauche / droite |
+| **Z** | Sauter | Monter |
+| **S** | Descendre une plateforme | Descendre |
+| **Espace** | Utiliser l’arme | Utiliser l’arme |
+| **Entrée** | Commencer ou rejouer | Commencer ou rejouer |
 
-Les flèches directionnelles et WASD sont des alias. Le bouton « Nouvelle partie
-» relance le niveau et tire une nouvelle arme.
+Les flèches directionnelles et WASD sont des alias. Maintenir Espace enchaîne
+les attaques. Au niveau 2, la direction du dernier déplacement oriente les coups.
+
+## Aléatoire et garantie de finition
+
+- **Niveau 1** : le chemin obligatoire et les branches restent identiques pour
+  ne jamais rendre un saut impossible. Les ennemis optionnels, leur position et
+  leur direction varient avec la graine.
+- **Niveau 2** : la disposition est entièrement aléatoire. Le générateur relie
+  chaque case à une case déjà accessible ; il ne peut donc pas créer de zone
+  isolée. Les coffres et la sortie sont placés sur des cases validées par un
+  parcours en largeur.
+- Des tests automatisés vérifient les graphes sur 25 graines et jouent de vrais
+  déplacements jusqu’aux coffres et aux portails. Une campagne de 25 parties
+  complètes et 25 niveaux 2 isolés s’est également terminée sans échec.
 
 ## Arme aléatoire
 
-Chaque partie commence avec une seule arme, tirée au sort parmi :
+Chaque nouvelle partie commence avec une arme tirée au sort :
 
 | Arme | Comportement | Dégâts de base | Recharge | Portée |
 | --- | --- | ---: | ---: | ---: |
@@ -33,36 +50,31 @@ Chaque partie commence avec une seule arme, tirée au sort parmi :
 | 🔫 Pistolet | Projectile avec visée automatique proche | 24 | 0,34 s | 620 px |
 | 🪢 Fouet | Coup large à moyenne distance | 22 | 0,60 s | 154 px |
 
-Sans cible proche, le pistolet tire devant le héros. Les coups d’épée et de
-fouet ne touchent pas les ennemis situés derrière.
+Sans cible proche, le pistolet tire dans la direction du héros. Les projectiles
+s’arrêtent sur les plateformes et les cloisons.
 
 ## Vie et bouclier
 
 Le héros a **100 PV** et **60 points de bouclier**. Le bouclier absorbe les
 dégâts en premier. Après **3,5 s** sans coup, il se recharge à **12 points par
 seconde**. Une brève invulnérabilité évite les dégâts en chaîne au contact.
-
 La partie est perdue lorsque les PV tombent à zéro.
 
 ## Coffres et progression
 
-Chaque coffre est protégé par les ennemis vivants dans un rayon de **260 px**.
-Il faut les vaincre avant de pouvoir l’ouvrir. Un coffre ouvert :
-
-- fait passer l’arme au niveau suivant, avec **+25 % de dégâts de base** par
-  niveau ;
-- rend **25 PV**, sans dépasser le maximum ;
-- recharge complètement le bouclier.
-
-Il y a exactement trois coffres par niveau. Après le troisième, l’arme est au
-niveau 4 et le portail final s’active.
+- Au **niveau 1**, les gardes proches doivent être vaincus avant l’ouverture.
+- Au **niveau 2**, les ennemis sont optionnels et ne bloquent jamais les coffres.
+- Chaque coffre améliore l’arme de **+25 % de dégâts de base**, rend **25 PV**
+  et recharge complètement le bouclier.
+- Le passage au niveau 2 conserve l’arme, ses améliorations et les éliminations,
+  rend jusqu’à **50 PV** et recharge le bouclier.
+- Après les six coffres d’une partie complète, l’arme atteint le niveau 7.
 
 ## Ennemis
 
-- Les **gardes** patrouillent sur leur plateforme et poursuivent le héros lorsqu’il
-  est proche. Leur contact inflige 14 dégâts.
-- Les **chauves-souris** volent dans une zone délimitée et infligent 10 dégâts au
+- Les **gardes** patrouillent ou poursuivent le héros et infligent 14 dégâts au
   contact.
+- Les **chauves-souris** se déplacent dans leur zone et infligent 10 dégâts.
 
-Les ennemis hors des zones de coffres sont optionnels : le joueur peut les
-combattre pour sécuriser sa progression ou chercher à les éviter.
+Ils peuvent être combattus ou évités, sauf les gardes qui protègent directement
+les coffres du niveau 1.

@@ -5,6 +5,7 @@ export function queryElements() {
     shieldFill: document.getElementById("shield-fill"),
     shieldText: document.getElementById("shield-text"),
     weapon: document.getElementById("weapon"),
+    level: document.getElementById("level"),
     chests: document.getElementById("chests"),
     time: document.getElementById("time"),
     kills: document.getElementById("kills"),
@@ -15,5 +16,7 @@ export function queryElements() {
     overlayText: document.getElementById("overlay-text"),
     overlayBtn: document.getElementById("overlay-btn"),
     reset: document.getElementById("reset"),
+    levelOne: document.getElementById("level-one"),
+    levelTwo: document.getElementById("level-two"),
   };
 }
