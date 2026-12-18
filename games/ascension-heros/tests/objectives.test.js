@@ -51,18 +51,6 @@ describe("coffres et portail", () => {
     expect(state.hero.weaponLevel).toBe(4);
   });
 
-  it("plafonne l’arme au niveau 5 tout en laissant ouvrir les coffres suivants", () => {
-    const state = makeState();
-    state.hero.weaponLevel = 5;
-    const chest = state.chests[0];
-    state.hero.x = chest.x;
-    state.hero.y = chest.y;
-    updateChests(state);
-    expect(state.chestsOpened).toBe(1);
-    expect(state.hero.weaponLevel).toBe(5);
-    expect(state.message).toContain("niveau 5 maximum");
-  });
-
   it("le portail reste scellé tant que les coffres ne sont pas ouverts", () => {
     const state = makeState();
     state.hero.x = state.exit.x;

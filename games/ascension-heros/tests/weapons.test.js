@@ -74,11 +74,11 @@ describe("armes du héros", () => {
     expect(weaponCooldown(state)).toBe(cooldown * 0.92);
   });
 
-  it("calcule les dégâts des cinq niveaux et plafonne les bonus au niveau 5", () => {
+  it("calcule les dégâts sans niveau maximum", () => {
     const expected = {
-      epee: [38, 57, 76, 95, 114],
-      pistolet: [24, 36, 48, 60, 72],
-      fouet: [22, 33, 44, 55, 66],
+      epee: [38, 57, 76, 95, 114, 133, 152],
+      pistolet: [24, 36, 48, 60, 72, 84, 96],
+      fouet: [22, 33, 44, 55, 66, 77, 88],
     };
     for (const [weapon, damages] of Object.entries(expected)) {
       const state = makeState(1, weapon);
@@ -87,8 +87,8 @@ describe("armes du héros", () => {
         return weaponDamage(state);
       });
       expect(actual).toEqual(damages);
-      state.hero.weaponLevel = 6;
-      expect(weaponDamage(state)).toBe(damages[4]);
+      state.hero.weaponLevel = 8;
+      expect(weaponDamage(state)).toBe(damages[0] * 4.5);
     }
   });
 

@@ -89,13 +89,9 @@ retrouver celle de la partie précédente :
 | 🔫 Pistolet | Projectile avec visée automatique proche | 24 | 0,34 s | 620 px |
 | 🪢 Fouet | Coup large à moyenne distance | 22 | 0,60 s | 154 px |
 
-Les trois armes ont **5 niveaux**. Les dégâts par coup sont :
-
-| Arme | Niv. 1 | Niv. 2 | Niv. 3 | Niv. 4 | Niv. 5 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 🗡️ **Épée** | 38 | 57 | 76 | 95 | 114 |
-| 🔫 **Pistolet** | 24 | 36 | 48 | 60 | 72 |
-| 🪢 **Fouet** | 22 | 33 | 44 | 55 | 66 |
+Les armes n’ont **pas de niveau maximum**. À chaque niveau, leurs dégâts sont
+multipliés selon `dégâts de base × (1 + 0,5 × (niveau − 1))`. La portée et la
+recharge progressent également avec chaque coffre, sans plafond de niveau.
 
 Sans cible proche, le pistolet tire dans la direction du héros. Les projectiles
 s’arrêtent sur les plateformes et les cloisons.
@@ -109,18 +105,28 @@ chauve-souris et **150 XP** pour un boss. Le premier niveau de héros demande
 À chaque niveau gagné, le jeu se met en pause et propose jusqu’à **trois choix
 aléatoires** : nouveau sort si un emplacement est libre, ou amélioration d’un
 sort équipé. Le héros peut équiper **2 sorts maximum**, chacun jusqu’au
-**niveau 3**. Si tous les sorts sont déjà au maximum, un **soin complet** est
+**niveau 10**. Si tous les sorts sont déjà au maximum, un **soin complet** est
 proposé pour éviter tout blocage. L’expérience, les niveaux et les sorts sont
 conservés au passage au niveau 2 ; seuls les effets en cours sont réinitialisés.
 
-Les quatre sorts reprennent les mécaniques de *Dernier Debout* :
+Les quatre sorts reprennent les mécaniques de *Dernier Debout*. Les niveaux 4–5
+reprennent ses paliers ; les niveaux 6–10 prolongent le même incrément que celui
+du passage 4 → 5. **Le cooldown reste de 10 s à tous les niveaux.**
 
-| Sort | Effet | Dégâts aux niveaux 1 → 3 | Recharge |
-| --- | --- | ---: | ---: |
-| ❄️ **Nova de givre** | Zone autour du héros et ralentissement à 45 % pendant 1,2 s | 24 → 32 → 42 | 10 s à chaque niveau |
-| ⚡ **Chaîne d’éclairs** | Cible proche puis sauts vers 3 → 4 → 5 cibles, dégâts par cible | 26 → 34 → 44 | 10 s à chaque niveau |
-| 🪃 **Boomerang** | Lame perforante en aller-retour, avec 1 → 1 → 2 projectiles | 24 → 30 → 38 | 10 s à chaque niveau |
-| 🌀 **Lames orbitales** | Sort manuel : 5 tours en 5 s, 2 → 2 → 3 lames et un contact toutes les 0,35 s par ennemi | 16 → 22 → 28 | 10 s à chaque niveau |
+| Sort | N1 | N2 | N3 | N4 | N5 | N6 | N7 | N8 | N9 | N10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ❄️ **Nova de givre** | 24 | 32 | 42 | 54 | 68 | 82 | 96 | 110 | 124 | 138 |
+| ⚡ **Chaîne d’éclairs** | 26 | 34 | 44 | 56 | 72 | 88 | 104 | 120 | 136 | 152 |
+| 🪃 **Boomerang** | 24 | 30 | 38 | 48 | 60 | 72 | 84 | 96 | 108 | 120 |
+| 🌀 **Lames orbitales** | 16 | 22 | 28 | 36 | 48 | 60 | 72 | 84 | 96 | 108 |
+
+- **Nova** : dégâts dans une zone de 110 à 310 px et ralentissement pendant 1,2 s.
+- **Chaîne d’éclairs** : dégâts par cible, avec 3, 4, 5, 6, 8, 10, 12, 14, 16 puis
+  18 cibles aux niveaux 1 à 10.
+- **Boomerang** : dégâts par projectile, avec 1, 1, 2, 2, 3, 4, 5, 6, 7 puis
+  8 projectiles en aller-retour.
+- **Lames orbitales** : 2, 2, 3, 3, 4, 5, 6, 7, 8 puis 9 lames. Le sort manuel
+  effectue toujours 5 tours en 5 s, avec un contact toutes les 0,35 s par ennemi.
 
 La barre d’XP et le niveau du héros sont visibles dans le HUD. Les pictos des
 sorts équipés, avec leurs touches K/L et leur niveau, apparaissent à gauche du
@@ -142,14 +148,13 @@ La partie est perdue lorsque les PV tombent à zéro.
 - Au **niveau 1**, les gardes proches doivent être vaincus avant l’ouverture.
 - Au **niveau 2**, les ennemis sont optionnels et ne bloquent jamais les coffres.
 - Chaque coffre ajoute **+50 % de dégâts de base**, **+8 % de portée** et
-  **−8 % de recharge** jusqu’au **niveau 5 maximum**, rend **25 PV** et recharge
+  **−8 % de recharge**, sans niveau maximum, rend **25 PV** et recharge
   complètement le bouclier. Le HUD affiche les valeurs actuelles et chaque impact
   affiche ses dégâts.
 - Le passage au niveau 2 conserve l’arme, ses améliorations, les éliminations,
   l’expérience et les sorts, rend jusqu’à **50 PV** et recharge le bouclier.
-- Après les six coffres d’une partie complète, l’arme est au **niveau 5 maximum**.
-  Les coffres ouverts après le niveau 5 restaurent encore la vie et le bouclier,
-  sans augmenter les statistiques.
+- Après les six coffres d’une partie complète, l’arme atteint le **niveau 7** et
+  peut continuer à progresser si de nouveaux coffres sont ajoutés.
 
 ## Ennemis
 

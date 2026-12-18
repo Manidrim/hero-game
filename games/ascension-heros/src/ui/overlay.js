@@ -1,3 +1,4 @@
+import { MAX_SPELL_LEVEL, MAX_SPELLS } from "../config/spells.js";
 import { formatTime } from "./hud.js";
 import { syncLevelUpOptions } from "./level-up-overlay.js";
 
@@ -22,7 +23,7 @@ export function syncOverlay(el, state) {
   if (state.status === "levelup") {
     el.overlayTitle.textContent = `⭐ Niveau ${state.hero.playerLevel} atteint !`;
     el.overlayText.textContent = "Choisis un nouveau sort ou une amélioration. " +
-      "Tu peux équiper 2 sorts et les porter jusqu’au niveau 3.";
+      `Tu peux équiper ${MAX_SPELLS} sorts et les porter jusqu’au niveau ${MAX_SPELL_LEVEL}.`;
     el.overlayBtn.classList.add("hidden");
     el.levelUpChoice.classList.remove("hidden");
     syncLevelUpOptions(el, state);

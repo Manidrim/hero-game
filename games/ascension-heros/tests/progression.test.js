@@ -44,7 +44,7 @@ describe("expérience et niveaux du héros", () => {
     expect(state.hero.spells).toEqual([{ id: spellId, level: 2, cooldown: 0 }]);
   });
 
-  it("limite le héros à deux sorts et trois niveaux par sort", () => {
+  it("limite le héros à deux sorts et dix niveaux par sort", () => {
     const state = makeState();
     state.hero.spells = [
       { id: "nova", level: MAX_SPELL_LEVEL, cooldown: 0 },
@@ -58,6 +58,20 @@ describe("expérience et niveaux du héros", () => {
     chooseLevelUp(state, 0);
     expect(state.hero.hp).toBe(state.hero.maxHp);
     expect(state.hero.shield).toBe(state.hero.maxShield);
+  });
+
+  it("propose le niveau 10 puis le soin lorsque tous les sorts sont maximum", () => {
+    const state = makeState();
+    state.hero.spells = [
+      { id: "nova", level: 9, cooldown: 0 },
+      { id: "eclair", level: 10, cooldown: 0 },
+    ];
+    gainExperience(state, 60);
+    expect(state.levelUpOptions).toEqual([{ kind: "upgrade", spellId: "nova", level: 10 }]);
+    chooseLevelUp(state, 0);
+    expect(state.hero.spells[0].level).toBe(10);
+    gainExperience(state, 100);
+    expect(state.levelUpOptions).toEqual([{ kind: "heal" }]);
   });
 
   it("ne propose plus de nouveau sort lorsque les deux emplacements sont occupés", () => {

@@ -8,13 +8,18 @@ const castInput = { spell1: true, spell2: false };
 const noInput = { spell1: false, spell2: false };
 
 describe("sorts réutilisés de Dernier Debout", () => {
-  it("double les dégâts et fixe la recharge des sorts actifs à 10 s", () => {
+  it("prolonge les quatre sorts jusqu’au niveau 10 avec 10 s de recharge", () => {
     expect(Object.keys(SPELLS)).toEqual(["nova", "eclair", "boomerang", "lames"]);
-    expect(SPELLS.nova.levels.map((level) => level.damage)).toEqual([24, 32, 42]);
-    expect(SPELLS.eclair.levels.map((level) => level.damage)).toEqual([26, 34, 44]);
-    expect(SPELLS.boomerang.levels.map((level) => level.damage)).toEqual([24, 30, 38]);
-    expect(SPELLS.lames.levels.map((level) => level.damage)).toEqual([16, 22, 28]);
+    expect(SPELLS.nova.levels.map((level) => level.damage)).toEqual([24, 32, 42, 54, 68, 82, 96, 110, 124, 138]);
+    expect(SPELLS.eclair.levels.map((level) => level.damage)).toEqual([26, 34, 44, 56, 72, 88, 104, 120, 136, 152]);
+    expect(SPELLS.boomerang.levels.map((level) => level.damage)).toEqual([24, 30, 38, 48, 60, 72, 84, 96, 108, 120]);
+    expect(SPELLS.lames.levels.map((level) => level.damage)).toEqual([16, 22, 28, 36, 48, 60, 72, 84, 96, 108]);
+    expect(SPELLS.nova.levels[9].range).toBe(310);
+    expect(SPELLS.eclair.levels[9]).toMatchObject({ range: 480, chains: 17, jump: 280 });
+    expect(SPELLS.boomerang.levels[9]).toMatchObject({ speed: 820, maxRange: 800, count: 8 });
+    expect(SPELLS.lames.levels[9]).toMatchObject({ range: 155, count: 9 });
     for (const definition of Object.values(SPELLS)) {
+      expect(definition.levels).toHaveLength(10);
       for (const level of definition.levels) expect(level.cooldown).toBe(10);
     }
   });

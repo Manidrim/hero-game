@@ -10,7 +10,7 @@ describe("traversée complète des labyrinthes", () => {
     expect(state.chestsOpened).toBe(0);
     expect(driveTop(state)).toBe(true);
     expect(state.status).toBe("won");
-    expect(state.hero.weaponLevel).toBe(5);
+    expect(state.hero.weaponLevel).toBe(7);
   });
 
   it("permet de faire les coffres du niveau 1 dans un autre ordre", () => {

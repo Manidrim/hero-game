@@ -1,5 +1,3 @@
-export const WEAPON_MAX_LEVEL = 5;
-
 export const WEAPONS = {
   epee: {
     name: "Épée",

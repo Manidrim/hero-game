@@ -30,7 +30,7 @@ games/ascension-heros/src/
 │   ├── top-walls.js          cases et cloisons du niveau 2
 │   ├── top-movement.js       déplacement Z/Q/S/D et collisions aux murs
 │   ├── level-state.js        installation d’un niveau dans l’état commun
-│   ├── weapon-stats.js       dégâts, portée et cadence plafonnés au niveau 5
+│   ├── weapon-stats.js       dégâts, portée et cadence sans niveau maximum
 │   ├── floaters.js           nombres de dégâts flottants
 │   └── state.js              arme sans répétition consécutive et progression
 ├── input/     clavier AZERTY/QWERTY transformé en actions explicites
@@ -128,7 +128,9 @@ niveaux gagnés dans `pendingLevelUps`. `openLevelUp` pose `status = "levelup"` 
 `level-up-options.js` tire les récompenses avec un RNG dédié et `chooseLevelUp`
 applique le choix avant de reprendre ou d’ouvrir le palier suivant. Le portail
 reste bloqué tant que des choix sont en attente. Un soin complet sert de repli
-lorsque les deux sorts sont au niveau maximal.
+lorsque les deux sorts sont au niveau maximal. `MAX_SPELL_LEVEL = 10` porte les
+quatre sorts à dix paliers ; les niveaux 4–5 reprennent *Dernier Debout* et les
+niveaux 6–10 prolongent le dernier incrément de chaque statistique.
 
 `update` aiguille le déplacement et les ennemis selon `state.mode`, puis exécute
 les armes, sorts, projectiles, coffres, portail, effets et caméra. Les états
@@ -157,5 +159,6 @@ les effets de sorts sans effacer leur progression dans le héros.
 - `visibility.test.js` et `enemies.test.js` vérifient la poursuite dans la caméra,
   les obstacles de ligne de vue, le retour en patrouille et l’absence de
   chevauchement pendant les combats et sur 25 générations initiales.
-- Les autres tests couvrent les armes et leurs **5 paliers de dégâts**, le bouclier,
-  les collisions, les coffres, la progression, la caméra et les états de partie.
+- Les autres tests couvrent la progression **illimitée des armes**, les **10
+  paliers des sorts**, le bouclier, les collisions, les coffres, la caméra et les
+  états de partie.
