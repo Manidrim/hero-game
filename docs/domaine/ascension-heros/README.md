@@ -99,10 +99,12 @@ ne pas traverser les cloisons fines.
 `applyLevel` installe les plateformes ou les murs, les ennemis, les coffres, la
 caméra et le héros. `advanceLevel` conserve l’arme, ses niveaux, les PV, les
 éliminations, l’XP et les sorts, puis charge le niveau 2. Au lancement,
-`syncOverlay` affiche « Choisis ton niveau » et les boutons
-`chooseLevelOne`/`chooseLevelTwo`. Les menus du haut restent câblés sur
-`resetState` pour changer de niveau ou de difficulté pendant les tests de level
-design.
+`syncOverlay` affiche « Choisis ta difficulté » et les boutons
+`chooseFacile`/`chooseNormal`/`chooseDifficile`. Chacun appelle
+`startLevel(1, difficulty)` : la partie classique commence donc toujours par le
+niveau 1. Entrée ne contourne pas ce choix initial. Les menus du haut restent
+câblés sur `resetState` pour tester manuellement le niveau 2 ou changer de
+difficulté pendant le level design.
 
 `gainExperience` applique la courbe de `config/progression.js` et empile les
 niveaux gagnés dans `pendingLevelUps`. `openLevelUp` pose `status = "levelup"` ;
@@ -127,10 +129,11 @@ les effets de sorts sans effacer leur progression dans le héros.
 - `difficulty.test.js` vérifie les multiplicateurs ×1/×3/×6, le doublement du
   niveau 2, les changements en cours de partie et le boss sur 25 graines dans
   les deux vues.
-- `progression.test.js`, `spells.test.js` et `keyboard.test.js` couvrent la
-  courbe d’XP, les choix empilés, la limite de deux sorts, les améliorations,
-  le soin de repli, les trois mécaniques, les recharges, le ralentissement, J/K/L
-  et la pause pendant les récompenses.
+- `progression.test.js`, `spells.test.js`, `keyboard.test.js` et `overlay.test.js`
+  couvrent la courbe d’XP, les choix empilés, la limite de deux sorts, les
+  améliorations, le soin de repli, les trois mécaniques, les recharges, le
+  ralentissement, J/K/L, la pause pendant les récompenses et l’écran initial de
+  difficulté.
 - Une campagne de **25 parties complètes, 25 niveaux 2 isolés et 25 ordres
   alternatifs de coffres** est exécutée sans échec, boss inclus. Le temps simulé
   maximal est de 146,9 s sans exploration humaine ni combats.

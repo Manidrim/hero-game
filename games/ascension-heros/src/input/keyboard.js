@@ -21,7 +21,7 @@ export function createKeyboard(state, onStart) {
     if (!CONTROLLED.has(event.code)) return;
     event.preventDefault();
     if (event.code === "Enter") {
-      if (["ready", "won", "lost"].includes(state.status)) onStart();
+      if (["won", "lost"].includes(state.status)) onStart();
       return;
     }
     held.add(event.code);

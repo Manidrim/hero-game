@@ -8,7 +8,8 @@ Termine **deux labyrinthes**, chacun avec **3 coffres** et un portail :
    obstacles à sauter et des coffres à gauche comme à droite, dans l’ordre choisi.
 2. **Niveau 2 — vue du dessus** : labyrinthe à cloisons généré aléatoirement.
 
-Au lancement, l’écran **« Choisis ton niveau »** propose les deux vues. Les boutons
+Au lancement, l’écran **« Choisis ta difficulté »** propose Facile ×1, Normal ×3
+ou Difficile ×6. Chaque choix lance **obligatoirement le niveau 1**. Les boutons
 **« 1 · Vue de côté »** et **« 2 · Vue du dessus »** du menu haut restent disponibles
 pour les tests de level design. En partie classique, le portail du niveau 1 charge
 automatiquement le niveau 2. Le portail du niveau 2 termine la partie.
@@ -26,7 +27,7 @@ avec exploration et combats. Un joueur qui connaît les chemins peut aller plus 
 | **J / Espace** | Utiliser l’arme | Utiliser l’arme |
 | **K** | Utiliser le sort 1 | Utiliser le sort 1 |
 | **L** | Utiliser le sort 2 | Utiliser le sort 2 |
-| **Entrée** | Commencer ou rejouer | Commencer ou rejouer |
+| **Entrée** | Rejouer après une fin | Rejouer après une fin |
 
 Les flèches directionnelles et WASD sont des alias. Maintenir J ou Espace enchaîne
 les attaques. K et L déclenchent les sorts par pression unitaire, sans répétition
@@ -49,10 +50,10 @@ boss compris, afin de tenir compte de la progression acquise au niveau 1 :
 | **Normal ×3** | 420 PV | 240 PV | 3 600 PV |
 | **Difficile ×6** | 840 PV | 480 PV | 7 200 PV |
 
-Facile est sélectionné par défaut. Les boutons permettent de changer de
-difficulté pendant la partie : les PV actuels et maximaux sont ajustés au
-prorata, sans recréer le niveau. Le choix est conservé au niveau suivant et lors
-d’une réinitialisation.
+Les boutons du menu haut permettent de changer de difficulté pendant la partie :
+les PV actuels et maximaux sont ajustés au prorata, sans recréer le niveau.
+Sur l’écran initial, ils lancent aussi directement le niveau 1 avec la difficulté
+choisie. Le choix est conservé au niveau suivant et lors d’une réinitialisation.
 
 Après les trois coffres, toucher le portail fait apparaître le **Gardien du
 portail**. Il ne peut apparaître qu’une fois. Le portail reste verrouillé

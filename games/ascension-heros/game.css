@@ -50,8 +50,8 @@ body {
 .primary:hover { background: #9d71f8; }
 .secondary { color: white; background: #0f766e; border: 0; border-radius: 9px; padding: 12px 24px; font: inherit; font-weight: 700; cursor: pointer; }
 .secondary:hover { background: #115e59; }
-.level-choice { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-.level-choice.hidden, #overlay-btn.hidden, #level-up-choice.hidden { display: none; }
+.start-choice { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.start-choice.hidden, #overlay-btn.hidden, #level-up-choice.hidden { display: none; }
 
 .stats {
   display: flex;

@@ -9,16 +9,16 @@ export function syncOverlay(el, state) {
   }
   el.overlay.classList.remove("hidden");
   if (state.status === "ready") {
-    el.overlayTitle.textContent = "Choisis ton niveau";
-    el.overlayText.textContent = "Niveau 1 : explore un plan horizontal en vue de côté. " +
-      "Niveau 2 : explore un labyrinthe procédural vu du dessus. " +
-      "Les menus du haut restent disponibles pour tester les niveaux et la difficulté.";
-    el.levelChoice.classList.remove("hidden");
+    el.overlayTitle.textContent = "Choisis ta difficulté";
+    el.overlayText.textContent = "Facile ×1, Normal ×3 ou Difficile ×6 : " +
+      "ta partie commencera directement au niveau 1. " +
+      "Les menus du haut restent disponibles pour les tests de level design.";
+    el.difficultyChoice.classList.remove("hidden");
     el.levelUpChoice.classList.add("hidden");
     el.overlayBtn.classList.add("hidden");
     return;
   }
-  el.levelChoice.classList.add("hidden");
+  el.difficultyChoice.classList.add("hidden");
   if (state.status === "levelup") {
     el.overlayTitle.textContent = `⭐ Niveau ${state.hero.playerLevel} atteint !`;
     el.overlayText.textContent = "Choisis un nouveau sort ou une amélioration. " +

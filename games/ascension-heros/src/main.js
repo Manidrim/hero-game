@@ -22,15 +22,19 @@ function syncUI() {
   syncOverlay(el, state);
 }
 
-function startLevel(levelNumber) {
+function startLevel(levelNumber, difficulty = state.difficulty) {
   const previousWeapon = state.hero.weapon;
-  resetState(state, randomSeed(), levelNumber, previousWeapon, state.difficulty);
+  resetState(state, randomSeed(), levelNumber, previousWeapon, difficulty);
   state.status = "playing";
   keyboard.clear();
   syncUI();
 }
 
 function changeDifficulty(difficulty) {
+  if (state.status === "ready") {
+    startLevel(1, difficulty);
+    return;
+  }
   setDifficulty(state, difficulty);
   syncUI();
 }
@@ -51,8 +55,9 @@ function loop(now) {
 }
 
 el.overlayBtn.addEventListener("click", start);
-el.chooseLevelOne.addEventListener("click", () => startLevel(1));
-el.chooseLevelTwo.addEventListener("click", () => startLevel(2));
+el.chooseFacile.addEventListener("click", () => startLevel(1, "facile"));
+el.chooseNormal.addEventListener("click", () => startLevel(1, "normal"));
+el.chooseDifficile.addEventListener("click", () => startLevel(1, "difficile"));
 el.reset.addEventListener("click", () => startLevel(1));
 el.levelOne.addEventListener("click", () => startLevel(1));
 el.levelTwo.addEventListener("click", () => startLevel(2));

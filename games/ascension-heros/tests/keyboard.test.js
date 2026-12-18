@@ -32,7 +32,15 @@ describe("contrôles du clavier", () => {
     expect(keyboard.read().spell2).toBe(false);
   });
 
-  it("conserve Espace et ne relance pas la partie pendant un choix de niveau", () => {
+  it("ne lance pas la première partie avec Entrée avant le choix de difficulté", () => {
+    const state = { status: "ready" };
+    const onStart = vi.fn();
+    const { listeners, event } = fakeKeyboard(state, onStart);
+    listeners.keydown(event("Enter"));
+    expect(onStart).not.toHaveBeenCalled();
+  });
+
+  it("conserve Espace et ne relance pas la partie pendant un choix de récompense", () => {
     const state = { status: "levelup" };
     const onStart = vi.fn();
     const { keyboard, listeners, event } = fakeKeyboard(state, onStart);
