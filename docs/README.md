@@ -19,6 +19,8 @@ docs/
 ├── domaine/                               # documentation technique
 │   ├── arcade/
 │   │   └── accueil-menu.md                # menu d'accueil de l'arcade (cartes de jeux)
+│   ├── ascension-heros/
+│   │   └── README.md                      # architecture des deux labyrinthes et de leur génération
 │   ├── camping-car-td/
 │   │   ├── README.md                      # index local du jeu
 │   │   ├── cartes.md                      # cartes, chemins (pathSet/waypoints), sélecteur
@@ -35,6 +37,8 @@ docs/
 │       ├── deplacement-du-heros.md        # entrées clavier/souris, moveHero
 │       └── statistiques-du-heros.md       # suivi des éliminations du héros (total et par arme)
 └── metier/                                # documentation fonctionnelle
+    ├── ascension-heros/
+    │   └── regles-du-jeu.md               # contrôles, armes, bouclier, coffres et objectif
     ├── camping-car-td/
     │   ├── README.md                      # index local du jeu
     │   ├── regles-du-jeu.md               # règles : véhicules, ennemis, vagues, contrôles
@@ -53,6 +57,9 @@ docs/
 - [`arcade/accueil-menu.md`](domaine/arcade/accueil-menu.md)
   — menu d'accueil de l'arcade : cartes de jeux dans `index.html` racine,
   vignettes dans `assets/home.css`, lien vers `games/<jeu>/index.html`.
+- [`ascension-heros/README.md`](domaine/ascension-heros/README.md)
+  — architecture des deux niveaux : plan horizontal avec hub, labyrinthe
+  procédural vu du dessus, graphes connexes, difficultés, boss, XP, sorts et tests.
 - [`camping-car-td/cartes.md`](domaine/camping-car-td/cartes.md)
   — les 3 cartes du Camping-Car TD : définition des chemins, `pathSet` /
   `waypoints`, décor déterministe, sélecteur de carte.
@@ -86,6 +93,9 @@ docs/
 
 ### Métier (fonctionnel)
 
+- [`ascension-heros/regles-du-jeu.md`](metier/ascension-heros/regles-du-jeu.md)
+  — règles des deux labyrinthes : contrôles J/K/L, difficultés ×1/×3/×6,
+  PV doublés au niveau 2, boss, armes, XP, sorts, bouclier et finition.
 - [`camping-car-td/regles-du-jeu.md`](metier/camping-car-td/regles-du-jeu.md)
   — règles du Camping-Car TD du point de vue du joueur : objectif, boutique de
   véhicules, ennemis, vagues/boss/mode infini, contrôles.
