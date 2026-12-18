@@ -1,4 +1,5 @@
 import { chooseCard } from "../ui/levelup.js";
+import { closeProgression, isProgressionOpen } from "../ui/progression.js";
 
 // On se base sur `event.code` (position physique) : KeyW/A/S/D couvrent ZQSD
 // (AZERTY) et WASD (QWERTY) sans détecter la disposition.
@@ -19,16 +20,30 @@ export function readMoveVector() {
   return { x, y };
 }
 
+function isInteractive(target) {
+  return ["BUTTON", "INPUT", "SELECT", "TEXTAREA"].includes(target?.tagName);
+}
+
 // Câble les écouteurs clavier : déplacement + raccourcis (cartes 1/2/3).
 export function bindKeyboard(el, state, onStart) {
   window.addEventListener("keyup", (e) => pressedKeys.delete(e.code));
   window.addEventListener("blur", () => pressedKeys.clear());
   window.addEventListener("keydown", (e) => {
-    if (MOVE_KEYS[e.code]) { pressedKeys.add(e.code); e.preventDefault(); }
+    if (e.key === "Escape" && isProgressionOpen(el)) {
+      closeProgression(el);
+      e.preventDefault();
+      return;
+    }
+    if (isProgressionOpen(el)) return;
+    if (!isInteractive(e.target) && MOVE_KEYS[e.code]) {
+      pressedKeys.add(e.code);
+      e.preventDefault();
+    }
     if (CARD_KEYS[e.key] !== undefined && state.paused) {
       chooseCard(el, state, CARD_KEYS[e.key]);
     }
-    if ((e.key === " " || e.key === "Enter") && (state.gameOver || (!state.started && state.time === 0))) {
+    if (!isInteractive(e.target) && (e.key === " " || e.key === "Enter")
+      && (state.gameOver || (!state.started && state.time === 0))) {
       onStart();
       e.preventDefault();
     }
