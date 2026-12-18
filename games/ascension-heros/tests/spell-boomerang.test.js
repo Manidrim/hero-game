@@ -17,7 +17,7 @@ describe("boomerang", () => {
     expect(state.spellEffects).toHaveLength(1);
     expect(state.spellEffects[0]).toMatchObject({
       type: "boomerang",
-      damage: 24,
+      damage: 48,
       speed: 400,
       maxRange: 320,
       returning: false,
@@ -30,7 +30,7 @@ describe("boomerang", () => {
     state.hero.spells = [{ id: "boomerang", level: 3, cooldown: 0 }];
     updateSpells(state, castInput, 0);
     expect(state.spellEffects).toHaveLength(2);
-    expect(state.spellEffects.every((effect) => effect.damage === 38)).toBe(true);
+    expect(state.spellEffects.every((effect) => effect.damage === 76)).toBe(true);
   });
 
   it("commence son retour contre un mur du niveau 2", () => {
@@ -61,11 +61,11 @@ describe("boomerang", () => {
     projectile.x = position.x;
     projectile.y = position.y;
     updateBoomerangs(state, 0);
-    expect(enemy.hp).toBe(976);
+    expect(enemy.hp).toBe(952);
     projectile.x = position.x;
     projectile.y = position.y;
     updateBoomerangs(state, 0);
-    expect(enemy.hp).toBe(976);
+    expect(enemy.hp).toBe(952);
     projectile.traveled = projectile.maxRange;
     updateBoomerangs(state, 0);
     expect(projectile.returning).toBe(true);

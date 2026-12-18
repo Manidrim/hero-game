@@ -8,6 +8,7 @@ import {
 } from "../config/spells.js";
 import { center, circleHitsRect } from "../math/geometry.js";
 import { damageEnemy } from "./damage.js";
+import { spellDamage } from "./spell-stats.js";
 import { nearestEnemy } from "./targeting.js";
 
 function heroDistance(state, projectile) {
@@ -28,6 +29,7 @@ function baseAngle(state) {
 export function castBoomerang(state, stats) {
   const origin = center(state.hero);
   const angle = baseAngle(state);
+  const damage = spellDamage(stats);
   for (let index = 0; index < stats.count; index += 1) {
     const spread = (index - (stats.count - 1) / 2) * BOOMERANG_SPREAD;
     const direction = angle + spread;
@@ -41,7 +43,7 @@ export function castBoomerang(state, stats) {
       maxRange: stats.maxRange,
       traveled: 0,
       returning: false,
-      damage: stats.damage,
+      damage,
       hitIds: new Set(),
       rotation: direction,
       radius: BLADE_RADIUS,

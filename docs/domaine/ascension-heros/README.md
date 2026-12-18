@@ -23,6 +23,7 @@ games/ascension-heros/src/
 │   ├── spell-chain.js        chaîne de cibles successives
 │   ├── spell-boomerang.js    projectiles perforants en aller-retour
 │   ├── spell-orbit.js        5 tours manuels et contacts répétés
+│   ├── spell-stats.js        multiplicateur global des dégâts des sorts
 │   ├── boss.js               apparition du Gardien près de chaque portail
 │   ├── side-maze.js          chemin garanti et branches du niveau 1
 │   ├── side-level.js         plateformes, coffres et ennemis du niveau 1
@@ -131,6 +132,8 @@ reste bloqué tant que des choix sont en attente. Un soin complet sert de repli
 lorsque les deux sorts sont au niveau maximal. `MAX_SPELL_LEVEL = 10` porte les
 quatre sorts à dix paliers ; les niveaux 4–5 reprennent *Dernier Debout* et les
 niveaux 6–10 prolongent le dernier incrément de chaque statistique.
+`SPELL_DAMAGE_MULTIPLIER = 2` applique actuellement un second doublement de test
+à tous les niveaux ; `spell-stats.js` l’utilise pour les combats et les textes du HUD.
 
 `update` aiguille le déplacement et les ennemis selon `state.mode`, puis exécute
 les armes, sorts, projectiles, coffres, portail, effets et caméra. Les états
@@ -151,7 +154,7 @@ les effets de sorts sans effacer leur progression dans le héros.
 - `progression.test.js`, `spells.test.js`, `spell-boomerang.test.js`,
   `spell-orbit.test.js`, `spell-pictos.test.js`, `level-up-overlay.test.js`,
   `keyboard.test.js` et `overlay.test.js` couvrent la progression, les quatre
-  sorts, les allers-retours, les contacts orbitaux, les dégâts doublés, les
+  sorts, les allers-retours, les contacts orbitaux, le multiplicateur ×2, les
   recharges de 10 s, les 5 tours des lames, les pictos K/L et les écrans de choix.
 - Une campagne de **25 parties complètes, 25 niveaux 2 isolés et 25 ordres
   alternatifs de coffres** est exécutée sans échec, boss inclus. Le temps simulé

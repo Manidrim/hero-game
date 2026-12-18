@@ -1,6 +1,7 @@
 import { SPELL_EFFECT_DURATIONS } from "../config/spells.js";
 import { center } from "../math/geometry.js";
 import { damageEnemy } from "./damage.js";
+import { spellDamage } from "./spell-stats.js";
 import { nearestEnemy } from "./targeting.js";
 
 function nearestFrom(state, from, maxDistance, hitIds) {
@@ -23,11 +24,12 @@ export function castChain(state, stats) {
   if (!current) return false;
   const points = [origin];
   const hitIds = new Set();
+  const damage = spellDamage(stats);
   for (let index = 0; index <= stats.chains && current; index += 1) {
     const position = center(current);
     hitIds.add(current.id);
     points.push(position);
-    damageEnemy(state, current, stats.damage);
+    damageEnemy(state, current, damage);
     current = nearestFrom(state, position, stats.jump, hitIds);
   }
   const ttl = SPELL_EFFECT_DURATIONS.bolt;

@@ -1,5 +1,6 @@
 import { SPELLS } from "../config/spells.js";
 import { chooseLevelUp } from "../domain/level-up.js";
+import { spellDamage } from "../domain/spell-stats.js";
 
 export function optionText(option) {
   if (option.kind === "heal") {
@@ -10,7 +11,7 @@ export function optionText(option) {
   const action = option.kind === "new" ? "Nouveau sort" : "Amélioration";
   return {
     title: `${definition.icon} ${definition.name} · ${action} niv. ${option.level}`,
-    description: `${definition.description} ${stats.damage} dégâts · ${stats.cooldown} s de recharge.`,
+    description: `${definition.description} ${spellDamage(stats)} dégâts · ${stats.cooldown} s de recharge.`,
   };
 }
 

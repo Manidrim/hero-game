@@ -1,4 +1,5 @@
 import { ORBIT_TURNS, SPELLS } from "../config/spells.js";
+import { spellDamage } from "../domain/spell-stats.js";
 
 function formatCooldown(value) {
   return `${Number(value.toFixed(1)).toString().replace(".", ",")} s`;
@@ -17,7 +18,7 @@ export function syncSpellCooldown(picto, spell, index) {
   picto.style.setProperty("--cooldown-angle", `${ratio * 360}deg`);
   picto.classList.toggle("cooling", cooling);
   picto.title = `${index === 0 ? "K" : "L"} · ${definition.name} · niv. ${spell.level} · ` +
-    `${status}${turns} · ${stats.damage} dégâts · cooldown ${stats.cooldown} s`;
+    `${status}${turns} · ${spellDamage(stats)} dégâts · cooldown ${stats.cooldown} s`;
   cooldown.classList.toggle("hidden", !cooling);
   cooldown.textContent = cooling ? label : "";
 }

@@ -111,14 +111,16 @@ conservés au passage au niveau 2 ; seuls les effets en cours sont réinitialis�
 
 Les quatre sorts reprennent les mécaniques de *Dernier Debout*. Les niveaux 4–5
 reprennent ses paliers ; les niveaux 6–10 prolongent le même incrément que celui
-du passage 4 → 5. **Le cooldown reste de 10 s à tous les niveaux.**
+du passage 4 → 5. **Le cooldown reste de 10 s à tous les niveaux.** Pour le test
+d’équilibrage actuel, `SPELL_DAMAGE_MULTIPLIER = 2` double les dégâts configurés
+de tous les sorts à tous les niveaux. Le tableau suivant indique les dégâts effectifs :
 
 | Sort | N1 | N2 | N3 | N4 | N5 | N6 | N7 | N8 | N9 | N10 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ❄️ **Nova de givre** | 24 | 32 | 42 | 54 | 68 | 82 | 96 | 110 | 124 | 138 |
-| ⚡ **Chaîne d’éclairs** | 26 | 34 | 44 | 56 | 72 | 88 | 104 | 120 | 136 | 152 |
-| 🪃 **Boomerang** | 24 | 30 | 38 | 48 | 60 | 72 | 84 | 96 | 108 | 120 |
-| 🌀 **Lames orbitales** | 16 | 22 | 28 | 36 | 48 | 60 | 72 | 84 | 96 | 108 |
+| ❄️ **Nova de givre** | 48 | 64 | 84 | 108 | 136 | 164 | 192 | 220 | 248 | 276 |
+| ⚡ **Chaîne d’éclairs** | 52 | 68 | 88 | 112 | 144 | 176 | 208 | 240 | 272 | 304 |
+| 🪃 **Boomerang** | 48 | 60 | 76 | 96 | 120 | 144 | 168 | 192 | 216 | 240 |
+| 🌀 **Lames orbitales** | 32 | 44 | 56 | 72 | 96 | 120 | 144 | 168 | 192 | 216 |
 
 - **Nova** : dégâts dans une zone de 110 à 310 px et ralentissement pendant 1,2 s.
 - **Chaîne d’éclairs** : dégâts par cible, avec 3, 4, 5, 6, 8, 10, 12, 14, 16 puis

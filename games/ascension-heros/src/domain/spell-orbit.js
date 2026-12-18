@@ -6,6 +6,7 @@ import {
 } from "../config/spells.js";
 import { center, circleHitsRect } from "../math/geometry.js";
 import { damageEnemy } from "./damage.js";
+import { spellDamage } from "./spell-stats.js";
 
 function runtime(state, create = false) {
   let effect = state.spellEffects.find((item) => item.type === "orbit");
@@ -29,13 +30,14 @@ function updateBlades(state, effect, stats) {
 }
 
 function hitEnemies(state, effect, stats) {
+  const damage = spellDamage(stats);
   for (const enemy of state.enemies) {
     if (enemy.dead || enemy.orbitCooldown > 0) continue;
     for (const blade of effect.blades) {
       const circle = { x: blade.x, y: blade.y, radius: BLADE_RADIUS };
       if (!circleHitsRect(circle, enemy)) continue;
       enemy.orbitCooldown = ORBIT_HIT_COOLDOWN;
-      damageEnemy(state, enemy, stats.damage);
+      damageEnemy(state, enemy, damage);
       break;
     }
     if (state.status !== "playing") return;

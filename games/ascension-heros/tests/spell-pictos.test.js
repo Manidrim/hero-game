@@ -95,7 +95,7 @@ describe("pictos de sorts", () => {
     expect(picto.children[0].textContent).toBe("K");
     expect(picto.title).toContain("5 tours");
     expect(picto.title).toContain("Disponible dans 10 s");
-    expect(picto.title).toContain("22 dégâts");
+    expect(picto.title).toContain("44 dégâts");
     expect(picto.classList.contains("cooling")).toBe(true);
     expect(picto.style.values["--cooldown-angle"]).toBe("360deg");
     expect(cooldown.classList.contains("hidden")).toBe(false);

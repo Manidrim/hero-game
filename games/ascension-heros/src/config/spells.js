@@ -1,5 +1,6 @@
 export const MAX_SPELLS = 2;
 export const MAX_SPELL_LEVEL = 10;
+export const SPELL_DAMAGE_MULTIPLIER = 2;
 export const SLOW_MULTIPLIER = 0.45;
 export const EMPTY_CAST_COOLDOWN = 0.15;
 export const SPELL_EFFECT_DURATIONS = { nova: 0.35, bolt: 0.18 };

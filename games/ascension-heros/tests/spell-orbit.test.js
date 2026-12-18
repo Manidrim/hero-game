@@ -50,15 +50,15 @@ describe("lames orbitales", () => {
     const effect = state.spellEffects.find((item) => item.type === "orbit");
     placeEnemyOnBlade(enemy, effect.blades[0]);
     updateSpells(state, noInput, 0);
-    expect(enemy.hp).toBe(984);
+    expect(enemy.hp).toBe(968);
     expect(enemy.orbitCooldown).toBe(0.35);
     updateSpells(state, castInput, 0);
-    expect(enemy.hp).toBe(984);
+    expect(enemy.hp).toBe(968);
     expect(spell.cooldown).toBe(10);
     updateSpells(state, noInput, 0.35);
     placeEnemyOnBlade(enemy, effect.blades[0]);
     updateSpells(state, noInput, 0);
-    expect(enemy.hp).toBe(968);
+    expect(enemy.hp).toBe(936);
   });
 
   it("ajoute jusqu’à neuf lames au niveau 10", () => {
