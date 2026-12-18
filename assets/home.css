@@ -196,6 +196,36 @@ body {
   50% { transform: scale(1.15); }
 }
 
+.hr-thumb {
+  background: linear-gradient(135deg, #253258, #111533);
+  overflow: hidden;
+}
+
+.hr-thumb .hr-platform {
+  position: absolute;
+  height: 14px;
+  background: #34345a;
+  border-top: 5px solid #74d99f;
+  border-radius: 4px;
+}
+
+.hr-thumb .hr-p1 { left: 0; bottom: 24px; width: 58%; }
+.hr-thumb .hr-p2 { right: 0; bottom: 78px; width: 46%; }
+.hr-thumb .hr-hero {
+  position: absolute;
+  left: 62%;
+  bottom: 88px;
+  z-index: 2;
+  animation: hr-run 1.4s ease-in-out infinite;
+}
+.hr-thumb .hr-foe { position: absolute; left: 20%; bottom: 34px; }
+.hr-thumb .hr-gem { position: absolute; right: 16%; bottom: 112px; font-size: 1.4rem; }
+
+@keyframes hr-run {
+  0%, 100% { transform: translateX(-12px); }
+  50% { transform: translateX(18px); }
+}
+
 .card-body {
   padding: 18px 20px 22px;
   display: flex;

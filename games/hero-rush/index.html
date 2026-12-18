@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hero Rush</title>
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <div class="topbar">
+    <a class="back" href="../../index.html">&larr; Accueil</a>
+    <h1>Hero Rush</h1>
+    <div class="stats">
+      <span class="stat hp" title="Points de vie">
+        ❤️ <span class="bar"><span id="hp-fill"></span></span> <b id="hp-text">100 / 100</b>
+      </span>
+      <span class="stat" title="Niveau">⭐ <b id="level">1</b></span>
+      <span class="stat" title="Distance maximale">🏁 <b id="distance">0 m</b></span>
+      <span class="stat" title="Temps de survie">⏱️ <b id="time">0:00</b></span>
+      <span class="stat" title="Éliminations">💀 <b id="kills">0</b></span>
+      <span class="stat arsenal" id="arsenal" title="Armes possédées"></span>
+    </div>
+    <button id="reset" class="ghost">Recommencer</button>
+  </div>
+
+  <div class="xpbar"><span id="xp-fill"></span></div>
+
+  <main class="board-wrap">
+    <canvas id="game" width="960" height="600"></canvas>
+
+    <div id="levelup" class="overlay hidden">
+      <div class="overlay-box levelup-box">
+        <h2 id="levelup-title">Niveau atteint !</h2>
+        <div id="card-row" class="card-row"></div>
+        <p class="hint">Clique une carte ou appuie sur 1, 2 ou 3.</p>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay">
+      <div class="overlay-box">
+        <h2 id="overlay-title">Hero Rush</h2>
+        <p id="overlay-text">Chargement…</p>
+        <button id="overlay-btn" class="primary">Jouer</button>
+      </div>
+    </div>
+  </main>
+  <p class="controls">Q/D ou ←/→ : courir · Espace, W, Z ou ↑ : sauter · Armes automatiques</p>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

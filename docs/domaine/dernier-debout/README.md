@@ -37,3 +37,10 @@ Le monde est figé quand `state.paused` (choix de carte) ou `state.gameOver`.
 Le hasard du jeu (spawns, cibles, tirages de cartes) passe par un générateur
 seedé (`math/rng.js`) stocké dans `state.rng`, ce qui rend les tests
 déterministes (`createState(seed)`).
+
+## Combat partagé avec Hero Rush
+
+Hero Rush importe directement les configs et les modules de combat de ce jeu
+(armes, projectiles, dégâts, XP, cartes et stats) afin de conserver exactement
+les mêmes mécaniques sans duplication. Ces modules partagés doivent rester
+indépendants de la gravité, des plateformes et de la caméra propres à Hero Rush.
