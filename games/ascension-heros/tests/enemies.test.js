@@ -7,7 +7,7 @@ import { addEnemy, makeState, placeOnPlatform } from "./helpers.js";
 describe("ennemis", () => {
   it("un garde patrouille et reste posé sur sa plateforme", () => {
     const state = makeState();
-    const platform = placeOnPlatform(state, "p1", 6000);
+    const platform = placeOnPlatform(state, "sol", 6000);
     const enemy = addEnemy(state, {
       x: 400,
       y: platform.y - 46,
@@ -17,14 +17,14 @@ describe("ennemis", () => {
     state.hero.y = 0;
     for (let frame = 0; frame < 10; frame += 1) updateWalker(state, enemy, 1 / 60);
     expect(enemy.y).toBe(platform.y - enemy.h);
-    expect(enemy.groundId).toBe("p1");
+    expect(enemy.groundId).toBe("sol");
     expect(enemy.x).toBeGreaterThanOrEqual(enemy.minX);
     expect(enemy.x + enemy.w).toBeLessThanOrEqual(enemy.maxX);
   });
 
   it("un garde proche poursuit le héros", () => {
     const state = makeState();
-    const platform = placeOnPlatform(state, "p1", 500);
+    const platform = placeOnPlatform(state, "sol", 500);
     const enemy = addEnemy(state, {
       x: 400,
       y: platform.y - 46,

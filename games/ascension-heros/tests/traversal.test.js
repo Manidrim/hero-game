@@ -13,6 +13,13 @@ describe("traversée complète des labyrinthes", () => {
     expect(state.hero.weaponLevel).toBe(7);
   });
 
+  it("permet de faire les coffres du niveau 1 dans un autre ordre", () => {
+    const state = makeState(11);
+    state.maze.solution = [2, 3, 0, 1, 2];
+    expect(driveSide(state)).toBe(true);
+    expect(state.hero.weaponLevel).toBe(4);
+  });
+
   it("termine le niveau 2 seul sur trois graines différentes", () => {
     for (const seed of [1, 2, 3]) {
       const state = makeState(seed, "epee", 2);

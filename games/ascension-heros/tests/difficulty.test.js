@@ -52,8 +52,8 @@ describe("difficulté", () => {
       state.hero.x = state.exit.x;
       state.hero.y = state.exit.y;
       updateExit(state);
-      expect(state.boss.maxHp).toBe(300 * multiplier);
-      expect(state.boss.hp).toBe(300 * multiplier);
+      expect(state.boss.maxHp).toBe(600 * multiplier);
+      expect(state.boss.hp).toBe(600 * multiplier);
     }
   });
 
@@ -65,7 +65,7 @@ describe("difficulté", () => {
         state.hero.x = state.exit.x;
         state.hero.y = state.exit.y;
         updateExit(state);
-        expect(state.boss.maxHp).toBe(900);
+        expect(state.boss.maxHp).toBe(1800);
         damageEnemy(state, state.boss, state.boss.hp);
         updateExit(state);
         if (levelNumber === 1) expect(state.levelNumber).toBe(2);

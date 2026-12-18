@@ -22,9 +22,9 @@ describe("déplacement du héros", () => {
     expect(state.hero.facing).toBe(-1);
   });
 
-  it("saute depuis une plateforme puis retombe dessus", () => {
+  it("saute depuis le sol puis retombe dessus", () => {
     const state = makeState();
-    const platform = placeOnPlatform(state, "p1", 400);
+    const platform = placeOnPlatform(state, "sol", 400);
     const startY = state.hero.y;
     step(state, { ...NEUTRAL_INPUT, jump: true });
     expect(state.hero.vy).toBeLessThan(0);
@@ -32,29 +32,27 @@ describe("déplacement du héros", () => {
     expect(state.hero.y).toBeLessThan(startY);
     step(state, NEUTRAL_INPUT, 90);
     expect(state.hero.grounded).toBe(true);
-    expect(state.hero.groundId).toBe("p1");
+    expect(state.hero.groundId).toBe("sol");
     expect(state.hero.y).toBe(platform.y - state.hero.h);
   });
 
-  it("traverse une plateforme par en dessous puis se pose dessus", () => {
+  it("franchit un obstacle avec un saut", () => {
     const state = makeState();
-    placeOnPlatform(state, "sol", 400);
-    step(state, { ...NEUTRAL_INPUT, jump: true });
-    step(state, NEUTRAL_INPUT, 100);
-    expect(state.hero.groundId).toBe("p1");
+    const obstacle = state.maze.obstacles[0];
+    placeOnPlatform(state, "sol", obstacle.x - 120);
+    step(state, { ...NEUTRAL_INPUT, move: 1, jump: true });
+    step(state, { ...NEUTRAL_INPUT, move: 1 }, 120);
+    expect(state.hero.x).toBeGreaterThan(obstacle.x + obstacle.w);
+    expect(state.hero.grounded).toBe(true);
   });
 
-  it("descend une plateforme avec S mais pas le sol solide", () => {
+  it("ne traverse pas le sol solide avec S", () => {
     const state = makeState();
-    placeOnPlatform(state, "p1", 400);
-    step(state, { ...NEUTRAL_INPUT, drop: true });
-    expect(state.hero.grounded).toBe(false);
-    expect(state.hero.dropTimer).toBeGreaterThan(0);
-    step(state, NEUTRAL_INPUT, 70);
-    expect(state.hero.groundId).toBe("sol");
+    placeOnPlatform(state, "sol", 400);
     step(state, { ...NEUTRAL_INPUT, drop: true });
     expect(state.hero.groundId).toBe("sol");
     expect(state.hero.grounded).toBe(true);
+    expect(state.hero.dropTimer).toBe(0);
   });
 
   it("respecte les limites horizontales du monde", () => {

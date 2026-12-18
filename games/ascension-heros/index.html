@@ -45,14 +45,17 @@
         <div class="overlay-box">
           <h2 id="overlay-title">L’Ascension du Héros</h2>
           <p id="overlay-text">Chargement…</p>
-          <button id="overlay-btn" class="primary">Jouer</button>
+          <div id="level-choice" class="level-choice">
+            <button id="choose-level-one" class="primary">Niveau 1 · Vue de côté</button>
+            <button id="choose-level-two" class="secondary">Niveau 2 · Vue du dessus</button>
+          </div>
+          <button id="overlay-btn" class="primary hidden">Rejouer</button>
         </div>
       </div>
     </div>
     <div class="controls" aria-label="Contrôles">
       <span><kbd>Q</kbd><kbd>D</kbd> Gauche / droite</span>
-      <span><kbd>Z</kbd> Sauter</span>
-      <span><kbd>S</kbd> Descendre une plateforme</span>
+      <span>Niveau 1 : <kbd>Z</kbd> Sauter les obstacles</span>
       <span><kbd>Espace</kbd> Utiliser l’arme</span>
       <span>Niveau 2 : <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> Haut / gauche / bas / droite</span>
     </div>

@@ -4,12 +4,14 @@
 
 Termine **deux labyrinthes**, chacun avec **3 coffres** et un portail :
 
-1. **Niveau 1 — vue de côté** : plateformes, saut, gravité et branches à explorer.
+1. **Niveau 1 — vue de côté** : un plan horizontal avec un hub central, des
+   obstacles à sauter et des coffres à gauche comme à droite, dans l’ordre choisi.
 2. **Niveau 2 — vue du dessus** : labyrinthe à cloisons généré aléatoirement.
 
-Les boutons **« 1 · Vue de côté »** et **« 2 · Vue du dessus »** permettent de
-tester directement chaque niveau. En partie classique, le portail du niveau 1
-charge automatiquement le niveau 2. Le portail du niveau 2 termine la partie.
+Au lancement, l’écran **« Choisis ton niveau »** propose les deux vues. Les boutons
+**« 1 · Vue de côté »** et **« 2 · Vue du dessus »** du menu haut restent disponibles
+pour les tests de level design. En partie classique, le portail du niveau 1 charge
+automatiquement le niveau 2. Le portail du niveau 2 termine la partie.
 
 Le parcours est prévu pour environ **4 à 6 minutes** lors d’une première partie
 avec exploration et combats. Un joueur qui connaît les chemins peut aller plus vite.
@@ -19,8 +21,8 @@ avec exploration et combats. Un joueur qui connaît les chemins peut aller plus 
 | Touche | Niveau 1 — vue de côté | Niveau 2 — vue du dessus |
 | --- | --- | --- |
 | **Q / D** | Gauche / droite | Gauche / droite |
-| **Z** | Sauter | Monter |
-| **S** | Descendre une plateforme | Descendre |
+| **Z** | Sauter les obstacles | Monter |
+| **S** | — | Descendre |
 | **Espace** | Utiliser l’arme | Utiliser l’arme |
 | **Entrée** | Commencer ou rejouer | Commencer ou rejouer |
 
@@ -31,9 +33,9 @@ les attaques. Au niveau 2, la direction du dernier déplacement oriente les coup
 
 | Difficulté | Garde | Chauve-souris | Boss |
 | --- | ---: | ---: | ---: |
-| **Facile ×1** | 70 PV | 40 PV | 300 PV |
-| **Normal ×3** | 210 PV | 120 PV | 900 PV |
-| **Difficile ×6** | 420 PV | 240 PV | 1 800 PV |
+| **Facile ×1** | 70 PV | 40 PV | 600 PV |
+| **Normal ×3** | 210 PV | 120 PV | 1 800 PV |
+| **Difficile ×6** | 420 PV | 240 PV | 3 600 PV |
 
 Facile est sélectionné par défaut. Les boutons permettent de changer de
 difficulté pendant la partie : les PV actuels et maximaux sont ajustés au
@@ -49,16 +51,18 @@ canvas. Le HUD indique aussi ses dégâts, sa portée et sa recharge.
 
 ## Aléatoire et garantie de finition
 
-- **Niveau 1** : le chemin obligatoire et les branches restent identiques pour
-  ne jamais rendre un saut impossible. Les ennemis optionnels, leur position et
-  leur direction varient avec la graine.
+- **Niveau 1** : le plan, le hub et les obstacles restent identiques pour garantir
+  les sauts. Les coffres sont des deux côtés du hub et peuvent être faits dans
+  deux ordres testés. Les ennemis optionnels varient dans des zones sûres, hors
+  des obstacles et loin du point de départ.
 - **Niveau 2** : la disposition est entièrement aléatoire. Le générateur relie
   chaque case à une case déjà accessible ; il ne peut donc pas créer de zone
   isolée. Les coffres et la sortie sont placés sur des cases validées par un
   parcours en largeur.
 - Des tests automatisés vérifient les graphes sur 25 graines et jouent de vrais
   déplacements jusqu’aux coffres et aux portails. Une campagne de 25 parties
-  complètes et 25 niveaux 2 isolés s’est également terminée sans échec.
+  complètes, 25 niveaux 2 isolés et 25 ordres alternatifs de coffres s’est aussi
+  terminée sans échec.
 
 ## Arme aléatoire
 

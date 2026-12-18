@@ -58,8 +58,8 @@ docs/
   — menu d'accueil de l'arcade : cartes de jeux dans `index.html` racine,
   vignettes dans `assets/home.css`, lien vers `games/<jeu>/index.html`.
 - [`ascension-heros/README.md`](domaine/ascension-heros/README.md)
-  — architecture des deux niveaux : plateformes, labyrinthe procédural vu du
-  dessus, graphes connexes, difficultés, boss, progression et tests de finition.
+  — architecture des deux niveaux : plan horizontal avec hub, labyrinthe
+  procédural vu du dessus, graphes connexes, difficultés, boss et tests de finition.
 - [`camping-car-td/cartes.md`](domaine/camping-car-td/cartes.md)
   — les 3 cartes du Camping-Car TD : définition des chemins, `pathSet` /
   `waypoints`, décor déterministe, sélecteur de carte.

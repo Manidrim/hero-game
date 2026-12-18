@@ -5,7 +5,7 @@ import { createEnemy } from "./enemy-factory.js";
 
 function sideSpawn(state, definition) {
   const exitX = state.exit.x + state.exit.w / 2;
-  const platform = state.platforms.find((item) => item.oneWay &&
+  const platform = state.platforms.find((item) =>
     exitX >= item.x && exitX <= item.x + item.w &&
     Math.abs(item.y - (state.exit.y + state.exit.h)) < 2);
   if (!platform) throw new Error("Le boss nécessite une plateforme sous le portail.");

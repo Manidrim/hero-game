@@ -20,7 +20,7 @@ function createChest(index, cell) {
 
 export function createSideLevel(seed) {
   const rng = mulberry32((seed ^ SIDE_MAZE.seedSalt) >>> 0);
-  const { graph, objectives, cells, solution } = createSideMaze();
+  const { graph, objectives, cells, solution, obstacles } = createSideMaze();
   const start = cells[objectives.start];
   const exitCell = cells[objectives.exit];
   const ground = {
@@ -36,17 +36,17 @@ export function createSideLevel(seed) {
     levelNumber: 1,
     bounds: { ...WORLD },
     spawn: { x: start.x + (start.w - HERO.width) / 2, y: start.y - HERO.height },
-    platforms: [ground, ...cells],
+    platforms: [ground, ...obstacles],
     walls: [],
     chests: objectives.chests.map((index, chestIndex) =>
       createChest(chestIndex + 1, cells[index])),
-    enemySpawns: createSideEnemies(graph, objectives, cells, rng),
+    enemySpawns: createSideEnemies(objectives, cells, rng),
     exit: {
       x: exitCell.x + (exitCell.w - 70) / 2,
       y: exitCell.y - 100,
       w: 70,
       h: 100,
     },
-    maze: { graph, objectives, cells, solution },
+    maze: { graph, objectives, cells, solution, obstacles },
   };
 }

@@ -32,16 +32,18 @@ games/ascension-heros/src/
 
 ## Niveau 1 — vue de côté
 
-- Monde de **7 200 × 2 400 px**, vue de **960 × 600 px**.
-- Dix-neuf plateformes forment le chemin obligatoire, de `p1` à `p19`.
-- Six embranchements de trois plateformes ajoutent des culs-de-sac, soit
-  **37 cases connectées** au total.
-- Les coffres sont sur `p5`, `p13` et `p17`, le portail sur `p19`.
-- `side-maze.js` ne reçoit aucune graine : le chemin obligatoire et les branches
-  sont identiques pour toutes les parties. Seuls les ennemis optionnels et leur
-  direction sont tirés au sort dans `side-level-enemies.js`.
-- Ce choix volontairement conservateur empêche une génération aléatoire de
-  casser les sauts nécessaires à la fin du niveau.
+- Monde de **7 200 × 2 400 px**, vue de **960 × 600 px**, avec un seul plan
+  jouable au sol (`y = 2280`) : aucune montée de plateformes.
+- Le départ et le portail partagent le **hub central** à `x = 3600`. Les coffres
+  sont à `x = 600`, `2400` et `6000`, à gauche et à droite du hub. Leur ordre
+  est libre et il faut revenir au centre après les avoir ouverts.
+- Six obstacles solidaires de **80 à 120 px** sont à franchir avec Z. Le saut
+  maximal laisse au moins 20 px de marge sous chacun d’eux.
+- `side-maze.js` conserve ce plan pour toutes les graines. Les ennemis
+  optionnels sont tirés au sort dans `SIDE_SPAWN_ZONES`, des zones situées entre
+  les obstacles et à distance du hub, jamais dans un mur.
+- `traversal-helpers.js` parcourt le plan dans deux ordres de coffres différents
+  pour vérifier la non-linéarité et le retour au portail.
 
 ## Niveau 2 — vue du dessus
 
@@ -65,15 +67,15 @@ nouvellement créés. `setDifficulty` ajuste les PV actuels et maximaux au
 prorata lors d’un changement en cours de partie, sans réinitialiser le niveau.
 
 `updateExit` exige les trois coffres puis appelle `spawnBoss`. Le boss utilise
-la définition `ENEMIES.boss` (300 PV de base), reçoit le multiplicateur actif et
+la définition `ENEMIES.boss` (600 PV de base), reçoit le multiplicateur actif et
 rejoint le tableau des ennemis pour être ciblé par les armes. `damageEnemy`
 marque `bossDefeated` à sa mort ; seul cet état permet la progression ou la
 victoire. `applyLevel` réinitialise le boss pour le niveau suivant.
 
 ## Contrôles et combat
 
-Le niveau 1 utilise `move`, `jump` et `drop` pour Q/D, Z et S. Le niveau 2
-utilise aussi `vertical` pour Z/Q/S/D. Les flèches et WASD sont des alias.
+Le niveau 1 utilise `move` et `jump` pour Q/D et Z sur son plan unique. Le niveau
+2 utilise aussi `vertical` pour Z/Q/S/D. Les flèches et WASD sont des alias.
 `aimX`/`aimY` porte la direction d’attaque dans les deux modes. Les projectiles
 sont avancés par pas de 8 px maximum pour ne pas traverser les cloisons fines.
 
@@ -81,8 +83,10 @@ sont avancés par pas de 8 px maximum pour ne pas traverser les cloisons fines.
 
 `applyLevel` installe les plateformes ou les murs, les ennemis, les coffres, la
 caméra et le héros. `advanceLevel` conserve l’arme, ses niveaux, les PV, les
-éliminations et le temps, puis charge le niveau 2. Les boutons de l’interface
-appellent `resetState(state, seed, levelNumber)` pour tester directement un niveau.
+éliminations et le temps, puis charge le niveau 2. Au lancement, `syncOverlay`
+affiche « Choisis ton niveau » et les boutons `chooseLevelOne`/`chooseLevelTwo`.
+Les menus du haut restent câblés sur `resetState` pour changer de niveau ou de
+difficulté pendant les tests de level design.
 
 `update` aiguille le déplacement et les ennemis selon `state.mode`, puis exécute
 les armes, projectiles, coffres, portail, effets et caméra. Les états `ready`,
@@ -90,18 +94,18 @@ les armes, projectiles, coffres, portail, effets et caméra. Les états `ready`,
 
 ## Garantie de finition et tests
 
-- `level.test.js` vérifie la connexité et les objectifs sur **25 graines**, la
-  permanence du chemin du niveau 1, sa portée ballistique et l’absence de mur
-  dans les cases du niveau 2.
+- `level.test.js` vérifie la connexité et les objectifs sur **25 graines**, le
+  plan unique et le hub du niveau 1, la marge de saut des obstacles, les zones
+  de spawn et l’absence de mur dans les cases du niveau 2.
 - `traversal.test.js` utilise les vraies fonctions de mouvement et de collision
-  pour ouvrir les coffres et franchir les portails. Il enchaîne les deux niveaux
-  et parcourt le niveau 2 seul sur trois graines.
+  pour ouvrir les coffres et franchir les portails. Il enchaîne les deux niveaux,
+  teste deux ordres de coffres au niveau 1 et parcourt le niveau 2 sur trois graines.
 - `difficulty.test.js` vérifie les multiplicateurs ×1/×3/×6, les changements
   en cours de partie et l’apparition puis la défaite du boss sur 25 graines dans
   les deux vues.
-- Une campagne supplémentaire de **25 parties complètes et 25 niveaux 2 isolés**
-  a été exécutée sans échec. Le temps simulé maximal était de 131,7 s, sans
-  exploration humaine ni combats.
+- Une campagne de **25 parties complètes, 25 niveaux 2 isolés et 25 ordres
+  alternatifs de coffres** est exécutée sans échec, boss inclus. Le temps simulé
+  maximal est de 146,9 s sans exploration humaine ni combats.
 - Les autres tests couvrent les armes, le bouclier, les ennemis, les collisions,
   les coffres, la progression, la caméra et les états de partie. Ils vérifient
   aussi l’exclusion de l’arme précédente et les paliers concrets de coups.

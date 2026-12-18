@@ -20,7 +20,7 @@ export const ENEMIES = {
   boss: {
     width: 64,
     height: 64,
-    hp: 300,
+    hp: 600,
     speed: 65,
     damage: 24,
     aggro: 650,

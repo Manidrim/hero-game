@@ -1,51 +1,57 @@
 import { ENEMIES } from "../config/enemies.js";
-import { SIDE_MAZE } from "../config/maze.js";
+import { SIDE_MAZE, SIDE_SPAWN_ZONES } from "../config/maze.js";
 import { WORLD } from "../config/world.js";
-import { shuffle } from "../math/shuffle.js";
+import { clamp } from "../math/geometry.js";
 
 function direction(rng) {
   return rng() < 0.5 ? -1 : 1;
 }
 
-function guard(cell, x, rng) {
+function guard(x, minX, maxX, rng) {
+  const width = ENEMIES.garde.width;
+  const min = Math.max(0, minX);
+  const max = Math.min(WORLD.width, maxX);
   return {
     type: "garde",
-    platformId: cell.id,
-    x,
-    minX: cell.x + 8,
-    maxX: cell.x + cell.w - 8,
+    platformId: "sol",
+    x: clamp(x, min, Math.max(min, max - width)),
+    minX: min,
+    maxX: max,
     direction: direction(rng),
   };
 }
 
-function bat(cell, rng) {
+function bat(x, rng) {
   const width = ENEMIES["chauve-souris"].width;
-  const y = cell.y - 110;
+  const minX = Math.max(0, x - 150);
+  const maxX = Math.min(WORLD.width, x + 150);
+  const y = SIDE_MAZE.groundY - 110;
   return {
     type: "chauve-souris",
-    x: cell.x + (cell.w - width) / 2,
+    x: clamp(x, minX, Math.max(minX, maxX - width)),
     y,
     baseY: y,
-    minX: Math.max(0, cell.x - 50),
-    maxX: Math.min(WORLD.width, cell.x + cell.w + 50),
+    minX,
+    maxX,
     direction: direction(rng),
   };
 }
 
-export function createSideEnemies(graph, objectives, cells, rng) {
+export function createSideEnemies(objectives, cells, rng) {
   const spawns = [];
   for (const index of objectives.chests) {
     const cell = cells[index];
-    spawns.push(guard(cell, cell.x + 18, rng));
-    spawns.push(guard(cell, cell.x + cell.w - 60, rng));
+    const center = cell.x + cell.w / 2;
+    spawns.push(guard(center - 100, center - 220, center + 220, rng));
+    spawns.push(guard(center + 60, center - 220, center + 220, rng));
   }
-  const excluded = new Set([objectives.start, objectives.exit, ...objectives.chests]);
-  const candidates = shuffle(graph.cells.map((cell) => cell.index)
-    .filter((index) => !excluded.has(index)), rng);
   for (let index = 0; index < SIDE_MAZE.optionalEnemies; index += 1) {
-    const cell = cells[candidates[index]];
-    if (rng() < 0.25) spawns.push(bat(cell, rng));
-    else spawns.push(guard(cell, cell.x + 20 + rng() * (cell.w - 80), rng));
+    const type = rng() < 0.25 ? "chauve-souris" : "garde";
+    const width = ENEMIES[type].width;
+    const zone = SIDE_SPAWN_ZONES[Math.floor(rng() * SIDE_SPAWN_ZONES.length)];
+    const x = zone.min + rng() * (zone.max - zone.min - width);
+    if (type === "chauve-souris") spawns.push(bat(x, rng));
+    else spawns.push(guard(x, x - 120, x + 120, rng));
   }
   return spawns;
 }

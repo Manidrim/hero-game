@@ -69,7 +69,7 @@ describe("coffres et portail", () => {
     updateExit(state);
     expect(state.levelNumber).toBe(1);
     expect(state.boss.isBoss).toBe(true);
-    expect(state.boss.maxHp).toBe(300);
+    expect(state.boss.maxHp).toBe(600);
     const boss = state.boss;
     updateExit(state);
     expect(state.boss).toBe(boss);

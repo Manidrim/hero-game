@@ -24,27 +24,32 @@ function defeatSpawnedBoss(state) {
   if (state.boss && !state.boss.dead) damageEnemy(state, state.boss, state.boss.hp);
 }
 
+function obstacleAhead(state, hero, move) {
+  if (move === 0) return null;
+  return state.maze.obstacles.find((obstacle) => {
+    if (obstacle.id === hero.groundId) return false;
+    const distance = move > 0
+      ? obstacle.x - (hero.x + hero.w)
+      : hero.x - (obstacle.x + obstacle.w);
+    return distance >= -10 && distance <= 130;
+  });
+}
+
 export function driveSide(state, maxFrames = 60 * 120) {
   const path = state.maze.solution;
   let targetIndex = 1;
   for (let frame = 0; frame < maxFrames && state.levelNumber === 1; frame += 1) {
     const hero = state.hero;
-    const input = { ...NEUTRAL_INPUT, move: 1 };
-    if (hero.grounded) {
-      const currentIndex = state.maze.cells.findIndex((cell) => cell.id === hero.groundId);
-      const chestIndex = state.maze.objectives.chests.indexOf(currentIndex);
-      if (chestIndex >= 0 && !state.chests[chestIndex].opened) {
-        const chest = state.chests[chestIndex];
-        input.move = direction(chest.x + chest.w / 2 - (hero.x + hero.w / 2));
-      } else if (currentIndex === state.maze.objectives.exit && state.chestsOpened === 3) {
-        input.move = direction(state.exit.x + state.exit.w / 2 - (hero.x + hero.w / 2));
-      } else {
-        if (currentIndex === path[targetIndex]) targetIndex += 1;
-        const current = state.maze.cells[currentIndex];
-        const next = state.maze.cells[path[targetIndex]];
-        if (next) input.jump = hero.x >= current.x + current.w - hero.w - 24;
-      }
+    const nodeIndex = path[targetIndex];
+    const node = state.maze.cells[nodeIndex];
+    const chestIndex = state.maze.objectives.chests.indexOf(nodeIndex);
+    if (chestIndex >= 0 && state.chests[chestIndex].opened) {
+      targetIndex += 1;
+      continue;
     }
+    const dx = node.x + node.w / 2 - (hero.x + hero.w / 2);
+    const input = { ...NEUTRAL_INPUT, move: direction(dx) };
+    if (hero.grounded && obstacleAhead(state, hero, input.move)) input.jump = true;
     update(state, 1 / 60, input);
     defeatSpawnedBoss(state);
   }

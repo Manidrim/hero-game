@@ -36,13 +36,8 @@ function changeDifficulty(difficulty) {
 }
 
 function start() {
-  if (state.status !== "ready") {
-    startLevel(1);
-    return;
-  }
-  state.status = "playing";
-  keyboard.clear();
-  syncUI();
+  if (state.status === "ready") return;
+  startLevel(1);
 }
 
 let last = performance.now();
@@ -56,6 +51,8 @@ function loop(now) {
 }
 
 el.overlayBtn.addEventListener("click", start);
+el.chooseLevelOne.addEventListener("click", () => startLevel(1));
+el.chooseLevelTwo.addEventListener("click", () => startLevel(2));
 el.reset.addEventListener("click", () => startLevel(1));
 el.levelOne.addEventListener("click", () => startLevel(1));
 el.levelTwo.addEventListener("click", () => startLevel(2));

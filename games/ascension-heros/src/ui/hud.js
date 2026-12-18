@@ -11,7 +11,7 @@ function objective(state) {
   if (state.chestsOpened < state.chests.length) {
     return state.mode === "top"
       ? "Niveau 2 : explore le labyrinthe avec Z/Q/S/D et ouvre les 3 coffres."
-      : "Niveau 1 : explore les plateformes avec Q/D et Z, puis ouvre les 3 coffres.";
+      : "Niveau 1 : explore à gauche et à droite, saute les obstacles et ouvre les 3 coffres.";
   }
   if (!state.bossDefeated) {
     return state.boss
