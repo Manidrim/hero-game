@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Route du Héros — Arcade</title>
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <header class="entete">
+    <a class="back" href="../../index.html">← Arcade</a>
+    <p class="surtitre">RPG INCRÉMENTAL · CHAPITRE I</p>
+    <h1>La Route du Héros</h1>
+    <p>Un coup à la fois, écris ta légende.</p>
+  </header>
+  <main class="tableau">
+    <section class="carte fiche" aria-labelledby="titre-heros">
+      <div class="portrait" aria-hidden="true">🛡️</div>
+      <h2 id="titre-heros">Ton héros</h2>
+      <div class="stats">
+        <div><small>Niveau</small><strong id="niveau">1</strong></div>
+        <div><small>Or</small><strong id="or">0</strong></div>
+        <div><small>Attaque</small><strong id="attaque">3</strong></div>
+      </div>
+      <label for="xp">Expérience <span id="xpTexte"></span></label>
+      <progress id="xp" max="12" value="0"></progress>
+    </section>
+    <section class="carte combat" aria-labelledby="nomEnnemi">
+      <p class="surtitre">RENCONTRE <span id="rencontre">1</span></p>
+      <div class="arene" aria-hidden="true">
+        <span class="heros">🦸</span><span class="vs">VS</span><span id="iconeEnnemi">🟢</span>
+      </div>
+      <h2 id="nomEnnemi">Gelée des bois</h2>
+      <label for="pv">Vie de l’ennemi <span id="pvTexte"></span></label>
+      <progress id="pv" max="12" value="12"></progress>
+      <p class="butin" id="recompense"></p>
+      <button id="frapper" class="action">⚔️ Attaquer</button>
+    </section>
+    <section class="carte forge" aria-labelledby="titre-forge">
+      <p class="surtitre">BOUTIQUE</p>
+      <h2 id="titre-forge">La forge</h2>
+      <div class="objet"><span aria-hidden="true">⚔️</span><div><h3>Épée du voyageur</h3><p id="rangArme">Rang 0</p></div></div>
+      <p>Renforce ton épée pour gagner 3 dégâts à chaque achat.</p>
+      <button id="acheter" class="achat" disabled>Améliorer · <span id="prix">10 or</span></button>
+      <p class="conseil">Gagne de l’or en terrassant des ennemis, puis investis-le pour avancer plus vite.</p>
+    </section>
+    <section class="journal" aria-label="Journal de l’aventure">
+      <p id="journal" role="status">Une nouvelle aventure commence.</p>
+      <small id="statutSauvegarde"></small>
+    </section>
+  </main>
+  <noscript>Active JavaScript pour jouer.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

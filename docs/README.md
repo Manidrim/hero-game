@@ -54,6 +54,8 @@ docs/
 
 ### Domaine (technique)
 
+- [Architecture du RPG incrémental](domaine/rpg-incremental/README.md) — modules, stockage et tests.
+
 - [`arcade/accueil-menu.md`](domaine/arcade/accueil-menu.md)
   — menu d'accueil de l'arcade : cartes de jeux dans `index.html` racine,
   vignettes dans `assets/home.css`, lien vers `games/<jeu>/index.html`.
@@ -92,6 +94,8 @@ docs/
   compteurs total et par arme, affichage dans le panneau de gauche.
 
 ### Métier (fonctionnel)
+
+- [Règles de La Route du Héros](metier/rpg-incremental/regles-du-jeu.md) — combat, niveaux, forge et sauvegarde.
 
 - [`ascension-heros/regles-du-jeu.md`](metier/ascension-heros/regles-du-jeu.md)
   — règles des deux labyrinthes : contrôles J/K/L, difficultés ×1/×3/×6,
