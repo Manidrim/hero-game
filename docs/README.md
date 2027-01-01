@@ -95,7 +95,7 @@ docs/
 
 ### Métier (fonctionnel)
 
-- [Règles de La Route du Héros](metier/rpg-incremental/regles-du-jeu.md) — combat, niveaux, forge et sauvegarde.
+- [Règles de La Route du Héros](metier/rpg-incremental/regles-du-jeu.md) — carte, combat automatique, vie du héros, tours, forge et sauvegarde.
 
 - [`ascension-heros/regles-du-jeu.md`](metier/ascension-heros/regles-du-jeu.md)
   — règles des deux labyrinthes : contrôles J/K/L, difficultés ×1/×3/×6,

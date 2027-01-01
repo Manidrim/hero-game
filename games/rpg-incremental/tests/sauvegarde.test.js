@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { creerEtat } from "../src/domain/etat.js";
-import { frapper } from "../src/domain/combat.js";
 import { charger, sauvegarder, CLE_SAUVEGARDE } from "../src/data/sauvegarde.js";
 
 function stockageMemoire(brut = null) {
@@ -10,35 +9,32 @@ function stockageMemoire(brut = null) {
     setItem: (cle, valeur) => contenu.set(cle, valeur),
   };
 }
-
-describe("sauvegarde locale", () => {
+describe("sauvegarde locale de la carte", () => {
   it("démarre une nouvelle partie si rien n'est enregistré", () => {
     expect(charger(stockageMemoire())).toEqual({ etat: creerEtat(), statut: "nouveau" });
   });
-  it("conserve chaque champ et les PV de l'ennemi en cours", () => {
+  it("conserve position, vie, tours, défense, ennemi, XP et or", () => {
     const stockage = stockageMemoire();
-    const etat = creerEtat();
-    for (let i = 0; i < 13; i++) frapper(etat);
+    const etat = {...creerEtat(),niveau:2,xp:3,or:15,rangArme:1,tours:[1],
+      heros:{x:4,y:3,pv:17},pvBase:27,cible:{x:7,y:3,pv:5}};
     expect(sauvegarder(stockage, etat)).toBe(true);
     expect(charger(stockage)).toEqual({ etat, statut: "charge" });
   });
-  it("refuse une version différente", () => {
-    const stockage = stockageMemoire(JSON.stringify({ version: 99, etat: creerEtat() }));
+  it("refuse version différente ou données corrompues", () => {
+    const stockage = stockageMemoire(JSON.stringify({version:99,etat:creerEtat()}));
     expect(charger(stockage).statut).toBe("invalide");
+    expect(charger(stockageMemoire("{{")).statut).toBe("indisponible");
   });
-  it("refuse les champs hors limites et les PV impossibles", () => {
-    for (const patch of [{ or: -1 }, { pvEnnemi: 99 }, { xp: 999 }, { rangArme: -1 }, { niveau: 0 }]) {
-      const stockage = stockageMemoire(JSON.stringify({ version: 1, etat: { ...creerEtat(), ...patch } }));
-      expect(charger(stockage)).toEqual({ etat: creerEtat(), statut: "invalide" });
+  it("refuse champs hors limites, tours dupliquées et coordonnées invalides", () => {
+    for (const patch of [{or:-1},{tours:[0,0]},{tours:[3]},{xp:999},{pvBase:-1},
+      {heros:{x:999,y:0,pv:24}},{cible:{x:0,y:0,pv:99}},{niveau:0}]) {
+      const stockage=stockageMemoire(JSON.stringify({version:1,etat:{...creerEtat(),...patch}}));
+      expect(charger(stockage)).toEqual({etat:creerEtat(),statut:"invalide"});
     }
   });
-  it("gère le JSON corrompu et le stockage interdit sans exception", () => {
-    expect(charger(stockageMemoire("{{")).statut).toBe("indisponible");
-    const stockage = {
-      getItem() { throw new Error("interdit"); },
-      setItem() { throw new Error("interdit"); },
-    };
+  it("le stockage interdit n'empêche pas de jouer", () => {
+    const stockage = { getItem(){throw new Error("interdit");},setItem(){throw new Error("interdit");} };
     expect(charger(stockage).etat).toEqual(creerEtat());
-    expect(sauvegarder(stockage, creerEtat())).toBe(false);
+    expect(sauvegarder(stockage,creerEtat())).toBe(false);
   });
 });

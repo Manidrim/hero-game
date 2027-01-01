@@ -1,24 +1,29 @@
-# La Route du Héros — premier lot
+# La Route du Héros — premier lot (action-stratégie)
 
-Nom provisoire, jeu incrémental indépendant. Le joueur attaque un ennemi à la fois,
-gagne de l'or virtuel et de l'expérience à chaque victoire et investit à la forge
-dans des améliorations permanentes de son épée.
+Le héros se déplace sur une carte de 11 × 7 cases : flèches, ZQSD/WASD,
+boutons tactiles ou destination sur la carte. Appuyer sur Jouer pour commencer ;
+Pause arrête la marche et tous les combats. Aucune attaque manuelle répétitive.
 
-- Premier ennemi à 12 PV ; attaque initiale 3. Quatre familles d'ennemis alternent.
-- Chaque victoire attribue exactement une récompense, puis fait apparaître
-  l'ennemi suivant, plus résistant et mieux rémunéré.
-- L'expérience excédentaire est conservée à chaque montée de niveau.
-  Un niveau supplémentaire ajoute 2 dégâts ; la forge ajoute 3 dégâts à chaque achat.
-- La forge est inaccessible si l'or manque ; aucun paiement réel.
-- Une partie locale est enregistrée après chaque action. Le rafraîchissement
-  conserve le niveau, l'expérience, l'or, l'arme et les PV de l'ennemi en cours.
-  Une sauvegarde incompatible ou inaccessible est signalée dans le journal.
-- Pas de dégâts subis, de combat passif ni de gains hors ligne dans ce premier lot.
-- La limite technique du premier lot est de 100 000 rencontres et 1 000 améliorations.
-  L'équilibrage et la courbe de progression seront revus avec les retours du joueur.
+- Le héros et les tours frappent automatiquement à portée (distance de Manhattan).
+  Les ennemis se dirigent vers la base et frappent le héros à proximité ou le château.
+- Chaque victoire attribue une fois l'or et l'XP, puis fait apparaître un ennemi
+  plus résistant. Quatre familles alternent ; les dégâts ennemis croissent.
+- Le héros commence à 24 PV et la base à 40 PV. Un nouveau niveau augmente
+  l'attaque de 2 et les PV maximaux de 4. Le refuge près de la base soigne
+  progressivement hors combat.
+- Acheter une amélioration d'épée augmente les dégâts de 3. Construire une tour
+  coûte 12 or, elle tire à portée et reste sur un des trois emplacements numérotés.
+  Les achats utilisent uniquement l'or virtuel.
+- Si le héros ou la base perd tous ses PV, le combat cesse. Reprendre restaure
+  les PV et recommence l'ennemi actuel, sans gain supplémentaire ni perte
+  des niveaux, de l'or et des tours. Pas de suppression de sauvegarde.
+- La sauvegarde locale est propre à ce jeu et au nouveau format carte :
+  position, PV, or, XP, niveaux, arme, tours et ennemi. Rechargement en pause.
+  Le format de l'ancien prototype clicker non retenu n'est pas effacé.
+- Aucun gain hors ligne, aucune vague multiple ou autre type de construction dans ce lot.
 
 ## Recette
-Depuis le menu Arcade, ouvrir le jeu, frapper jusqu'à plusieurs victoires,
-acheter une amélioration, vérifier le coût et les dégâts, monter de niveau,
-rafraîchir la page puis vérifier la conservation de la partie. Retour Arcade.
-Les lots suivants seront développés séparément après validation de ce lot.
+Lancer et déplacer le héros au clavier ou au tactile, attendre une victoire
+sans cliquer pour attaquer, vérifier gains et niveaux, construire une tour,
+acheter une arme, prendre des dégâts, se réfugier ou reprendre après une défaite.
+Recharger : même état sauvegardé, jeu en pause. Retour Arcade.

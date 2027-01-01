@@ -1,6 +1,6 @@
 import { creerEtat, etatValide } from "../domain/etat.js";
 
-export const CLE_SAUVEGARDE = "hero-game:rpg-incremental:v1";
+export const CLE_SAUVEGARDE = "hero-game:rpg-incremental:carte:v1";
 const VERSION = 1;
 
 export function charger(stockage) {
