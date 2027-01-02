@@ -274,3 +274,9 @@ body {
   padding: 40px 24px;
   font-size: 0.9rem;
 }
+
+.rpg-thumb {
+  background: radial-gradient(ellipse at bottom, #427267, #182a3e 75%);
+  gap: 12px;
+}
+.rpg-thumb span:nth-child(2) { font-size: 3.6rem; }

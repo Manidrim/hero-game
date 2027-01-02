@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Route du Héros — Arcade</title>
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <header class="entete">
+    <a class="back" href="../../index.html">← Arcade</a>
+    <p class="surtitre">RPG · DÉFENSE · PROGRESSION</p>
+    <h1>La Route du Héros</h1>
+    <p>Déplace ton héros, protège ton royaume, bâtis ta légende.</p>
+  </header>
+  <main class="tableau">
+    <section class="carte fiche" aria-labelledby="titre-heros">
+      <h2 id="titre-heros">🛡️ Ton héros</h2>
+      <div class="stats">
+        <div><small>Niveau</small><strong id="niveau">1</strong></div>
+        <div><small>Or</small><strong id="or">0</strong></div>
+        <div><small>Attaque</small><strong id="attaque">3</strong></div>
+      </div>
+      <label for="pvHeros">Vie du héros <span id="vieHerosTexte"></span></label>
+      <progress class="vie" id="pvHeros" max="24" value="24"></progress>
+      <label for="xp">Expérience <span id="xpTexte"></span></label>
+      <progress id="xp" max="12" value="0"></progress>
+      <label for="pvBase">🏰 Vie de la base <span id="vieBaseTexte"></span></label>
+      <progress class="vie" id="pvBase" max="40" value="40"></progress>
+    </section>
+    <section class="carte combat" aria-labelledby="nomEnnemi">
+      <div class="ligne"><h2>La frontière</h2><button id="pause" class="action">▶ Jouer</button></div>
+      <p class="surtitre">RENCONTRE <span id="rencontre">1</span></p>
+      <canvas id="carte" width="1100" height="700" aria-label="Arène vue du dessus, glisse pour courir"></canvas>
+      <div class="legende">Héros bleu · Refuge vert · Tours 1–3 · Portail violet</div>
+      <p class="conseil">Maintiens les flèches, ZQSD/WASD ou glisse le doigt sur l’arène. Relâche pour arrêter. Les attaques se déclenchent automatiquement à portée.</p>
+      <div class="ligne"><h3 id="nomEnnemi">Gelée des bois</h3><span class="butin" id="recompense"></span></div>
+      <label for="pv">Vie de l’ennemi <span id="pvTexte"></span></label>
+      <progress class="vie" id="pv" max="12" value="12"></progress>
+      <button id="reprendre" class="action" hidden>Reprendre la défense</button>
+    </section>
+    <section class="carte forge" aria-labelledby="titre-forge">
+      <p class="surtitre">BOUTIQUE</p>
+      <h2 id="titre-forge">⚔️ La forge</h2>
+      <div class="objet"><span aria-hidden="true">⚔️</span><div><h3>Épée du voyageur</h3><p id="rangArme">Rang 0</p></div></div>
+      <p>+3 dégâts par amélioration.</p>
+      <button id="acheter" class="achat" disabled>Améliorer · <span id="prix">10 or</span></button>
+      <h2>🗼 Défense <small id="compteurTours">0 / 3</small></h2>
+      <p>Construis des tours qui tirent automatiquement à proximité.</p>
+      <div class="achats-tours"><button class="achat" data-tour="0">Tour 1</button><button class="achat" data-tour="1">Tour 2</button><button class="achat" data-tour="2">Tour 3</button></div>
+      <p class="conseil">Reviens près du château hors combat pour régénérer tes PV.</p>
+    </section>
+    <section class="journal" aria-label="Journal de l’aventure">
+      <p id="journal" role="status">Une nouvelle aventure commence.</p>
+      <small id="statutSauvegarde"></small>
+    </section>
+  </main>
+  <noscript>Active JavaScript pour jouer.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
