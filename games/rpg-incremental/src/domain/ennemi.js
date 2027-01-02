@@ -1,5 +1,5 @@
 import { CARTE, EQUILIBRAGE as E } from "../config/equilibrage.js";
-import { distance, prochainPas } from "./carte.js";
+import { distance } from "./carte.js";
 import { degatsEnnemi, vieMax } from "./statistiques.js";
 
 export function jouerEnnemi(etat) {
@@ -12,12 +12,10 @@ export function jouerEnnemi(etat) {
     etat.pvBase = Math.max(0, etat.pvBase - degats);
     return "La base est attaquée !";
   }
-  const pas = prochainPas(etat.cible, CARTE.base);
-  Object.assign(etat.cible, pas);
   return "";
 }
 
 export function soinRefuge(etat) {
-  if (distance(CARTE.base, etat.heros) > 1 || distance(etat.heros, etat.cible) <= E.porteeHeros) return;
+  if (distance(CARTE.base, etat.heros) > E.rayonRefuge || distance(etat.heros, etat.cible) <= E.porteeHeros) return;
   etat.heros.pv = Math.min(vieMax(etat.niveau), etat.heros.pv + E.soinRefuge);
 }

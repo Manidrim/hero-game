@@ -1,3 +1,4 @@
+import { simuler } from "../src/domain/simulation.js";
 import { describe, expect, it } from "vitest";
 import { creerEtat, defaite, reprendre } from "../src/domain/etat.js";
 import { jouerTour } from "../src/domain/combat.js";
@@ -14,7 +15,11 @@ function vaincre(etat) {
 describe("combat automatique", () => {
   it("l'ennemi avance vers la base sans attaque hors portée", () => {
     const etat = creerEtat();
-    expect(jouerTour(etat)).toMatchObject({ type:"tour", degats:0 });
+    const horloge = { combat: 0 };
+    const repos = { x: 0, y: 0 };
+    for (let i = 0; i < 15; i++) expect(simuler(etat, repos, 50, horloge)).toBeUndefined();
+    expect(etat.cible.x).toBeCloseTo(9.0625);
+    expect(simuler(etat, repos, 50, horloge).resultat).toMatchObject({ type:"tour", degats:0 });
     expect(etat.cible).toEqual({ x:9,y:3,pv:12 });
     expect(etat.or).toBe(0);
   });
@@ -90,4 +95,14 @@ describe("combat automatique", () => {
     expect(attaque(etat)).toBe(6);
     expect(ameliorerArme(etat)).toBe(false);
   });
+});
+
+it("augmente les PV et les blessures à la cinquième rencontre", () => {
+  const etat = creerEtat();
+  for (let i = 0; i < 4; i++) vaincre(etat);
+  expect(etat.cible.pv).toBe(28);
+  etat.cible.x = 3;
+  const avant = etat.heros.pv;
+  jouerTour(etat);
+  expect(avant - etat.heros.pv).toBe(4);
 });

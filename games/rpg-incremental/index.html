@@ -31,10 +31,9 @@
     <section class="carte combat" aria-labelledby="nomEnnemi">
       <div class="ligne"><h2>La frontière</h2><button id="pause" class="action">▶ Jouer</button></div>
       <p class="surtitre">RENCONTRE <span id="rencontre">1</span></p>
-      <div class="grille" id="carte" aria-label="Carte : touche une case pour déplacer ton héros"></div>
-      <div class="legende">🦸 Héros · 🏰 Base et refuge · 1–3 Emplacements de tour · 🌀 Portail</div>
-      <div class="direction" aria-label="Déplacement"><button data-dx="-1" data-dy="0" aria-label="Gauche">←</button><button data-dx="0" data-dy="-1" aria-label="Haut">↑</button><button data-dx="0" data-dy="1" aria-label="Bas">↓</button><button data-dx="1" data-dy="0" aria-label="Droite">→</button></div>
-      <p class="conseil">Flèches, ZQSD ou touche une case. Les attaques se déclenchent automatiquement à portée.</p>
+      <canvas id="carte" width="1100" height="700" aria-label="Arène vue du dessus, glisse pour courir"></canvas>
+      <div class="legende">Héros bleu · Refuge vert · Tours 1–3 · Portail violet</div>
+      <p class="conseil">Maintiens les flèches, ZQSD/WASD ou glisse le doigt sur l’arène. Relâche pour arrêter. Les attaques se déclenchent automatiquement à portée.</p>
       <div class="ligne"><h3 id="nomEnnemi">Gelée des bois</h3><span class="butin" id="recompense"></span></div>
       <label for="pv">Vie de l’ennemi <span id="pvTexte"></span></label>
       <progress class="vie" id="pv" max="12" value="12"></progress>

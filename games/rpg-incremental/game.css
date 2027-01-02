@@ -16,7 +16,7 @@ h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3.6rem); font-family: Georgia, s
 h2 { margin: 10px 0 16px; font-size: 1.4rem; }
 p { line-height: 1.5; color: var(--muted); }
 .entete p { margin: 8px 0; }
-.tableau { max-width: 1050px; margin: auto; padding: 12px 20px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.tableau { max-width: 1440px; margin: auto; padding: 12px 20px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .carte { background: var(--carte); border: 1px solid #3c5166; border-radius: 20px; padding: 22px; box-shadow: 0 12px 26px #0005; min-width: 0; }
 .fiche, .combat { text-align: center; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 16px 0 24px; }
@@ -58,18 +58,7 @@ button:active:not(:disabled) { transform: translateY(2px); }
 .ligne { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .ligne h2, .ligne h3 { margin: 0; text-align: left; }
 .ligne button { width: auto; min-height: 36px; padding: 8px 14px; }
-.grille { display: grid; grid-template-columns: repeat(11, minmax(0,1fr)); gap: 2px; padding: 4px; background: #101b20; border-radius: 12px; }
-.grille .case { min-height: 0; padding: 0; border-radius: 4px; aspect-ratio: 1; font-size: clamp(.85rem, 3vw, 1.65rem); background: #315343; color: #edcc8c; }
-.grille .case:nth-child(3n) { background: #365b48; }
-.grille .case.chemin { background: #746249; }
-.grille .case.base { background: #52667b; }
-.grille .case.portail { background: #614d83; }
-.grille .case.terrain { border: 1px dashed #e2bc6e; background: #4a5943; }
-.grille .case.heros { box-shadow: inset 0 0 0 2px var(--vert); }
-.grille .case.cible { box-shadow: inset 0 0 0 2px #ed8a8a; }
 .legende { font-size: .73rem; margin-top: 8px; color: var(--muted); line-height: 1.5; text-align: left; }
-.direction { display: flex; gap: 6px; justify-content: center; margin: 12px 0 0; }
-.direction button { width: 48px; color: var(--texte); background: #3c5166; }
 .achats-tours { display: grid; gap: 8px; }
 .forge h2 small { font-size: .85rem; color: var(--muted); }
 .vie { accent-color: #ed8a8a; }
@@ -79,7 +68,7 @@ button:active:not(:disabled) { transform: translateY(2px); }
 [hidden] { display: none !important; }
 @media (max-width: 950px) {
   .tableau { grid-template-columns: 1fr; max-width: 640px; }
-  .fiche { order: 0; }.combat { order: 1; }.forge { order: 2; }.journal { order: 3; }
+  .fiche { order: 0; }.combat { order: -1; }.forge { order: 2; }.journal { order: 3; }
   .fiche label { margin-top: 6px; }
   .fiche h2 { margin: 0; }
   .stats { margin: 8px 0; }
@@ -96,7 +85,9 @@ button:active:not(:disabled) { transform: translateY(2px); }
   .fiche label { margin: 5px 0 3px; }
   .fiche progress { height: 8px; }
   .combat .surtitre { margin: 7px 0; }
-  .grille .case { font-size: clamp(.85rem, 3.8vw, 1.15rem); }
-  .direction { margin-top: 7px; }
-  .direction button { min-height: 44px; }
+}
+#carte { display: block; width: 100%; height: auto; border-radius: 14px; touch-action: none; user-select: none; cursor: crosshair; }
+.combat { padding: 12px; }
+@media (min-width: 951px) {
+  .tableau { grid-template-columns: minmax(210px,1fr) 2.5fr minmax(220px,1fr); }
 }

@@ -16,7 +16,7 @@ describe("sauvegarde locale de la carte", () => {
   it("conserve position, vie, tours, défense, ennemi, XP et or", () => {
     const stockage = stockageMemoire();
     const etat = {...creerEtat(),niveau:2,xp:3,or:15,rangArme:1,tours:[1],
-      heros:{x:4,y:3,pv:17},pvBase:27,cible:{x:7,y:3,pv:5}};
+      heros:{x:4.25,y:3,pv:17},pvBase:27,cible:{x:7,y:3,pv:5}};
     expect(sauvegarder(stockage, etat)).toBe(true);
     expect(charger(stockage)).toEqual({ etat, statut: "charge" });
   });
@@ -28,7 +28,7 @@ describe("sauvegarde locale de la carte", () => {
   it("refuse champs hors limites, tours dupliquées et coordonnées invalides", () => {
     for (const patch of [{or:-1},{tours:[0,0]},{tours:[3]},{xp:999},{pvBase:-1},
       {heros:{x:999,y:0,pv:24}},{cible:{x:0,y:0,pv:99}},{niveau:0}]) {
-      const stockage=stockageMemoire(JSON.stringify({version:1,etat:{...creerEtat(),...patch}}));
+      const stockage=stockageMemoire(JSON.stringify({version:2,etat:{...creerEtat(),...patch}}));
       expect(charger(stockage)).toEqual({etat:creerEtat(),statut:"invalide"});
     }
   });
@@ -37,4 +37,17 @@ describe("sauvegarde locale de la carte", () => {
     expect(charger(stockage).etat).toEqual(creerEtat());
     expect(sauvegarder(stockage,creerEtat())).toBe(false);
   });
+});
+
+it("importe la carte v1 sans la remplacer et privilégie ensuite la v2", () => {
+  const stockage = stockageMemoire();
+  const cle = "hero-game:rpg-incremental:carte:v1";
+  const etat = { ...creerEtat(), or: 17, tours: [2] };
+  const brut = JSON.stringify({ version: 1, etat });
+  stockage.setItem(cle, brut);
+  expect(charger(stockage).etat).toEqual(etat);
+  etat.heros.x = 2.45;
+  sauvegarder(stockage, etat);
+  expect(stockage.getItem(cle)).toBe(brut);
+  expect(charger(stockage).etat).toEqual(etat);
 });

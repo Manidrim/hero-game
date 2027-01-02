@@ -5,7 +5,7 @@ export const EQUILIBRAGE = Object.freeze({
   prixInitial: 10, prixParAmelioration: 8, rangMax: 1000, rencontreMax: 100000,
   vieHeros: 24, vieParNiveau: 4, vieBase: 40,
   porteeHeros: 2, porteeTour: 3, attaqueTour: 4, prixTour: 12,
-  soinRefuge: 1, intervalleCombat: 800, intervalleMarche: 180,
+  soinRefuge: 1, intervalleCombat: 800, vitesseHeros: 4, vitesseEnnemi: 1.25, rayonRefuge: 1, contact: 0.68,
   degatsEnnemi: 3, progressionDegats: 4, porteeEnnemi: 1,
 });
 export const ENNEMIS = [

@@ -1,11 +1,12 @@
 # La Route du Héros — premier lot (action-stratégie)
 
-Le héros se déplace sur une carte de 11 × 7 cases : flèches, ZQSD/WASD,
-boutons tactiles ou destination sur la carte. Appuyer sur Jouer pour commencer ;
+Le héros court librement en vue du dessus. Maintenir les flèches ou ZQSD/WASD,
+ou glisser depuis un point de l’arène et relâcher pour arrêter. Appuyer sur Jouer pour commencer.
 Pause arrête la marche et tous les combats. Aucune attaque manuelle répétitive.
 
-- Le héros et les tours frappent automatiquement à portée (distance de Manhattan).
+- Le héros et les tours frappent automatiquement à portée (distance euclidienne, anneaux bleu et or).
   Les ennemis se dirigent vers la base et frappent le héros à proximité ou le château.
+  Le contact bloque la marche vers l’ennemi. Les bâtiments restent traversables.
 - Chaque victoire attribue une fois l'or et l'XP, puis fait apparaître un ennemi
   plus résistant. Quatre familles alternent ; les dégâts ennemis croissent.
 - Le héros commence à 24 PV et la base à 40 PV. Un nouveau niveau augmente
@@ -18,7 +19,7 @@ Pause arrête la marche et tous les combats. Aucune attaque manuelle répétitiv
   les PV et recommence l'ennemi actuel, sans gain supplémentaire ni perte
   des niveaux, de l'or et des tours. Pas de suppression de sauvegarde.
 - La sauvegarde locale est propre à ce jeu et au nouveau format carte :
-  position, PV, or, XP, niveaux, arme, tours et ennemi. Rechargement en pause.
+  format v2 avec import de la carte v1 sans écrasement. Position, PV, or, XP, niveaux, arme, tours et ennemi. Rechargement en pause.
   Le format de l'ancien prototype clicker non retenu n'est pas effacé.
 - Aucun gain hors ligne, aucune vague multiple ou autre type de construction dans ce lot.
 

@@ -1,24 +1,35 @@
 import { describe, expect, it } from "vitest";
 import { creerEtat } from "../src/domain/etat.js";
-import { distance, prochainPas, deplacerHeros } from "../src/domain/carte.js";
+import { distance, deplacerHeros } from "../src/domain/carte.js";
 import { construire, degatsTours } from "../src/domain/defense.js";
 import { jouerTour } from "../src/domain/combat.js";
 
 describe("déplacement et construction", () => {
-  it("déplace le héros sur une case voisine sans modifier ses PV", () => {
+  it("normalise les diagonales et respecte le temps écoulé", () => {
     const etat = creerEtat();
-    expect(deplacerHeros(etat,{x:3,y:3})).toBe(true);
-    expect(etat.heros).toEqual({x:3,y:3,pv:24});
-    expect(deplacerHeros(etat,{x:10,y:3})).toBe(false);
-    expect(deplacerHeros(etat,{x:-1,y:3})).toBe(false);
+    const depart = { ...etat.heros };
+    deplacerHeros(etat, { x: 1, y: -1 }, 0.1);
+    expect(distance(depart, etat.heros)).toBeCloseTo(0.4);
+    expect(etat.heros.x).toBeGreaterThan(2);
+    expect(etat.heros.y).toBeLessThan(3);
+    expect(etat.heros.pv).toBe(24);
   });
-  it("calcule un pas vers la destination", () => {
-    expect(prochainPas({x:2,y:3},{x:5,y:1})).toEqual({x:3,y:3});
-    expect(distance({x:2,y:3},{x:5,y:1})).toBe(5);
+  it("bloque aux murs et reste immobile sans commande", () => {
+    const etat = creerEtat();
+    deplacerHeros(etat, { x: -1, y: 1 }, 5);
+    deplacerHeros(etat, { x: 0, y: 0 }, 1);
+    expect(etat.heros).toMatchObject({ x: 0, y: 6 });
+  });
+  it("utilise une portée circulaire", () => {
+    const etat = creerEtat();
+    Object.assign(etat.cible, { x: 3.2, y: 4.5 });
+    expect(jouerTour(etat).degats).toBe(3);
+    etat.cible.y = 4.7;
+    expect(jouerTour(etat).degats).toBe(0);
   });
   it("empêche le déplacement après la défaite", () => {
     const etat=creerEtat();etat.heros.pv=0;
-    expect(deplacerHeros(etat,{x:3,y:3})).toBe(false);
+    expect(deplacerHeros(etat,{x:1,y:0},0.1)).toBe(false);
   });
   it("construit une tour en payant exactement son prix et refuse doublons/positions invalides", () => {
     const etat=creerEtat();
@@ -40,4 +51,12 @@ describe("déplacement et construction", () => {
     expect(etat.or).toBe(6);
     expect(etat.rencontre).toBe(2);
   });
+});
+
+it("arrête le héros au contact et lui permet de se dégager", () => {
+  const etat = creerEtat();
+  etat.cible.x = 2.75;
+  expect(deplacerHeros(etat, { x: 1, y: 0 }, 0.05)).toBe(false);
+  expect(deplacerHeros(etat, { x: -1, y: 0 }, 0.05)).toBe(true);
+  expect(etat.heros.x).toBeCloseTo(1.8);
 });
